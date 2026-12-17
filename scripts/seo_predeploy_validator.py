@@ -74,6 +74,11 @@ def target(root, url):
     return p / "index.html" if p.is_dir() or path.endswith("/") else p
 
 
+def blocks_indexing(values):
+    return any(token.strip().lower() in ("noindex", "none")
+               for value in values for token in value.split(","))
+
+
 def main(root_arg="."):
     root = Path(root_arg).resolve()
     errors, warnings = [], []
@@ -106,7 +111,7 @@ def main(root_arg="."):
         except (OSError, ValueError) as exc:
             errors.append(f"{url}: {exc}")
             continue
-        if any("noindex" in r.lower() or "none" in r.lower().split(",") for r in page.robots):
+        if blocks_indexing(page.robots):
             errors.append(f"{url}: noindex in sitemap")
         for name, values, seen in (("title", page.titles, titles), ("description", page.descriptions, descriptions)):
             if len(values) != 1 or not values[0].strip():
@@ -147,7 +152,7 @@ def main(root_arg="."):
             continue
         page = Page()
         page.feed(p.read_text(encoding="utf-8"))
-        if not any("noindex" in r.lower() for r in page.robots):
+        if not blocks_indexing(page.robots):
             warnings.append(f"{p.relative_to(root)}: HTML not in sitemap")
     for msg in warnings:
         print("WARN:", msg)
