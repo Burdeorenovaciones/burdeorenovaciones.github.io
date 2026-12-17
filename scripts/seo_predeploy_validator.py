@@ -139,14 +139,14 @@ def main(root_arg="."):
                 if urlsplit(full).netloc == "burdeorenovaciones.cl":
                     p = target(root, full)
                     if not p.is_file():
-                        warnings.append(f"{url}: missing image {src}")
+                        errors.append(f"{url}: missing image {src}")
                     elif p.stat().st_size > 450 * 1024:
                         warnings.append(f"{url}: image over 450 KiB: {src}")
         for href in page.links:
             full = urljoin(url, href)
             if urlsplit(full).netloc == "burdeorenovaciones.cl":
                 if not target(root, full).is_file():
-                    warnings.append(f"{url}: missing local link {href}")
+                    errors.append(f"{url}: missing local link {href}")
     for p in root.rglob("*.html"):
         if any(x in p.relative_to(root).parts for x in (".git", "node_modules", ".github", "prototype")) or p.resolve() in listed:
             continue
