@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cotiza tu proyecto | Muebles a medida y remodelaciones | Burdeo Renovaciones</title>
-  <meta name="description" content="Solicita una cotización para cocinas, clósets, muebles a medida y remodelaciones en Puerto Montt y el sur de Chile. Cuéntanos tu proyecto y te contactaremos.">
-  <meta name="robots" content="index, follow">
+  <title>Cotiza tu remodelación o muebles a medida | Burdeo</title>
+  <meta name="description" content="Solicita una cotización para tu cocina, baño, clóset, quincho o mobiliario a medida en Puerto Montt y Puerto Varas. Cuéntanos tu proyecto.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://burdeorenovaciones.cl/cotizacion.html">
 
   <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_CL">
   <meta property="og:url" content="https://burdeorenovaciones.cl/cotizacion.html">
-  <meta property="og:title" content="Solicita tu cotización | Burdeo Renovaciones">
-  <meta property="og:description" content="Diseño, fabricación e instalación de cocinas, clósets, muebles a medida y remodelaciones.">
+  <meta property="og:title" content="Cotiza tu remodelación o muebles a medida | Burdeo">
+  <meta property="og:description" content="Solicita una cotización para tu cocina, baño, clóset, quincho o mobiliario a medida en Puerto Montt y Puerto Varas. Cuéntanos tu proyecto.">
   <meta property="og:image" content="https://burdeorenovaciones.cl/img/cocinas/frutillar/cocina-frutillar-portada.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -457,7 +458,7 @@
   <section class="quote-hero">
     <div class="container quote-hero-inner">
       <span class="quote-hero-kicker">Diseño · fabricación · instalación</span>
-      <h1>Solicita tu cotización</h1>
+      <h1>Cotiza tu proyecto de remodelación o muebles a medida</h1>
       <p>Cuéntanos tu proyecto y te ayudaremos a transformar tu espacio con una propuesta pensada a medida.</p>
     </div>
   </section>
@@ -506,7 +507,7 @@
               <input id="medidas" name="medidas" type="text" placeholder="Ej. 3 m x 2,5 m o 12 m²">
             </div>
             <div class="field full">
-              <label for="presupuesto">Presupuesto estimado <span style="font-weight:400">(opcional)</span></label>
+              <label for="presupuesto">Rango de inversión contemplado <span style="font-weight:400">(opcional)</span><small style="display:block;color:#64748b;font-weight:400;">Nos ayuda a recomendar materiales y soluciones según tus medidas y necesidades. No corresponde a una cotización.</small></label>
               <select id="presupuesto" name="presupuesto">
                 <option value="">Selecciona un rango</option>
                 <option>Menos de $1.000.000</option>
@@ -685,7 +686,7 @@
       'Correo: ' + datos.email,
       'Ciudad/comuna: ' + datos.ciudad,
       'Medidas aproximadas: ' + datos.medidas,
-      'Presupuesto estimado: ' + datos.presupuesto,
+      'Rango de inversión contemplado: ' + datos.presupuesto,
       '',
       'Detalle:',
       datos.mensaje
