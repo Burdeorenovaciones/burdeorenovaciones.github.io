@@ -1,0 +1,550 @@
+{
+  "source_commit": "49e83f6dc480e2ee3860ba886ecc951f473342fd",
+  "method": "EXIF transpose, color conversion to sRGB when ICC present, LANCZOS and WebP; original files unmodified",
+  "entries": [
+    {
+      "n": 1,
+      "original_width": 4032,
+      "original_height": 3024,
+      "original_bytes": 2978179,
+      "variants": [
+        {
+          "name": "katya-proceso-1-600.webp",
+          "width": 600,
+          "height": 450,
+          "bytes": 22666,
+          "quality": 85,
+          "psnr": 40.07,
+          "display_psnr": 41.93,
+          "sha": "2b6671e653d15be27237b95df73f98b88230bcf71d90f9e31e94f9d743a264b3",
+          "path": "img/optimizadas/galerias/katya/katya-proceso-1-600.webp"
+        },
+        {
+          "name": "katya-proceso-1-1200.webp",
+          "width": 1200,
+          "height": 900,
+          "bytes": 65034,
+          "quality": 85,
+          "psnr": 41.09,
+          "display_psnr": 45.49,
+          "sha": "d6ac2a9791af626a74ea63d7bf51ebd1efabaa6f12997ef2db005f1406c3278f",
+          "path": "img/optimizadas/galerias/katya/katya-proceso-1-1200.webp"
+        }
+      ],
+      "source": "img/cocinas/puerto-varas/katya1/proceso-1.jpeg",
+      "source_git_blob": "c5112f15780c1ff8fb9ccc96562cbc2cfc71bfb5"
+    },
+    {
+      "n": 2,
+      "original_width": 4032,
+      "original_height": 3024,
+      "original_bytes": 2756965,
+      "variants": [
+        {
+          "name": "katya-proceso-2-600.webp",
+          "width": 600,
+          "height": 450,
+          "bytes": 37068,
+          "quality": 85,
+          "psnr": 38.49,
+          "display_psnr": 40.47,
+          "sha": "d4c0027484dddd609cdff73778e3d2dd68653c75dd8ebe57d7e26a9b22fcc534",
+          "path": "img/optimizadas/galerias/katya/katya-proceso-2-600.webp"
+        },
+        {
+          "name": "katya-proceso-2-1200.webp",
+          "width": 1200,
+          "height": 900,
+          "bytes": 103088,
+          "quality": 85,
+          "psnr": 39.76,
+          "display_psnr": 44.59,
+          "sha": "d80034a4d360a1379f15dc72ab9641ccf0a76779b1e6ef85c1b3ccf7383d9337",
+          "path": "img/optimizadas/galerias/katya/katya-proceso-2-1200.webp"
+        }
+      ],
+      "source": "img/cocinas/puerto-varas/katya1/proceso-2.jpeg",
+      "source_git_blob": "65a5da431d87fe842344d51efbf516954d5e8536"
+    },
+    {
+      "n": 3,
+      "original_width": 4032,
+      "original_height": 3024,
+      "original_bytes": 3949012,
+      "variants": [
+        {
+          "name": "katya-proceso-3-600.webp",
+          "width": 600,
+          "height": 450,
+          "bytes": 51768,
+          "quality": 85,
+          "psnr": 37.29,
+          "display_psnr": 39.82,
+          "sha": "32c8eed5de6db9eb7606821eaf641140b2b72242b750cd6cbb2da77ae30116c1",
+          "path": "img/optimizadas/galerias/katya/katya-proceso-3-600.webp"
+        },
+        {
+          "name": "katya-proceso-3-1200.webp",
+          "width": 1200,
+          "height": 900,
+          "bytes": 196796,
+          "quality": 85,
+          "psnr": 37.95,
+          "display_psnr": 44.05,
+          "sha": "92c620c7f97799bf2a9603b928fdc33e8ecbb7c146c0a58bca25bb4b45c86f99",
+          "path": "img/optimizadas/galerias/katya/katya-proceso-3-1200.webp"
+        }
+      ],
+      "source": "img/cocinas/puerto-varas/katya1/proceso-3.jpeg",
+      "source_git_blob": "3b9ef6a4b7a66a5a019076b62159fcd913adf14b"
+    },
+    {
+      "n": 4,
+      "original_width": 3024,
+      "original_height": 4032,
+      "original_bytes": 3750440,
+      "variants": [
+        {
+          "name": "katya-proceso-4-600.webp",
+          "width": 600,
+          "height": 800,
+          "bytes": 76312,
+          "quality": 85,
+          "psnr": 37.48,
+          "display_psnr": 41.06,
+          "sha": "711d40bac83043fcc50fe1b81c62a82eb0614cb5641ecf922f67fa412fdf4e64",
+          "path": "img/optimizadas/galerias/katya/katya-proceso-4-600.webp"
+        },
+        {
+          "name": "katya-proceso-4-1200.webp",
+          "width": 1200,
+          "height": 1600,
+          "bytes": 257244,
+          "quality": 85,
+          "psnr": 38.62,
+          "display_psnr": 45.81,
+          "sha": "ba012e5d3198a216b0b73abff59509ca3b94498ac236f7a3316b5dcee8171267",
+          "path": "img/optimizadas/galerias/katya/katya-proceso-4-1200.webp"
+        }
+      ],
+      "source": "img/cocinas/puerto-varas/katya1/proceso-4.jpeg",
+      "source_git_blob": "d6c2b7f73673ce91ba33e8c63cfe5dccf1da73d1"
+    },
+    {
+      "n": 5,
+      "original_width": 3024,
+      "original_height": 4032,
+      "original_bytes": 2658882,
+      "variants": [
+        {
+          "name": "katya-proceso-5-600.webp",
+          "width": 600,
+          "height": 800,
+          "bytes": 40524,
+          "quality": 85,
+          "psnr": 39.56,
+          "display_psnr": 42.4,
+          "sha": "4ae972d7b79a2c2ca64a07164057c7a1a99b24e1d06eb174aac439e8d856dc77",
+          "path": "img/optimizadas/galerias/katya/katya-proceso-5-600.webp"
+        },
+        {
+          "name": "katya-proceso-5-1200.webp",
+          "width": 1200,
+          "height": 1600,
+          "bytes": 119916,
+          "quality": 85,
+          "psnr": 40.79,
+          "display_psnr": 45.96,
+          "sha": "e59502b8ed037cb4f4c77f7f197acf7978f3ae7945960605745cd6663f759f02",
+          "path": "img/optimizadas/galerias/katya/katya-proceso-5-1200.webp"
+        }
+      ],
+      "source": "img/cocinas/puerto-varas/katya1/proceso-5.jpeg",
+      "source_git_blob": "fcdf91c3e73b6b64e7818312f2aaf5c10142b1bf"
+    },
+    {
+      "n": 6,
+      "original_width": 3024,
+      "original_height": 4032,
+      "original_bytes": 2460606,
+      "variants": [
+        {
+          "name": "katya-proceso-6-600.webp",
+          "width": 600,
+          "height": 800,
+          "bytes": 56548,
+          "quality": 85,
+          "psnr": 38.05,
+          "display_psnr": 41.82,
+          "sha": "befaa783b343335e589624614aed00b99460eaac1d62ecd92c0ccdbb38d2b696",
+          "path": "img/optimizadas/galerias/katya/katya-proceso-6-600.webp"
+        },
+        {
+          "name": "katya-proceso-6-1200.webp",
+          "width": 1200,
+          "height": 1600,
+          "bytes": 176176,
+          "quality": 85,
+          "psnr": 39.62,
+          "display_psnr": 46.11,
+          "sha": "f7883b41ccedc7ab86b6896986ae46c2e23442babbda3cefe309c208f48e0b8d",
+          "path": "img/optimizadas/galerias/katya/katya-proceso-6-1200.webp"
+        }
+      ],
+      "source": "img/cocinas/puerto-varas/katya1/proceso-6.jpeg",
+      "source_git_blob": "801e9b39a38fe7a111fd61b0d633cca1ffdceb34"
+    },
+    {
+      "n": 7,
+      "original_width": 4000,
+      "original_height": 3000,
+      "original_bytes": 3223159,
+      "variants": [
+        {
+          "name": "katya-proceso-7-600.webp",
+          "width": 600,
+          "height": 450,
+          "bytes": 30106,
+          "quality": 85,
+          "psnr": 38.19,
+          "display_psnr": 40.15,
+          "sha": "1c431a10946d8dde14da86e352102007cdb3add3965e28c37d55e547ccb40bf7",
+          "path": "img/optimizadas/galerias/katya/katya-proceso-7-600.webp"
+        },
+        {
+          "name": "katya-proceso-7-1200.webp",
+          "width": 1200,
+          "height": 900,
+          "bytes": 97038,
+          "quality": 85,
+          "psnr": 39.15,
+          "display_psnr": 44.69,
+          "sha": "959b506be822973edf4a620a3c98984f2b8b7cd211e546d871d0b6397e920821",
+          "path": "img/optimizadas/galerias/katya/katya-proceso-7-1200.webp"
+        }
+      ],
+      "source": "img/cocinas/puerto-varas/katya1/proceso-7.jpeg",
+      "source_git_blob": "0912f3b9f2a0b85f7209fefc9d3913bbe05ad2e6"
+    },
+    {
+      "n": 8,
+      "original_width": 3024,
+      "original_height": 4032,
+      "original_bytes": 2900314,
+      "variants": [
+        {
+          "name": "katya-proceso-8-600.webp",
+          "width": 600,
+          "height": 800,
+          "bytes": 49186,
+          "quality": 85,
+          "psnr": 39.18,
+          "display_psnr": 42.39,
+          "sha": "cb13afc7fccf63a7b5f2315bf327d27d5c691d4e16b82363ce71d148472899b9",
+          "path": "img/optimizadas/galerias/katya/katya-proceso-8-600.webp"
+        },
+        {
+          "name": "katya-proceso-8-1200.webp",
+          "width": 1200,
+          "height": 1600,
+          "bytes": 135736,
+          "quality": 85,
+          "psnr": 40.24,
+          "display_psnr": 46.01,
+          "sha": "bd75190ece86cf5bf6ae1c953935422ad8a9cf80b8f6cab49ca258ffaaae5368",
+          "path": "img/optimizadas/galerias/katya/katya-proceso-8-1200.webp"
+        }
+      ],
+      "source": "img/cocinas/puerto-varas/katya1/proceso-8.jpeg",
+      "source_git_blob": "1420836b28d2fad8cc56aac61959ebf3cc264cf9"
+    },
+    {
+      "n": 9,
+      "original_width": 3024,
+      "original_height": 4032,
+      "original_bytes": 3893326,
+      "variants": [
+        {
+          "name": "katya-proceso-9-600.webp",
+          "width": 600,
+          "height": 800,
+          "bytes": 52250,
+          "quality": 85,
+          "psnr": 39.45,
+          "display_psnr": 42.88,
+          "sha": "6ac8bf7e7c8cc02d4fe9bbbf029b44f934fd1c6b798c8fab6e8ba5a58d40ba01",
+          "path": "img/optimizadas/galerias/katya/katya-proceso-9-600.webp"
+        },
+        {
+          "name": "katya-proceso-9-1200.webp",
+          "width": 1200,
+          "height": 1600,
+          "bytes": 179238,
+          "quality": 85,
+          "psnr": 39.13,
+          "display_psnr": 46.33,
+          "sha": "bb320a78b91d93f11abc0079a15c11b433fca482166b1060420bc90214938e5a",
+          "path": "img/optimizadas/galerias/katya/katya-proceso-9-1200.webp"
+        }
+      ],
+      "source": "img/cocinas/puerto-varas/katya1/proceso-9.jpeg",
+      "source_git_blob": "b61062df9205204de36d19a016ab229c5889d33e"
+    },
+    {
+      "n": 10,
+      "original_width": 3024,
+      "original_height": 4032,
+      "original_bytes": 3149647,
+      "variants": [
+        {
+          "name": "katya-proceso-10-600.webp",
+          "width": 600,
+          "height": 800,
+          "bytes": 54530,
+          "quality": 85,
+          "psnr": 39.2,
+          "display_psnr": 42.57,
+          "sha": "e61729764cfe9b10a92ce4cc897a06f256a211ae6ce83ce62d00958168229002",
+          "path": "img/optimizadas/galerias/katya/katya-proceso-10-600.webp"
+        },
+        {
+          "name": "katya-proceso-10-1200.webp",
+          "width": 1200,
+          "height": 1600,
+          "bytes": 162530,
+          "quality": 85,
+          "psnr": 40.17,
+          "display_psnr": 46.34,
+          "sha": "de5bcc78fbfd8d8c03d47a1ca7b63b2d218802cccb07b3c35f78c71b1d4727b8",
+          "path": "img/optimizadas/galerias/katya/katya-proceso-10-1200.webp"
+        }
+      ],
+      "source": "img/cocinas/puerto-varas/katya1/proceso-10.jpeg",
+      "source_git_blob": "bfe2aa6ed705dbf473a5e531de3f5eaa1e84aab8"
+    },
+    {
+      "n": 11,
+      "original_width": 3024,
+      "original_height": 4032,
+      "original_bytes": 3019782,
+      "variants": [
+        {
+          "name": "katya-proceso-11-600.webp",
+          "width": 600,
+          "height": 800,
+          "bytes": 58114,
+          "quality": 85,
+          "psnr": 38.22,
+          "display_psnr": 41.83,
+          "sha": "266e8a8d3439d9ad74eb543eda0d7491d064f0eda14f586f51b8faa4f2bd9feb",
+          "path": "img/optimizadas/galerias/katya/katya-proceso-11-600.webp"
+        },
+        {
+          "name": "katya-proceso-11-1200.webp",
+          "width": 1200,
+          "height": 1600,
+          "bytes": 185720,
+          "quality": 85,
+          "psnr": 39.38,
+          "display_psnr": 45.74,
+          "sha": "c43527bf6a92e5db94d50a4241219b61d0273c725dcbbc314cfa01d7f0b87c04",
+          "path": "img/optimizadas/galerias/katya/katya-proceso-11-1200.webp"
+        }
+      ],
+      "source": "img/cocinas/puerto-varas/katya1/proceso-11.jpeg",
+      "source_git_blob": "8acfb76b79cca97ba4c129b1efa5257fda55b9f1"
+    },
+    {
+      "n": 12,
+      "original_width": 3024,
+      "original_height": 4032,
+      "original_bytes": 3241107,
+      "variants": [
+        {
+          "name": "katya-proceso-12-600.webp",
+          "width": 600,
+          "height": 800,
+          "bytes": 49820,
+          "quality": 85,
+          "psnr": 39.07,
+          "display_psnr": 42.36,
+          "sha": "04cb55e243e3672a21761635ef6ae94389d5e4444a16dd5687b63119a626f406",
+          "path": "img/optimizadas/galerias/katya/katya-proceso-12-600.webp"
+        },
+        {
+          "name": "katya-proceso-12-1200.webp",
+          "width": 1200,
+          "height": 1600,
+          "bytes": 160572,
+          "quality": 85,
+          "psnr": 39.66,
+          "display_psnr": 46.14,
+          "sha": "4e12651189700b807ecd7d39c2069a4d8a17cff9fc8570c6f4a34f9b841f9bcf",
+          "path": "img/optimizadas/galerias/katya/katya-proceso-12-1200.webp"
+        }
+      ],
+      "source": "img/cocinas/puerto-varas/katya1/proceso-12.jpeg",
+      "source_git_blob": "68573ab812cc8369335aef717b53fed716e0959e"
+    },
+    {
+      "n": 13,
+      "original_width": 3024,
+      "original_height": 4032,
+      "original_bytes": 2697370,
+      "variants": [
+        {
+          "name": "katya-proceso-13-600.webp",
+          "width": 600,
+          "height": 800,
+          "bytes": 37464,
+          "quality": 85,
+          "psnr": 38.72,
+          "display_psnr": 41.67,
+          "sha": "433123076523422dc1e903a66df8c11e7d84deb27c2faf09881b774c9eb9d5e3",
+          "path": "img/optimizadas/galerias/katya/katya-proceso-13-600.webp"
+        },
+        {
+          "name": "katya-proceso-13-1200.webp",
+          "width": 1200,
+          "height": 1600,
+          "bytes": 107102,
+          "quality": 85,
+          "psnr": 39.88,
+          "display_psnr": 45.66,
+          "sha": "0cf3acd5d5ef8c037485b76df1d0b43d6b607bda198f586600a57f315ca56007",
+          "path": "img/optimizadas/galerias/katya/katya-proceso-13-1200.webp"
+        }
+      ],
+      "source": "img/cocinas/puerto-varas/katya1/proceso-13.jpeg",
+      "source_git_blob": "316b10d07c17d433456c0c61bdb5f1565706d4a2"
+    },
+    {
+      "n": 14,
+      "original_width": 4032,
+      "original_height": 3024,
+      "original_bytes": 3198711,
+      "variants": [
+        {
+          "name": "katya-proceso-14-600.webp",
+          "width": 600,
+          "height": 450,
+          "bytes": 37308,
+          "quality": 85,
+          "psnr": 37,
+          "display_psnr": 38.82,
+          "sha": "9708aaf3e8ca52ece9df7d7f69fcdd332cf862980505a0d74f168b5c8db21618",
+          "path": "img/optimizadas/galerias/katya/katya-proceso-14-600.webp"
+        },
+        {
+          "name": "katya-proceso-14-1200.webp",
+          "width": 1200,
+          "height": 900,
+          "bytes": 112830,
+          "quality": 85,
+          "psnr": 38.51,
+          "display_psnr": 43.67,
+          "sha": "5a1e1a201d28c4879b66aaf2cac6a9082f0d9ac83250e65b9381ec87e65ca752",
+          "path": "img/optimizadas/galerias/katya/katya-proceso-14-1200.webp"
+        }
+      ],
+      "source": "img/cocinas/puerto-varas/katya1/proceso-14.jpeg",
+      "source_git_blob": "ad3050b335e7ad39b1a0b59d07bf188d0850e857"
+    },
+    {
+      "n": 15,
+      "original_width": 3024,
+      "original_height": 4032,
+      "original_bytes": 3488828,
+      "variants": [
+        {
+          "name": "katya-proceso-15-600.webp",
+          "width": 600,
+          "height": 800,
+          "bytes": 38048,
+          "quality": 85,
+          "psnr": 40.08,
+          "display_psnr": 43.02,
+          "sha": "9400887dcaf6f635496ed4d9d759d9fd37644bbfd39e5b6195bd50e2323f31f9",
+          "path": "img/optimizadas/galerias/katya/katya-proceso-15-600.webp"
+        },
+        {
+          "name": "katya-proceso-15-1200.webp",
+          "width": 1200,
+          "height": 1600,
+          "bytes": 117956,
+          "quality": 85,
+          "psnr": 40.08,
+          "display_psnr": 46.43,
+          "sha": "7bd2fbf627f725cffda12aeef2a22b3a27bb0ca5dbbf7f690895c772aef83a01",
+          "path": "img/optimizadas/galerias/katya/katya-proceso-15-1200.webp"
+        }
+      ],
+      "source": "img/cocinas/puerto-varas/katya1/proceso-15.jpeg",
+      "source_git_blob": "3862d225077997412940153dc01126edb795dc2b"
+    },
+    {
+      "n": 16,
+      "original_width": 3024,
+      "original_height": 4032,
+      "original_bytes": 3106585,
+      "variants": [
+        {
+          "name": "katya-proceso-16-600.webp",
+          "width": 600,
+          "height": 800,
+          "bytes": 45350,
+          "quality": 85,
+          "psnr": 39.5,
+          "display_psnr": 42.81,
+          "sha": "2f9a2559c463687816b2f5abeaf5f5b23ec41f8ca565ac32ac33e954b69aabaa",
+          "path": "img/optimizadas/galerias/katya/katya-proceso-16-600.webp"
+        },
+        {
+          "name": "katya-proceso-16-1200.webp",
+          "width": 1200,
+          "height": 1600,
+          "bytes": 152108,
+          "quality": 85,
+          "psnr": 39.26,
+          "display_psnr": 46.38,
+          "sha": "90a1a17f9d435168c8161ec98a1e0e5d6a7ac2b55f053f744d51512c23d8e951",
+          "path": "img/optimizadas/galerias/katya/katya-proceso-16-1200.webp"
+        }
+      ],
+      "source": "img/cocinas/puerto-varas/katya1/proceso-16.jpeg",
+      "source_git_blob": "b2c2af3ca732dae29d1adc4055a01a0f7436e01d"
+    },
+    {
+      "n": 17,
+      "original_width": 3024,
+      "original_height": 4032,
+      "original_bytes": 3067093,
+      "variants": [
+        {
+          "name": "katya-proceso-17-600.webp",
+          "width": 600,
+          "height": 800,
+          "bytes": 59226,
+          "quality": 85,
+          "psnr": 37.76,
+          "display_psnr": 41.06,
+          "sha": "4aa756e95dd4e6ac57b666561ab7b3603063446f93c1e545675d30dbf180b5dc",
+          "path": "img/optimizadas/galerias/katya/katya-proceso-17-600.webp"
+        },
+        {
+          "name": "katya-proceso-17-1200.webp",
+          "width": 1200,
+          "height": 1600,
+          "bytes": 186378,
+          "quality": 85,
+          "psnr": 38.82,
+          "display_psnr": 45.51,
+          "sha": "e761707c79eb9db0598181b70c0dbfaa9f948d045ecb03bc178c9bfbba021dba",
+          "path": "img/optimizadas/galerias/katya/katya-proceso-17-1200.webp"
+        }
+      ],
+      "source": "img/cocinas/puerto-varas/katya1/proceso-17.jpeg",
+      "source_git_blob": "b4ba11f830567932782191733e0c52bfefc4f633"
+    }
+  ]
+}

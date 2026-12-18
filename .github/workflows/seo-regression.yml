@@ -26,5 +26,9 @@ jobs:
         run: python -m unittest discover -s scripts -p 'test_*.py'
       - name: Quote flow synthetic regression
         run: node --test scripts/test_quote_flow.cjs
+      - name: Gallery flow synthetic regression
+        run: node --test scripts/test_gallery_flow.cjs
+      - name: Browser gallery smoke (desktop and mobile)
+        run: python scripts/browser_gallery_smoke.py
       - name: Full site preflight
         run: python scripts/seo_predeploy_validator.py .

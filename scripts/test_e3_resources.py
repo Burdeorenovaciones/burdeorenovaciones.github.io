@@ -1,5 +1,7 @@
 """Offline regression checks for E3. Run: python -m unittest discover -s scripts -p 'test_e3_resources.py'."""
 import unittest
+import json
+import hashlib
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, unquote
@@ -70,6 +72,42 @@ class E3Tests(unittest.TestCase):
                         self.assertTrue(path_for(urljoin(base, model['poster'])).is_file())
             if any('model-viewer.min.js' in s for s in page.scripts):
                 self.assertTrue(page.models, url)
+
+    def test_all_sitemap_images_have_alt_attribute(self):
+        for url, page, _ in self.pages():
+            for a in page.images:
+                with self.subTest(url=url, src=a.get("src")):
+                    self.assertIn("alt", a)
+
+    def test_katya_gallery_variants_match_manifest_and_originals(self):
+        manifest = json.loads((ROOT / "img/optimizadas/galerias/katya/manifest.json").read_text(encoding="utf-8"))
+        page = Resources()
+        url = ORIGIN + "/cocinas/proyecto-katya.html"
+        page.feed(path_for(url).read_text(encoding="utf-8"))
+        for entry in manifest["entries"]:
+            with self.subTest(original=entry["source"]):
+                original = ROOT / entry["source"]
+                data = original.read_bytes()
+                header = f"blob {len(data)}".encode() + bytes([0])
+                # Git hashes a NUL-terminated blob header followed by exact original bytes.
+                self.assertEqual(hashlib.sha1(header + data).hexdigest(), entry["source_git_blob"])
+                matches = [img for img in page.images if urljoin(url, img.get("data-full-src", "")) == ORIGIN + "/" + entry["source"]]
+                self.assertEqual(len(matches), 1)
+                image = matches[0]
+                self.assertTrue(image.get("alt"))
+                self.assertEqual(image.get("loading"), "lazy")
+                variants = entry["variants"]
+                self.assertEqual(urljoin(url, image["src"]), ORIGIN + "/" + variants[-1]["path"])
+                expected = ", ".join("../" + v["path"] + f' {v["width"]}w' for v in variants)
+                self.assertEqual(image["srcset"], expected)
+                self.assertEqual(int(image["width"]), variants[-1]["width"])
+                self.assertEqual(int(image["height"]), variants[-1]["height"])
+                for variant in variants:
+                    content = (ROOT / variant["path"]).read_bytes()
+                    self.assertEqual(hashlib.sha256(content).hexdigest(), variant["sha"])
+                    self.assertEqual(len(content), variant["bytes"])
+                    self.assertLess(len(content), 450 * 1024)
+                    self.assertLess(len(content), len(data))
 
 if __name__ == '__main__':
     unittest.main()

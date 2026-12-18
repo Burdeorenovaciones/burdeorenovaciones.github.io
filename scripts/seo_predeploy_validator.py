@@ -191,6 +191,18 @@ def main(root_arg="."):
                         errors.append(f"{url}: missing image {src}")
                     elif p.stat().st_size > 450 * 1024:
                         warnings.append(f"{url}: image over 450 KiB: {src}")
+            if "data-full-src" in img:
+                original = img.get("data-full-src") or ""
+                try:
+                    full = urljoin(resource_base, original)
+                    resolved = urlsplit(full)
+                    if (not original.strip() or resolved.scheme not in ("http", "https")
+                            or resolved.netloc != "burdeorenovaciones.cl"):
+                        raise ValueError("Expected a local image URL")
+                    if not target(root, full).is_file():
+                        raise ValueError("Missing original image")
+                except (OSError, ValueError) as exc:
+                    errors.append(f"{url}: invalid gallery original {original}: {exc}")
         for attribute, candidate in page.image_candidates:
             try:
                 full = urljoin(resource_base, candidate)
