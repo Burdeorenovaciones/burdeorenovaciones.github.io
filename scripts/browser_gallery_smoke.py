@@ -1,0 +1,114 @@
+"""Real Chrome gallery checks using the runner's preinstalled ChromeDriver (no packages).
+Serves the checkout on loopback, blocks external DNS and never submits any form.
+"""
+import functools
+import http.server
+import json
+import os
+from pathlib import Path
+import shutil
+import socket
+import subprocess
+import threading
+import time
+import urllib.request
+
+ROOT = Path(__file__).resolve().parents[1]
+SEL = ".gallery-grid img[data-full-src]"
+
+
+def wait(fn, label, seconds=15):
+    deadline = time.monotonic() + seconds
+    while time.monotonic() < deadline:
+        result = fn()
+        if result:
+            return result
+        time.sleep(.1)
+    raise AssertionError(label)
+
+
+def main():
+    driver = shutil.which("chromedriver")
+    if not driver and os.getenv("CHROMEWEBDRIVER"):
+        driver = str(Path(os.environ["CHROMEWEBDRIVER"]) / "chromedriver")
+    if not driver:
+        raise RuntimeError("ChromeDriver unavailable")
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *_):
+            pass
+    site = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(ROOT)))
+    threading.Thread(target=site.serve_forever, daemon=True).start()
+    origin = f"http://127.0.0.1:{site.server_port}"
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        port = s.getsockname()[1]
+    endpoint = f"http://127.0.0.1:{port}"
+    proc = subprocess.Popen([driver, f"--port={port}"], stdout=subprocess.DEVNULL)
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+    def call(path, data=None, method=None):
+        req = urllib.request.Request(endpoint + path, data=None if data is None else json.dumps(data).encode(),
+                                     headers={"Content-Type": "application/json"}, method=method)
+        with opener.open(req, timeout=45) as resp:
+            return json.load(resp)["value"]
+
+    def ready():
+        try:
+            return call("/status")["ready"]
+        except OSError:
+            return False
+
+    try:
+        wait(ready, "ChromeDriver startup")
+        for mode in ("desktop", "mobile"):
+            for project, count in (("katya", 18), ("william", 1), ("luigi", 1)):
+                options = {"args": ["--headless=new", "--disable-dev-shm-usage",
+                                    "--window-size=1440,900", "--no-proxy-server",
+                                    "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost"]}
+                if mode == "mobile":
+                    options["mobileEmulation"] = {"deviceMetrics": {"width": 390, "height": 844, "pixelRatio": 2, "mobile": True, "touch": True}}
+                session = call("/session", {"capabilities": {"alwaysMatch": {"browserName": "chrome",
+                               "goog:chromeOptions": options, "pageLoadStrategy": "eager"}}})
+                prefix = "/session/" + session["sessionId"]
+
+                def js(script, *args):
+                    return call(prefix + "/execute/sync", {"script": script, "args": args})
+
+                def click(selector):
+                    elem = call(prefix + "/element", {"using": "css selector", "value": selector})
+                    call(prefix + "/element/" + elem["element-6066-11e4-a52e-4f735466cecf"] + "/click", {})
+
+                try:
+                    call(prefix + "/url", {"url": origin + "/cocinas/proyecto-" + project + ".html"})
+                    assert js("return innerWidth") >= (300 if mode == "mobile" else 1000)
+                    assert js("return innerWidth") <= (450 if mode == "mobile" else 1600)
+                    originals = js("return [...document.querySelectorAll(arguments[0])].map(i=>new URL(i.dataset.fullSrc,location.href).href)", SEL)
+                    assert len(originals) == count, (project, len(originals))
+                    for i in range(count):
+                        js("document.querySelectorAll(arguments[0])[arguments[1]].scrollIntoView({block:'center',behavior:'instant'})", SEL, i)
+                        wait(lambda: js("const i=document.querySelectorAll(arguments[0])[arguments[1]];return i.complete && i.naturalWidth>0 && i.currentSrc.includes('/optimizadas/')", SEL, i), f"{project} thumbnail {i}")
+                    assert not js("return performance.getEntriesByType('resource').some(e=>arguments[0].includes(e.name))", originals), "Original loaded before modal"
+                    js("document.querySelector(arguments[0]).scrollIntoView({block:'center',behavior:'instant'})", SEL)
+                    click(SEL)
+                    def check_modal(i):
+                        wait(lambda: js("const m=document.querySelector('#modalImg');return m.complete && m.naturalWidth>0 && m.src===arguments[0] && getComputedStyle(document.querySelector('#imageModal')).display!=='none'", originals[i]), f"{project} modal {i}")
+                        assert js("return document.querySelector('#modalImg').alt===document.querySelectorAll(arguments[0])[arguments[1]].alt", SEL, i)
+                    check_modal(0)
+                    if project == "katya":
+                        click(".modal-next")
+                        check_modal(1)
+                        click(".modal-prev")
+                        check_modal(0)
+                    click("#imageModal .close")
+                    assert js("return getComputedStyle(document.querySelector('#imageModal')).display==='none'")
+                    print(f"PASS {mode} {project}: {count} WebP thumbnails, original deferred, modal ALT and navigation", flush=True)
+                finally:
+                    call(prefix, method="DELETE")
+    finally:
+        site.shutdown()
+        proc.terminate()
+        proc.wait(timeout=10)
+
+
+if __name__ == "__main__":
+    main()
