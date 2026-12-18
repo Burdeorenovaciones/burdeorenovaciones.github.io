@@ -10,7 +10,6 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
-from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parents[2]
 INDEX = ROOT / "index.html"
@@ -43,6 +42,8 @@ def set_dimension(tag: str, name: str, value: int) -> str:
 
 
 def make_variants() -> tuple[dict, dict]:
+    from PIL import Image, ImageOps
+
     OUT.mkdir(parents=True, exist_ok=True)
     replacements, manifest = {}, {}
     for original, slug, widths, sizes, quality in SPECS:
@@ -91,23 +92,39 @@ def make_variants() -> tuple[dict, dict]:
     return replacements, manifest
 
 
-def update_home(replacements: dict) -> int:
+def update_home(replacements: dict, previous_manifest: dict | None = None) -> int:
     original = INDEX.read_text(encoding="utf-8")
     replaced = 0
+    # Resolve already-optimized sources through the previous manifest, never
+    # infer an original from a filename or overwrite an unrelated responsive image.
+    known_variants = {}
+    for source, entry in (previous_manifest or {}).items():
+        if source in replacements:
+            for variant in entry["variants"]:
+                previous_path = variant["path"]
+                if previous_path in known_variants and known_variants[previous_path] != source:
+                    raise RuntimeError(f"Ambiguous prior variant: {previous_path}")
+                known_variants[previous_path] = source
     img_tag = re.compile(r"<img\b[^>]*>", re.I | re.S)
-    src_re = re.compile(r'\bsrc\s*=\s*(["\'])(.*?)\1', re.I | re.S)
+    src_re = re.compile(r'(?<!\S)src\s*=\s*(["\'])(.*?)\1', re.I | re.S)
 
     def rewrite(match: re.Match) -> str:
         nonlocal replaced
         tag = match.group(0)
         m = src_re.search(tag)
-        if not m or m.group(2) not in replacements:
+        if not m:
             return tag
-        source = m.group(2)
+        current = m.group(2)
+        source = current if current in replacements else known_variants.get(current)
+        if source is None:
+            return tag
         info = replacements[source]
-        # Idempotent when run again after the homepage references are updated.
-        if re.search(r'\bsrcset\s*=', tag, re.I):
+        if current in replacements and re.search(r'(?<!\S)srcset\s*=', tag, re.I):
             raise RuntimeError(f"Unexpected existing srcset on {source}")
+        # Replace only the responsive attributes tied to a known prior variant.
+        if current in known_variants:
+            tag = re.sub(r'\s+(?:srcset|sizes)\s*=\s*(["\']).*?\1', '', tag, flags=re.I | re.S)
+            m = src_re.search(tag)
         attrs = f'src="{info["src"]}" srcset="{info["srcset"]}" sizes="{info["sizes"]}"'
         tag = tag[: m.start()] + attrs + tag[m.end() :]
         tag = set_dimension(tag, "width", info["width"])
@@ -145,8 +162,10 @@ def update_home(replacements: dict) -> int:
 
 
 def main() -> None:
+    manifest_path = OUT / "manifest.json"
+    previous_manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.is_file() else {}
     replacements, manifest = make_variants()
-    updated = update_home(replacements)
+    updated = update_home(replacements, previous_manifest)
     (OUT / "manifest.json").write_text(
         json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
