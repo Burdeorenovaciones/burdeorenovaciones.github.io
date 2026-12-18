@@ -68,6 +68,41 @@ class LocalResourceTests(unittest.TestCase):
                 if expected:
                     self.assertIn(expected, output.getvalue())
 
+    def test_responsive_image_candidates(self):
+        cases = (
+            ('<img src="/small.webp" alt="Example" srcset="/small.webp 400w, /missing.webp 800w">', "img[srcset]: /missing.webp"),
+            ('<picture><source srcset="/missing.webp 2x"><img src="/small.webp" alt="Example"></picture>', "source[srcset]: /missing.webp"),
+            ('<link rel="preload" as="image" imagesrcset="/small.webp 1x, /missing.webp 2x"><img src="/small.webp" alt="Example">', "link[imagesrcset]: /missing.webp"),
+            ('<img alt="Example" srcset="small.webp 1x,\n large.webp 2x">', None),
+            ('<img alt="Example" srcset="small.webp, large.webp">', None),
+            ('<img alt="Example" srcset="data:image/png;base64,AAAA 1x, large.webp 2x">', None),
+            ('<img alt="Example" srcset="data:image/png;base64,AAAA 1x, missing.webp 2x">', "img[srcset]: missing.webp"),
+            ('<img alt="Example" srcset="small.webp 1x, https://example.org/other.webp 2x">', None),
+            ('<img alt="Example" srcset="photo,wide.webp 1x, large.webp?v=2#photo 2x">', None),
+            ('<img alt="Example" srcset="photo%20wide.webp 1x, //burdeorenovaciones.cl/large.webp 2x">', None),
+            ('<img alt="Example" srcset="https://burdeorenovaciones.cl/missing.webp 2x">', "img[srcset]: https://burdeorenovaciones.cl/missing.webp"),
+        )
+        for markup, expected in cases:
+            with self.subTest(markup=markup), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                (root / "blog").mkdir()
+                (root / "robots.txt").write_text(f"Sitemap: {ORIGIN}/sitemap.xml", encoding="utf-8")
+                (root / "sitemap.xml").write_text(
+                    f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{ORIGIN}/blog/</loc></url></urlset>',
+                    encoding="utf-8")
+                for name in ("small.webp", "large.webp", "photo,wide.webp", "photo wide.webp"):
+                    (root / name).write_bytes(b"image fixture")
+                (root / "blog/index.html").write_text(
+                    f'<html><head><base href="/"><title>Blog</title><meta name="description" content="Blog">'
+                    f'<link rel="canonical" href="{ORIGIN}/blog/"></head><body><h1>Blog</h1>{markup}</body></html>',
+                    encoding="utf-8")
+                output = StringIO()
+                with redirect_stdout(output):
+                    result = main(tmp)
+                self.assertEqual(result, int(expected is not None))
+                if expected:
+                    self.assertIn("missing image candidate " + expected, output.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()
