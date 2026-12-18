@@ -644,6 +644,14 @@
   const reabrirWhatsapp = document.getElementById('reabrirWhatsapp');
 
   let whatsappPendiente = null;
+  // Una edición (incluido el consentimiento) invalida inmediatamente el mensaje anterior.
+  function invalidarWhatsappPendiente() {
+    whatsappPendiente = null;
+    pasoFinal.hidden = true;
+  }
+  for (const evento of ['input', 'change', 'reset']) {
+    form.addEventListener(evento, invalidarWhatsappPendiente);
+  }
   reabrirWhatsapp.addEventListener('click', () => {
     if (whatsappPendiente) window.open(whatsappPendiente, '_blank', 'noopener,noreferrer');
   });
@@ -655,8 +663,7 @@
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    pasoFinal.hidden = true;
-    whatsappPendiente = null;
+    invalidarWhatsappPendiente();
 
     if (!form.checkValidity()) {
       form.reportValidity();
@@ -717,7 +724,7 @@
     }
 
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-    // Si el navegador bloquea las pestañas nuevas, el enlace queda disponible.
+    // Si el navegador bloquea las pestañas nuevas, el botón permite reintentar.
     pasoFinal.scrollIntoView({behavior:'smooth', block:'nearest'});
   });
 </script>
