@@ -96,11 +96,36 @@ class GeoDiscoverability(unittest.TestCase):
                 self.assertEqual(list(restrictive_directives(page)), [])
 
     def test_restrictive_meta_fixtures(self):
-        for name in ("robots", "OAI-SearchBot", "Googlebot", "PerplexityBot"):
+        for name in ("robots", *BOTS):
             for value in ("noindex", "none", "nosnippet", "max-snippet:0"):
                 with self.subTest(name=name, value=value):
                     self.assertTrue(list(restrictive_directives(Page(f'<meta name="{name}" content="{value}">'))))
         self.assertFalse(list(restrictive_directives(Page('<meta name="robots" content="index,follow,max-image-preview:large">'))))
+
+    def test_catalog_links_to_canonical_service_nodes(self):
+        business = next(n for n in read_page(ORIGIN).nodes if n.get("@id") == BUSINESS)
+        offers = business["hasOfferCatalog"]["itemListElement"]
+        self.assertEqual(len(offers), len(SERVICES))
+        for offer in offers:
+            item = offer["itemOffered"]
+            url = item["url"]
+            with self.subTest(url=url):
+                service = next(n for n in read_page(url).nodes if n.get("@type") == "Service")
+                self.assertEqual(item.get("@id"), service["@id"])
+                self.assertEqual(item["name"], service["name"])
+                self.assertEqual(item["provider"]["@id"], BUSINESS)
+
+    def test_quote_service_links_to_same_business(self):
+        url = ORIGIN + "cotizacion.html"
+        services = [n for n in read_page(url).nodes if n.get("@type") == "Service"]
+        self.assertEqual(len(services), 1)
+        service = services[0]
+        self.assertEqual(service.get("@id"), url + "#service")
+        self.assertEqual(service["url"], url)
+        business = next(n for n in read_page(ORIGIN).nodes if n.get("@id") == BUSINESS)
+        self.assertEqual(service["provider"].get("@id"), BUSINESS)
+        for key in ("name", "url", "telephone", "email"):
+            self.assertEqual(service["provider"][key], business[key])
 
     def test_services_link_to_same_home_business(self):
         home = read_page(ORIGIN)
