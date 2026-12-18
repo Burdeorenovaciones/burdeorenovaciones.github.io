@@ -23,6 +23,7 @@ class Page(HTMLParser):
         self.titles, self.descriptions, self.canonicals, self.schemas = [], [], [], []
         self.robots, self.h1 = [], 0
         self.images, self.links = [], []
+        self.base_href = None
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -36,6 +37,8 @@ class Page(HTMLParser):
             self.links.append(a["href"])
         if not self.head:
             return
+        if tag == "base" and self.base_href is None and a.get("href") is not None:
+            self.base_href = a["href"]
         if tag == "title":
             self.in_title = True
             self.titles.append("")
@@ -74,6 +77,11 @@ def target(root, url):
     return p / "index.html" if p.is_dir() or path.endswith("/") else p
 
 
+def blocks_indexing(values):
+    return any(token.strip().lower() in ("noindex", "none")
+               for value in values for token in value.split(","))
+
+
 def main(root_arg="."):
     root = Path(root_arg).resolve()
     errors, warnings = [], []
@@ -106,7 +114,7 @@ def main(root_arg="."):
         except (OSError, ValueError) as exc:
             errors.append(f"{url}: {exc}")
             continue
-        if any("noindex" in r.lower() or "none" in r.lower().split(",") for r in page.robots):
+        if blocks_indexing(page.robots):
             errors.append(f"{url}: noindex in sitemap")
         for name, values, seen in (("title", page.titles, titles), ("description", page.descriptions, descriptions)):
             if len(values) != 1 or not values[0].strip():
@@ -125,29 +133,30 @@ def main(root_arg="."):
                 json.loads(raw)
             except ValueError as exc:
                 errors.append(f"{url}: invalid JSON-LD: {exc}")
+        resource_base = urljoin(url, page.base_href or "")
         for img in page.images:
             src = img.get("src") or ""
             if "alt" not in img:
                 warnings.append(f"{url}: image missing alt: {src}")
             if src and not src.startswith(("data:", "blob:")):
-                full = urljoin(url, src)
+                full = urljoin(resource_base, src)
                 if urlsplit(full).netloc == "burdeorenovaciones.cl":
                     p = target(root, full)
                     if not p.is_file():
-                        warnings.append(f"{url}: missing image {src}")
+                        errors.append(f"{url}: missing image {src}")
                     elif p.stat().st_size > 450 * 1024:
                         warnings.append(f"{url}: image over 450 KiB: {src}")
         for href in page.links:
-            full = urljoin(url, href)
+            full = urljoin(resource_base, href)
             if urlsplit(full).netloc == "burdeorenovaciones.cl":
                 if not target(root, full).is_file():
-                    warnings.append(f"{url}: missing local link {href}")
+                    errors.append(f"{url}: missing local link {href}")
     for p in root.rglob("*.html"):
         if any(x in p.relative_to(root).parts for x in (".git", "node_modules", ".github", "prototype")) or p.resolve() in listed:
             continue
         page = Page()
         page.feed(p.read_text(encoding="utf-8"))
-        if not any("noindex" in r.lower() for r in page.robots):
+        if not blocks_indexing(page.robots):
             warnings.append(f"{p.relative_to(root)}: HTML not in sitemap")
     for msg in warnings:
         print("WARN:", msg)
