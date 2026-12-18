@@ -141,7 +141,7 @@
     .whatsapp-next>i{color:var(--burdeo);font-size:1.65rem;line-height:1.1}
     .whatsapp-next strong{font-size:.9rem;color:var(--burdeo)}
     .whatsapp-next p{font-size:.82rem;color:#59524f;line-height:1.65;margin:7px 0}
-    .whatsapp-next a{color:var(--burdeo);font-size:.84rem;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+    .whatsapp-next button{background:none;border:0;padding:0;cursor:pointer;font-family:inherit;color:var(--burdeo);font-size:.84rem;font-weight:700;text-decoration:underline;text-underline-offset:3px}
     .upload-instructions{font-size:.86rem;color:#554f4b;line-height:1.6}
     @media(max-width:640px){.form-actions .submit-btn{width:100%;justify-content:center}}
 
@@ -547,7 +547,7 @@
             <div>
               <strong>Un último paso: envía tu mensaje en WhatsApp</strong>
               <p>Ya preparamos tu mensaje. Revisa el chat que se abrió, adjunta tus fotografías si las tienes y pulsa «Enviar». Si cerraste WhatsApp, puedes volver a abrirlo aquí.</p>
-              <a id="reabrirWhatsapp" href="https://wa.me/56967797864" target="_blank" rel="noopener noreferrer">Abrir nuevamente WhatsApp <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+              <button id="reabrirWhatsapp" type="button">Abrir nuevamente WhatsApp <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></button>
             </div>
           </div>
         </form>
@@ -643,6 +643,19 @@
   const pasoFinal = document.getElementById('whatsappPasoFinal');
   const reabrirWhatsapp = document.getElementById('reabrirWhatsapp');
 
+  let whatsappPendiente = null;
+  // Una edición (incluido el consentimiento) invalida inmediatamente el mensaje anterior.
+  function invalidarWhatsappPendiente() {
+    whatsappPendiente = null;
+    pasoFinal.hidden = true;
+  }
+  for (const evento of ['input', 'change', 'reset']) {
+    form.addEventListener(evento, invalidarWhatsappPendiente);
+  }
+  reabrirWhatsapp.addEventListener('click', () => {
+    if (whatsappPendiente) window.open(whatsappPendiente, '_blank', 'noopener,noreferrer');
+  });
+
   // La web solo prepara el mensaje; WhatsApp controla el envío efectivo.
   form.querySelectorAll('input, textarea').forEach(campo => {
     campo.addEventListener('input', () => campo.setCustomValidity(''));
@@ -650,7 +663,7 @@
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    pasoFinal.hidden = true;
+    invalidarWhatsappPendiente();
 
     if (!form.checkValidity()) {
       form.reportValidity();
@@ -693,21 +706,25 @@
     ].filter(Boolean).join('\n');
 
     const whatsappUrl = 'https://wa.me/56967797864?text=' + encodeURIComponent(texto);
-    reabrirWhatsapp.href = whatsappUrl;
+    // No exponer el texto personal como href susceptible de medición automática.
+    whatsappPendiente = whatsappUrl;
     pasoFinal.hidden = false;
 
     // Intención de contacto, NO una cotización recibida.
     // Nunca enviar nombres, teléfonos, correos ni mensajes a Analytics.
-    if (typeof gtag === 'function') {
-      gtag('event', 'quote_whatsapp_intent', {
-        form_name: 'cotizacion_burdeo',
-        project_type: datos.tipo
-      });
+    try {
+      if (typeof gtag === 'function') {
+        gtag('event', 'quote_whatsapp_intent', {
+          form_name: 'cotizacion_burdeo',
+          project_type: datos.tipo
+        });
+      }
+    } catch {
+      // La medición es opcional y nunca debe impedir el contacto.
     }
 
-    const chat = window.open(whatsappUrl, '_blank');
-    if (chat) chat.opener = null;
-    // Si el navegador bloquea las pestañas nuevas, el enlace queda disponible.
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    // Si el navegador bloquea las pestañas nuevas, el botón permite reintentar.
     pasoFinal.scrollIntoView({behavior:'smooth', block:'nearest'});
   });
 </script>
