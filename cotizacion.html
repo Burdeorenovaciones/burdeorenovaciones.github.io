@@ -698,11 +698,15 @@
 
     // Intención de contacto, NO una cotización recibida.
     // Nunca enviar nombres, teléfonos, correos ni mensajes a Analytics.
-    if (typeof gtag === 'function') {
-      gtag('event', 'quote_whatsapp_intent', {
-        form_name: 'cotizacion_burdeo',
-        project_type: datos.tipo
-      });
+    try {
+      if (typeof gtag === 'function') {
+        gtag('event', 'quote_whatsapp_intent', {
+          form_name: 'cotizacion_burdeo',
+          project_type: datos.tipo
+        });
+      }
+    } catch {
+      // La medición es opcional y nunca debe impedir el contacto.
     }
 
     const chat = window.open(whatsappUrl, '_blank');
