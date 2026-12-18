@@ -18,8 +18,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
-
     <style>
         :root {
             --burdeo: #800020;
@@ -357,7 +355,7 @@
 
 <body>
 
-<header class="br-site-header"><div class="br-site-container"><nav class="br-site-nav" aria-label="Navegación principal"><a class="br-site-logo" href="/" aria-label="Burdeo Renovaciones - Inicio"><img src="../img/LOGO BURDEO.png" alt="Burdeo Renovaciones"></a><div class="br-nav-links"><a href="/">Inicio</a><a href="/#about">Nosotros</a><a href="../remodelaciones-puerto-montt.html">Servicios</a><a href="../proyectos.html" class="active" aria-current="page">Proyectos</a><a href="/#reviews">Opiniones</a><a href="../cotizacion.html">Cotización</a></div><button class="br-menu-toggle" id="brMenuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="brMobileMenu">☰</button><div class="br-mobile-menu" id="brMobileMenu"><a href="/">Inicio</a><a href="/#about">Nosotros</a><a href="../remodelaciones-puerto-montt.html">Servicios</a><a href="../proyectos.html"><strong>Proyectos</strong></a><a href="/#reviews">Opiniones</a><a href="../cotizacion.html">Cotización</a><a href="https://wa.me/56967797864" target="_blank" rel="noopener noreferrer" class="br-mobile-cta">Cotizar por WhatsApp</a></div></nav></div></header>
+<header class="br-site-header"><div class="br-site-container"><nav class="br-site-nav" aria-label="Navegación principal"><a class="br-site-logo" href="/" aria-label="Burdeo Renovaciones - Inicio"><img src="../img/optimizadas/logo-burdeo-512.webp" alt="Burdeo Renovaciones"></a><div class="br-nav-links"><a href="/">Inicio</a><a href="/#about">Nosotros</a><a href="../remodelaciones-puerto-montt.html">Servicios</a><a href="../proyectos.html" class="active" aria-current="page">Proyectos</a><a href="/#reviews">Opiniones</a><a href="../cotizacion.html">Cotización</a></div><button class="br-menu-toggle" id="brMenuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="brMobileMenu">☰</button><div class="br-mobile-menu" id="brMobileMenu"><a href="/">Inicio</a><a href="/#about">Nosotros</a><a href="../remodelaciones-puerto-montt.html">Servicios</a><a href="../proyectos.html"><strong>Proyectos</strong></a><a href="/#reviews">Opiniones</a><a href="../cotizacion.html">Cotización</a><a href="https://wa.me/56967797864" target="_blank" rel="noopener noreferrer" class="br-mobile-cta">Cotizar por WhatsApp</a></div></nav></div></header>
 
 <main class="container">
 
@@ -380,26 +378,6 @@
             </p>
         </div>
     </section>
-
-    <div class="3d-container">
-        <div class="viewer-wrapper">
-            <model-viewer 
-                src="" 
-                alt="Modelo 3D Cocina Proyecto Chacana"
-                auto-rotate 
-                camera-controls 
-                shadow-intensity="1"
-                loading="eager"
-                ar>
-            </model-viewer>
-        </div>
-
-        <div style="text-align:center; margin-bottom:20px;">
-            <button id="open3D" class="btn-3d">
-                <i class="fas fa-cube"></i> Ver modelo 3D en pantalla completa
-            </button>
-        </div>
-    </div>
 
     <div class="gallery-title">
         <h3>Detalles del Proyecto</h3>
@@ -453,18 +431,6 @@
     <img id="modalImg" alt="Vista ampliada proyecto">
 </div>
 
-<div id="modal3D" class="modal-3d-overlay">
-    <span id="close3D" class="close-3d">&times;</span>
-    <model-viewer 
-        src="" 
-        alt="Modelo 3D Cocina Proyecto Chacana Fullscreen"
-        auto-rotate 
-        camera-controls 
-        shadow-intensity="1"
-        style="width: 100%; height: 100%;">
-    </model-viewer>
-</div>
-
 <script>
     // --- Lógica del Carrusel de Imágenes ---
     const modal = document.getElementById("imageModal");
@@ -498,28 +464,6 @@
         if (e.target === modal) { modal.style.display = "none"; }
     }
 
-    // --- Lógica del Modal 3D ---
-    const modal3D = document.getElementById("modal3D");
-    const open3DBtn = document.getElementById("open3D");
-    const close3DBtn = document.getElementById("close3D");
-
-    if(open3DBtn) { // Solo activa si el botón existe (por ahora está oculto)
-        open3DBtn.addEventListener('click', function() {
-            modal3D.style.display = "block";
-        });
-    }
-
-    if(close3DBtn) {
-        close3DBtn.addEventListener('click', function() {
-            modal3D.style.display = "none";
-        });
-    }
-
-    window.addEventListener('click', function(e) {
-        if (e.target === modal3D) {
-            modal3D.style.display = "none";
-        }
-    });
 </script>
 
 <script>const brMenuToggle=document.getElementById('brMenuToggle');const brMobileMenu=document.getElementById('brMobileMenu');if(brMenuToggle&&brMobileMenu){brMenuToggle.addEventListener('click',()=>{const open=brMobileMenu.classList.toggle('open');brMenuToggle.setAttribute('aria-expanded',String(open));});brMobileMenu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{brMobileMenu.classList.remove('open');brMenuToggle.setAttribute('aria-expanded','false');}));}</script></body>
