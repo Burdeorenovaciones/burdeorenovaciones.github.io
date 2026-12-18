@@ -363,7 +363,7 @@
 <header class="br-site-header">
   <div class="br-site-container">
     <nav class="br-site-nav" aria-label="Navegación principal">
-      <a class="br-site-logo" href="/" aria-label="Burdeo Renovaciones - Inicio"><img src="../img/LOGO BURDEO.png" alt="Burdeo Renovaciones"></a>
+      <a class="br-site-logo" href="/" aria-label="Burdeo Renovaciones - Inicio"><img src="../img/optimizadas/logo-burdeo-512.webp" alt="Burdeo Renovaciones"></a>
       <div class="br-nav-links">
         <a href="/">Inicio</a><a href="/#about">Nosotros</a><a href="../remodelaciones-puerto-montt.html">Servicios</a><a href="../proyectos.html" class="active" aria-current="page">Proyectos</a><a href="/#reviews">Opiniones</a><a href="../cotizacion.html">Cotización</a>
       </div>
@@ -396,26 +396,6 @@
             </p>
         </div>
     </section>
-
-    <div class="container-3d-hidden">
-        <div class="viewer-wrapper">
-            <model-viewer 
-                src="" 
-                alt="Modelo 3D Casa Katya"
-                auto-rotate 
-                camera-controls 
-                shadow-intensity="1"
-                loading="eager"
-                ar>
-            </model-viewer>
-        </div>
-
-        <div style="text-align:center; margin-bottom:20px;">
-            <button id="open3D" class="btn-3d">
-                <i class="fas fa-cube"></i> Ver modelo 3D en pantalla completa
-            </button>
-        </div>
-    </div>
 
     <div class="gallery-title">
         <h3>Transformación del Espacio</h3>
@@ -467,18 +447,6 @@
     <img id="modalImg" alt="Vista ampliada proyecto">
 </div>
 
-<div id="modal3D" class="modal-3d-overlay">
-    <span id="close3D" class="close-3d">&times;</span>
-    <model-viewer 
-        src="" 
-        alt="Modelo 3D Casa Katya Fullscreen"
-        auto-rotate 
-        camera-controls 
-        shadow-intensity="1"
-        style="width: 100%; height: 100%;">
-    </model-viewer>
-</div>
-
 <script>
     // --- Lógica del Carrusel de Imágenes ---
     const modal = document.getElementById("imageModal");
@@ -512,28 +480,6 @@
         if (e.target === modal) { modal.style.display = "none"; }
     }
 
-    // --- Lógica del Modal 3D ---
-    const modal3D = document.getElementById("modal3D");
-    const open3DBtn = document.getElementById("open3D");
-    const close3DBtn = document.getElementById("close3D");
-
-    if(open3DBtn) {
-        open3DBtn.addEventListener('click', function() {
-            modal3D.style.display = "block";
-        });
-    }
-
-    if(close3DBtn) {
-        close3DBtn.addEventListener('click', function() {
-            modal3D.style.display = "none";
-        });
-    }
-
-    window.addEventListener('click', function(e) {
-        if (e.target === modal3D) {
-            modal3D.style.display = "none";
-        }
-    });
 </script>
 
 <script>
