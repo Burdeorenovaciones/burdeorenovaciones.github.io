@@ -332,7 +332,7 @@
 
     <section class="gallery-grid">
         <div class="gallery-item">
-            <img src="../img/cocinas/william-puertasur/portada.png" alt="Cocina moderna gris en Puerta Sur Puerto Montt" loading="lazy">
+            <img src="../img/optimizadas/cocina-william-652.webp" srcset="../img/optimizadas/cocina-william-480.webp 480w, ../img/optimizadas/cocina-william-652.webp 652w" sizes="(max-width: 768px) calc(100vw - 40px), (max-width: 979px) calc((100vw - 60px) / 2), 374px" data-full-src="../img/cocinas/william-puertasur/portada.png" width="652" height="869" alt="Cocina moderna gris en Puerta Sur Puerto Montt" loading="lazy" decoding="async">
         </div>
         
         <div class="gallery-item">
@@ -388,7 +388,9 @@
         if (index < 0) index = galleryImages.length - 1;
         if (index >= galleryImages.length) index = 0;
         currentIndex = index;
-        modalImg.src = galleryImages[currentIndex].src;
+        const selectedImage = galleryImages[currentIndex];
+        modalImg.src = selectedImage.dataset.fullSrc || selectedImage.src;
+        modalImg.alt = selectedImage.alt;
         modal.style.display = "flex";
     }
 

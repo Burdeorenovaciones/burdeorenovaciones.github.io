@@ -1551,7 +1551,7 @@
 
     <div id="imageModal" class="modal">
         <button class="close" type="button" aria-label="Cerrar imagen">&times;</button>
-        <img class="modal-content" id="img01">
+        <img class="modal-content" id="img01" alt="">
     </div>
 
     <script>
@@ -1593,6 +1593,7 @@
             imgTrigger.onclick = function(){
                 modal.style.display = "block";
                 modalImg.src = this.src;
+                modalImg.alt = this.alt;
             }
         }
 

@@ -81,6 +81,7 @@ class LocalResourceTests(unittest.TestCase):
             ('<img alt="Example" srcset="photo,wide.webp 1x, large.webp?v=2#photo 2x">', None),
             ('<img alt="Example" srcset="photo%20wide.webp 1x, //burdeorenovaciones.cl/large.webp 2x">', None),
             ('<img alt="Example" srcset="https://burdeorenovaciones.cl/missing.webp 2x">', "img[srcset]: https://burdeorenovaciones.cl/missing.webp"),
+            ('<img src="small.webp" alt="Example" data-full-src="large.webp">', None),
         )
         for markup, expected in cases:
             with self.subTest(markup=markup), tempfile.TemporaryDirectory() as tmp:
@@ -102,6 +103,33 @@ class LocalResourceTests(unittest.TestCase):
                 self.assertEqual(result, int(expected is not None))
                 if expected:
                     self.assertIn("missing image candidate " + expected, output.getvalue())
+
+    def test_gallery_original_is_valid_local_file(self):
+        cases = (("original.jpg", True), ("missing.jpg", False),
+                 ("https://example.org/photo.jpg", False), ("", False))
+        for original, valid in cases:
+            with self.subTest(original=original), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                (root / "robots.txt").write_text(f"Sitemap: {ORIGIN}/sitemap.xml", encoding="utf-8")
+                (root / "sitemap.xml").write_text(
+                    f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{ORIGIN}/</loc></url></urlset>',
+                    encoding="utf-8")
+                # Heavy originals are intentionally allowed because only the modal requests them.
+                (root / "original.jpg").write_bytes(b"x" * (451 * 1024))
+                (root / "small.webp").write_bytes(b"fixture")
+                (root / "index.html").write_text(
+                    f'<html><head><title>Example</title><meta name="description" content="Example">'
+                    f'<link rel="canonical" href="{ORIGIN}/"></head><body><h1>Example</h1>'
+                    f'<img src="small.webp" alt="Example" data-full-src="{original}"></body></html>',
+                    encoding="utf-8")
+                output = StringIO()
+                with redirect_stdout(output):
+                    result = main(tmp)
+                self.assertEqual(result, int(not valid))
+                if valid:
+                    self.assertIn("warnings: 0", output.getvalue())
+                else:
+                    self.assertIn("invalid gallery original", output.getvalue())
 
 
 if __name__ == "__main__":
