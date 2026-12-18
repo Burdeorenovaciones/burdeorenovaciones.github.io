@@ -23,6 +23,7 @@ class Page(HTMLParser):
         self.titles, self.descriptions, self.canonicals, self.schemas = [], [], [], []
         self.robots, self.h1 = [], 0
         self.images, self.links = [], []
+        self.image_candidates = []
         self.base_href = None
 
     def handle_starttag(self, tag, attrs):
@@ -33,6 +34,13 @@ class Page(HTMLParser):
             self.h1 += 1
         if tag == "img":
             self.images.append(a)
+        if tag in ("img", "source") and a.get("srcset"):
+            self.image_candidates.extend((f"{tag}[srcset]", candidate)
+                                         for candidate in srcset_urls(a["srcset"]))
+        if (tag == "link" and "preload" in (a.get("rel") or "").lower().split()
+                and (a.get("as") or "").lower() == "image" and a.get("imagesrcset")):
+            self.image_candidates.extend(("link[imagesrcset]", candidate)
+                                         for candidate in srcset_urls(a["imagesrcset"]))
         if tag == "a" and a.get("href"):
             self.links.append(a["href"])
         if not self.head:
@@ -67,6 +75,43 @@ class Page(HTMLParser):
             self.titles[-1] += data
         if self.in_schema:
             self.schemas[-1] += data
+
+
+
+def srcset_urls(value):
+    """Yield candidate URLs following HTML's srcset token boundaries.
+
+    This checks resource existence, not descriptor validity or browser selection.
+    Commas inside URLs (notably data URLs) are not separators.
+    """
+    whitespace = " \t\n\f\r"
+    i = 0
+    while i < len(value):
+        while i < len(value) and value[i] in whitespace + ",":
+            i += 1
+        start = i
+        while i < len(value) and value[i] not in whitespace:
+            i += 1
+        candidate = value[start:i]
+        if not candidate:
+            break
+        if candidate.endswith(","):
+            candidate = candidate.rstrip(",")
+            if candidate:
+                yield candidate
+            continue
+        yield candidate
+        # Skip the optional descriptor(s) until a comma outside parentheses.
+        depth = 0
+        while i < len(value):
+            char = value[i]
+            i += 1
+            if char == "," and depth == 0:
+                break
+            if char == "(":
+                depth += 1
+            elif char == ")" and depth:
+                depth -= 1
 
 
 def target(root, url):
@@ -146,6 +191,19 @@ def main(root_arg="."):
                         errors.append(f"{url}: missing image {src}")
                     elif p.stat().st_size > 450 * 1024:
                         warnings.append(f"{url}: image over 450 KiB: {src}")
+        for attribute, candidate in page.image_candidates:
+            try:
+                full = urljoin(resource_base, candidate)
+                resolved = urlsplit(full)
+                if resolved.scheme not in ("http", "https") or resolved.netloc != "burdeorenovaciones.cl":
+                    continue
+                p = target(root, full)
+                if not p.is_file():
+                    errors.append(f"{url}: missing image candidate {attribute}: {candidate}")
+                elif p.stat().st_size > 450 * 1024:
+                    warnings.append(f"{url}: image candidate over 450 KiB: {attribute}: {candidate}")
+            except (OSError, ValueError) as exc:
+                errors.append(f"{url}: invalid image candidate {attribute}: {candidate}: {exc}")
         for href in page.links:
             full = urljoin(resource_base, href)
             if urlsplit(full).netloc == "burdeorenovaciones.cl":
