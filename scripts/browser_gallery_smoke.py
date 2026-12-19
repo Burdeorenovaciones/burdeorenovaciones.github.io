@@ -108,9 +108,24 @@ def main():
                     assert js("return innerWidth") <= (450 if mode == "mobile" else 1600)
                     originals = js("return [...document.querySelectorAll(arguments[0])].map(i=>new URL(i.dataset.fullSrc,location.href).href)", SEL)
                     assert len(originals) == count, (project, len(originals))
-                    for i in range(count):
-                        js("document.querySelectorAll(arguments[0])[arguments[1]].scrollIntoView({block:'center',behavior:'instant'})", SEL, i)
-                        wait(lambda: js("const i=document.querySelectorAll(arguments[0])[arguments[1]];return i.complete && i.naturalWidth>0 && i.currentSrc.includes('/optimizadas/')", SEL, i), f"{project} thumbnail {i}")
+                    all_gallery = ".gallery-grid img"
+                    total = js("return document.querySelectorAll(arguments[0]).length", all_gallery)
+                    # Scroll every gallery item into view, including existing images.
+                    for i in range(total):
+                        js("document.querySelectorAll(arguments[0])[arguments[1]].scrollIntoView({block:'center',behavior:'instant'})", all_gallery, i)
+                        wait(lambda: js("const i=document.querySelectorAll(arguments[0])[arguments[1]];return i.complete && i.naturalWidth>0", all_gallery, i), f"{project} gallery image {i}")
+                    assert js("return [...document.querySelectorAll(arguments[0])].every(i=>i.currentSrc.includes('/optimizadas/'))", SEL)
+                    # complete/naturalWidth alone do not guarantee painted pixels.
+                    # Decode all images and let Chrome paint before capturing.
+                    def settle_gallery():
+                        ready = call(prefix + "/execute/async", {"script": """
+                            const selector=arguments[0], done=arguments[arguments.length-1];
+                            Promise.all([...document.querySelectorAll(selector)].map(i=>i.decode()))
+                              .then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(true))))
+                              .catch(()=>done(false));
+                            """, "args": [all_gallery]})
+                        assert ready, f"{project} gallery decode and paint"
+                    settle_gallery()
                     assert not js("return performance.getEntriesByType('resource').some(e=>arguments[0].includes(e.name))", originals), "Original loaded before modal"
                     modal_selector = "#img01" if project == "proyecto-frutillar" else (
                         "#modalImage" if project == "proyecto-las-quemas" else "#modalImg")
@@ -121,11 +136,11 @@ def main():
                              f"{project} modal {expected}")
                         assert js("return document.querySelector(arguments[0]).alt===arguments[1]", modal_selector, alt), project
 
-                    all_gallery = ".gallery-grid img"
                     for i in range(count):
                         js("document.querySelectorAll(arguments[0])[arguments[1]].scrollIntoView({block:'center',behavior:'instant'})", SEL, i)
                         alt = js("return document.querySelectorAll(arguments[0])[arguments[1]].alt", SEL, i)
                         if i == 0:
+                            settle_gallery()
                             gallery_screenshot("thumbnail")
                         click(SEL, i)
                         check_modal(originals[i], alt)
@@ -145,7 +160,7 @@ def main():
                                 check_modal(originals[i], alt)
                         click("#imageModal .close")
                         assert js("return getComputedStyle(document.querySelector('#imageModal')).display==='none'"), project
-                    print(f"PASS {mode} {project}: {count} decoded WebP thumbnails, all originals deferred and restored, modal ALT and navigation", flush=True)
+                    print(f"PASS {mode} {project}: {total} gallery images decoded ({count} optimized WebP), all originals deferred and restored, modal ALT and navigation", flush=True)
                     if project == "proyecto-luigi":
                         call(prefix + "/url", {"url": origin + "/remodelaciones-puerto-montt.html"})
                         link = 'a[href="muebles-a-medida-puerto-montt.html#closets"]'
@@ -246,3 +261,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
