@@ -1,0 +1,810 @@
+{
+  "entries": [
+    {
+      "source": "img/cocinas/muermos/chacana/PROCESO-1.jpg",
+      "source_git_blob": "d9b7d55acacd5573c6ebcd4904ed45b6c045d764",
+      "source_bytes": 2075034,
+      "page": "cocinas/proyecto-chacana.html",
+      "original_width": 2160,
+      "original_height": 3840,
+      "alpha": false,
+      "variants": [
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-chacana-00-600.webp",
+          "width": 600,
+          "height": 1067,
+          "bytes": 117718,
+          "quality": 85,
+          "psnr": 37.21,
+          "display_psnr": 42.52,
+          "sha": "a058091200b65c995ce9a5a010640d82b8b4610532226978700d7298513bf8a9"
+        },
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-chacana-00-1200.webp",
+          "width": 1200,
+          "height": 2133,
+          "bytes": 370884,
+          "quality": 85,
+          "psnr": 38.81,
+          "display_psnr": 46.84,
+          "sha": "bfe2b7418fc0480f43618631640e0de9180859cca93e2c701004733f4f36dfea"
+        }
+      ]
+    },
+    {
+      "source": "img/cocinas/frutillar/PROCESO_4_FRUTILLAR.jpg",
+      "source_git_blob": "af93671f58f0e93dbfda43a4268d3827f0269726",
+      "source_bytes": 1829442,
+      "page": "cocinas/proyecto-frutillar.html",
+      "original_width": 2256,
+      "original_height": 4000,
+      "alpha": false,
+      "variants": [
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-frutillar-01-600.webp",
+          "width": 600,
+          "height": 1064,
+          "bytes": 85264,
+          "quality": 85,
+          "psnr": 38.41,
+          "display_psnr": 43.92,
+          "sha": "49cafc51bfacce94b27bb96b2f69be8cef04b7eb846823f5461c960a4615dd4c"
+        },
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-frutillar-01-1200.webp",
+          "width": 1200,
+          "height": 2128,
+          "bytes": 310672,
+          "quality": 85,
+          "psnr": 38.56,
+          "display_psnr": 47.69,
+          "sha": "a3bdd7e2084e40501cc334a1c7874367c306d20ab0be8f35732359f41fb98aab"
+        }
+      ]
+    },
+    {
+      "source": "img/cocinas/frutillar/PROCESO_3_FRUTILLAR.jpg",
+      "source_git_blob": "255d755010b9c4c245b3dda8680bb1b1e237a4c7",
+      "source_bytes": 1805916,
+      "page": "cocinas/proyecto-frutillar.html",
+      "original_width": 2268,
+      "original_height": 4032,
+      "alpha": false,
+      "variants": [
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-frutillar-02-600.webp",
+          "width": 600,
+          "height": 1067,
+          "bytes": 104034,
+          "quality": 85,
+          "psnr": 38.61,
+          "display_psnr": 43.29,
+          "sha": "5aaa48acc63678069e1a0f06b4787b6b5acf549b98f8c7460a76eac761b7b0a1"
+        },
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-frutillar-02-1200.webp",
+          "width": 1200,
+          "height": 2133,
+          "bytes": 301922,
+          "quality": 85,
+          "psnr": 39.11,
+          "display_psnr": 47.31,
+          "sha": "0a93da8fb0496977468d56e287d646ba6d17a7ffde901d2ac006e6af0d4eda88"
+        }
+      ]
+    },
+    {
+      "source": "img/cocinas/muermos/chacana/PROCESO-1.1.jpg",
+      "source_git_blob": "362b93d1955bd45984e3f7633a0ce1c6f57c60b6",
+      "source_bytes": 1752510,
+      "page": "cocinas/proyecto-chacana.html",
+      "original_width": 2160,
+      "original_height": 3840,
+      "alpha": false,
+      "variants": [
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-chacana-03-600.webp",
+          "width": 600,
+          "height": 1067,
+          "bytes": 92572,
+          "quality": 85,
+          "psnr": 38.34,
+          "display_psnr": 43.32,
+          "sha": "01590ac4c3b828fa830752036699fbd9fba5760170969646fbbf2887ced98c62"
+        },
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-chacana-03-1200.webp",
+          "width": 1200,
+          "height": 2133,
+          "bytes": 286842,
+          "quality": 85,
+          "psnr": 39.43,
+          "display_psnr": 47.06,
+          "sha": "064b3bee2551479d30a4dbfac2688a62c7bf34fec6a05506b94a5902f0ba485f"
+        }
+      ]
+    },
+    {
+      "source": "img/cocinas/alerce/FT/proceso-1.jpg",
+      "source_git_blob": "74587f758fce6f0a9acb9bf06887bfbb55f63e4e",
+      "source_bytes": 1045591,
+      "page": "cocinas/proyecto-ft.html",
+      "original_width": 1536,
+      "original_height": 2048,
+      "alpha": false,
+      "variants": [
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-ft-04-600.webp",
+          "width": 600,
+          "height": 800,
+          "bytes": 91890,
+          "quality": 85,
+          "psnr": 37.43,
+          "display_psnr": 41.55,
+          "sha": "19ba7a8029a05ee442f3e11391f93885b7a9897a987d169aec9a33dff9e767e6"
+        },
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-ft-04-1200.webp",
+          "width": 1200,
+          "height": 1600,
+          "bytes": 315744,
+          "quality": 85,
+          "psnr": 38.68,
+          "display_psnr": 46.03,
+          "sha": "2383f9f51003bf6d42fa711a688ff6ec7fccba3f2d665013875d357a02b071f7"
+        }
+      ]
+    },
+    {
+      "source": "img/cocinas/puerta-sur/luigui/proceso-1.png",
+      "source_git_blob": "1a54a1ba54556605106772fee82d3fcabd412b7e",
+      "source_bytes": 980557,
+      "page": "cocinas/proyecto-luigi.html",
+      "original_width": 652,
+      "original_height": 869,
+      "alpha": false,
+      "variants": [
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-luigi-05-600.webp",
+          "width": 600,
+          "height": 800,
+          "bytes": 51154,
+          "quality": 85,
+          "psnr": 39.51,
+          "display_psnr": 43.71,
+          "sha": "9be775bf0b8b14d160c273d35e314f08ed664b8e660f9a0c540dfc782d9de4ba"
+        },
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-luigi-05-652.webp",
+          "width": 652,
+          "height": 869,
+          "bytes": 65320,
+          "quality": 85,
+          "psnr": 39.3,
+          "display_psnr": 44.54,
+          "sha": "e4e3574195b6c7f3ec708965b374d2c3441d4861caf17afe12a01164e8142eb7"
+        }
+      ]
+    },
+    {
+      "source": "img/cocinas/alerce/FT/proceso-8.png",
+      "source_git_blob": "3aa9ba9d50ac8f19f65b711c6fc280d5eb30a018",
+      "source_bytes": 955203,
+      "page": "cocinas/proyecto-ft.html",
+      "original_width": 652,
+      "original_height": 869,
+      "alpha": false,
+      "variants": [
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-ft-06-600.webp",
+          "width": 600,
+          "height": 800,
+          "bytes": 55296,
+          "quality": 85,
+          "psnr": 39.76,
+          "display_psnr": 43.49,
+          "sha": "2d26ffd096e81f8af1713dab521c17d3a123c922b8e670329f76b6ad696e0b4e"
+        },
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-ft-06-652.webp",
+          "width": 652,
+          "height": 869,
+          "bytes": 66678,
+          "quality": 85,
+          "psnr": 39.88,
+          "display_psnr": 44.2,
+          "sha": "08d35db218fcd20c7a50df538791705af50de18db699891a2738303d8e7607a2"
+        }
+      ]
+    },
+    {
+      "source": "img/cocinas/alerce/FT/proceso-2.jpg",
+      "source_git_blob": "7f7e4d12c25810ba311bb187a51c8ee5c70812d7",
+      "source_bytes": 942089,
+      "page": "cocinas/proyecto-ft.html",
+      "original_width": 1536,
+      "original_height": 2048,
+      "alpha": false,
+      "variants": [
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-ft-07-600.webp",
+          "width": 600,
+          "height": 800,
+          "bytes": 72304,
+          "quality": 85,
+          "psnr": 38.23,
+          "display_psnr": 42.25,
+          "sha": "24e8ac5f8d32e28dded2aae36952f2e6ae4e41f3d92b6adf0c7e359c5565d448"
+        },
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-ft-07-1200.webp",
+          "width": 1200,
+          "height": 1600,
+          "bytes": 257626,
+          "quality": 85,
+          "psnr": 39.08,
+          "display_psnr": 46.24,
+          "sha": "1d759e7206d84cda94c2452a3a1c2ebe17a2f21a9de6bbfd83ea5c29ba91844e"
+        }
+      ]
+    },
+    {
+      "source": "img/cocinas/alerce/FT/proceso-7.png",
+      "source_git_blob": "c965574734c2209feec42533269a42c2ea4a2a1e",
+      "source_bytes": 898251,
+      "page": "cocinas/proyecto-ft.html",
+      "original_width": 652,
+      "original_height": 869,
+      "alpha": false,
+      "variants": [
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-ft-08-600.webp",
+          "width": 600,
+          "height": 800,
+          "bytes": 51106,
+          "quality": 85,
+          "psnr": 39.96,
+          "display_psnr": 43.46,
+          "sha": "e258dfc8e82e8e1bd41d4f76129b8148242ceca48c6122fd3f34e677d9ea710f"
+        },
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-ft-08-652.webp",
+          "width": 652,
+          "height": 869,
+          "bytes": 63626,
+          "quality": 85,
+          "psnr": 40.12,
+          "display_psnr": 44.28,
+          "sha": "698fe958d8a65777f611ebbe49a9d87167d00c0c100d6f2aa8849ee2705ba920"
+        }
+      ]
+    },
+    {
+      "source": "img/cocinas/alerce/FT/proceso-3.jpg",
+      "source_git_blob": "e8b6ee55d3d16b58b2511855bbc44a9461b05ef8",
+      "source_bytes": 882222,
+      "page": "cocinas/proyecto-ft.html",
+      "original_width": 1536,
+      "original_height": 2048,
+      "alpha": false,
+      "variants": [
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-ft-09-600.webp",
+          "width": 600,
+          "height": 800,
+          "bytes": 66588,
+          "quality": 85,
+          "psnr": 38.21,
+          "display_psnr": 41.94,
+          "sha": "e2d92462d4424f38560ab60abbfc24114990d44b1f17dd41d7a9ddb8b56e1f34"
+        },
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-ft-09-1200.webp",
+          "width": 1200,
+          "height": 1600,
+          "bytes": 222924,
+          "quality": 85,
+          "psnr": 39.36,
+          "display_psnr": 46.09,
+          "sha": "25be1db6fcb949780637a13bac981895ca74ba9cf93f56698f30353287f62a42"
+        }
+      ]
+    },
+    {
+      "source": "img/cocinas/william-puertasur/puerta-sur-4.png",
+      "source_git_blob": "081144f821ef5781166dd59b2b21d08bf89f5ca9",
+      "source_bytes": 824005,
+      "page": "cocinas/proyecto-william.html",
+      "original_width": 652,
+      "original_height": 869,
+      "alpha": false,
+      "variants": [
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-william-10-600.webp",
+          "width": 600,
+          "height": 800,
+          "bytes": 41678,
+          "quality": 85,
+          "psnr": 40.02,
+          "display_psnr": 43.3,
+          "sha": "e7efad82075757b49daa48bb633af2ea5908e4c0afe32443a629efb16c4fd84a"
+        },
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-william-10-652.webp",
+          "width": 652,
+          "height": 869,
+          "bytes": 50622,
+          "quality": 85,
+          "psnr": 40.06,
+          "display_psnr": 44.23,
+          "sha": "4ec8b7275b35d3c8627ca0559e4dc8220cf9e1bc3f316fcbeaf8179e78da4976"
+        }
+      ]
+    },
+    {
+      "source": "img/cocinas/alerce/FT/diseno-cocina-ft.png",
+      "source_git_blob": "c6e38212e5a21146e4e0fabd38f5d8d1551c88a8",
+      "source_bytes": 808646,
+      "page": "cocinas/proyecto-ft.html",
+      "original_width": 652,
+      "original_height": 869,
+      "alpha": false,
+      "variants": [
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-ft-11-600.webp",
+          "width": 600,
+          "height": 800,
+          "bytes": 44878,
+          "quality": 85,
+          "psnr": 40.08,
+          "display_psnr": 43.42,
+          "sha": "71804eef1677558796bc437ffcb5784e65a80d07e6a3c433c6619a1b71f0e6b0"
+        },
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-ft-11-652.webp",
+          "width": 652,
+          "height": 869,
+          "bytes": 53734,
+          "quality": 85,
+          "psnr": 40.21,
+          "display_psnr": 44.31,
+          "sha": "ea0e90db6bb9a8946a8b4f3ae83af9ced7a2ed8fc5b402b3322caf9a7255cb15"
+        }
+      ]
+    },
+    {
+      "source": "img/cocinas/alerce/FT/proceso-4.jpg",
+      "source_git_blob": "bec0e834508e085b450b4e753d5f7cf4c1882dec",
+      "source_bytes": 805761,
+      "page": "cocinas/proyecto-ft.html",
+      "original_width": 1536,
+      "original_height": 2730,
+      "alpha": false,
+      "variants": [
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-ft-12-600.webp",
+          "width": 600,
+          "height": 1066,
+          "bytes": 76916,
+          "quality": 85,
+          "psnr": 39.32,
+          "display_psnr": 44.15,
+          "sha": "af3f907d40340f91ce97ba507c8e3a0139095beb22d92c39a5c1a992dd55f504"
+        },
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-ft-12-1200.webp",
+          "width": 1200,
+          "height": 2133,
+          "bytes": 215988,
+          "quality": 85,
+          "psnr": 40.7,
+          "display_psnr": 47.72,
+          "sha": "7820136b70872884f026e8c71d988a93759b9aa13b529e961612af35bc2fe94b"
+        }
+      ]
+    },
+    {
+      "source": "img/cocinas/puerta-sur/luigui/proceso-2.png",
+      "source_git_blob": "38001dcc30dd9b6bd2804d14753cad5b3c7be7eb",
+      "source_bytes": 786569,
+      "page": "cocinas/proyecto-luigi.html",
+      "original_width": 652,
+      "original_height": 869,
+      "alpha": false,
+      "variants": [
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-luigi-13-600.webp",
+          "width": 600,
+          "height": 800,
+          "bytes": 45614,
+          "quality": 85,
+          "psnr": 40.31,
+          "display_psnr": 43.57,
+          "sha": "faa0cddef84b94f5a800d5758605a907f078f10320d5387b30e6baf4262613e4"
+        },
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-luigi-13-652.webp",
+          "width": 652,
+          "height": 869,
+          "bytes": 55792,
+          "quality": 85,
+          "psnr": 40.58,
+          "display_psnr": 44.41,
+          "sha": "6857ff356be1b6d832f400d33f14e21202f5d96847c5b782352a4866ac2e27fb"
+        }
+      ]
+    },
+    {
+      "source": "img/cocinas/william-puertasur/puerta-sur-1.png",
+      "source_git_blob": "9bdc220553510e3f58bead31bf42a2a8f6b5b9e0",
+      "source_bytes": 765454,
+      "page": "cocinas/proyecto-william.html",
+      "original_width": 652,
+      "original_height": 869,
+      "alpha": false,
+      "variants": [
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-william-14-600.webp",
+          "width": 600,
+          "height": 800,
+          "bytes": 36648,
+          "quality": 85,
+          "psnr": 39.99,
+          "display_psnr": 43.17,
+          "sha": "b575dc3726293624fc88d5297813e13efd8fa49e635e3b3f5f9f6f2a1dc7232e"
+        },
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-william-14-652.webp",
+          "width": 652,
+          "height": 869,
+          "bytes": 44262,
+          "quality": 85,
+          "psnr": 40,
+          "display_psnr": 43.83,
+          "sha": "28967380a5f4dc9392f8b7239c354562ccedca6f90486edc723e7916a7a2cdb2"
+        }
+      ]
+    },
+    {
+      "source": "img/cocinas/alerce/FT/proceso-6.jpg",
+      "source_git_blob": "fe99e349be4904e23243b20cc294da54f5ac5bba",
+      "source_bytes": 755655,
+      "page": "cocinas/proyecto-ft.html",
+      "original_width": 1536,
+      "original_height": 2048,
+      "alpha": false,
+      "variants": [
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-ft-15-600.webp",
+          "width": 600,
+          "height": 800,
+          "bytes": 45288,
+          "quality": 85,
+          "psnr": 39.33,
+          "display_psnr": 42.93,
+          "sha": "e6d44086e361d2abdf20fb360f2a98c6334f0e4d218df4a13a76a200465f256d"
+        },
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-ft-15-1200.webp",
+          "width": 1200,
+          "height": 1600,
+          "bytes": 155530,
+          "quality": 85,
+          "psnr": 40,
+          "display_psnr": 46.63,
+          "sha": "f6e6d1e5d2ee58951081026adaa0ee93812f68c9c6646339ad6be0e45be52aec"
+        }
+      ]
+    },
+    {
+      "source": "img/quinchos/FT-Alerce/proceso-2-quincho-ft.webp",
+      "source_git_blob": "27596bb6473ef8ca1d9dca8ff619e0c141a19f9d",
+      "source_bytes": 740160,
+      "page": "quinchos/ft-alerce.html",
+      "original_width": 3024,
+      "original_height": 4032,
+      "alpha": false,
+      "variants": [
+        {
+          "path": "img/optimizadas/galerias/e3-final/ft-alerce-16-600.webp",
+          "width": 600,
+          "height": 800,
+          "bytes": 91006,
+          "quality": 85,
+          "psnr": 37.07,
+          "display_psnr": 40.94,
+          "sha": "080757e0ba8f8f6d9d30a4c857709281466b7c304df0f9a419b1f6710b96d987"
+        },
+        {
+          "path": "img/optimizadas/galerias/e3-final/ft-alerce-16-1200.webp",
+          "width": 1200,
+          "height": 1600,
+          "bytes": 314266,
+          "quality": 85,
+          "psnr": 38.37,
+          "display_psnr": 45.27,
+          "sha": "bbde25f197811b536b4b63c7d527c137146b0d16e0cc82f814c46a8899cb3bc6"
+        }
+      ]
+    },
+    {
+      "source": "img/quinchos/soldeoriente1/proceso-2-quincho-soldeoriente.webp",
+      "source_git_blob": "4c4de0a2ac82cf572076e3dff08b6a36a268eb95",
+      "source_bytes": 649152,
+      "page": "quinchos/soldeoriente.html",
+      "original_width": 3024,
+      "original_height": 4032,
+      "alpha": false,
+      "variants": [
+        {
+          "path": "img/optimizadas/galerias/e3-final/soldeoriente-17-600.webp",
+          "width": 600,
+          "height": 800,
+          "bytes": 86400,
+          "quality": 85,
+          "psnr": 38.01,
+          "display_psnr": 41.89,
+          "sha": "ca300d5115b7073f4442ab9192cf309e8f5b07f41cd0f3e8dc20f4388300bb8f"
+        },
+        {
+          "path": "img/optimizadas/galerias/e3-final/soldeoriente-17-1200.webp",
+          "width": 1200,
+          "height": 1600,
+          "bytes": 287312,
+          "quality": 85,
+          "psnr": 39.12,
+          "display_psnr": 45.88,
+          "sha": "e3d9cbdc4e713f922b75d4956a79686e6f854f33a9fae68235614ca08ded44a3"
+        }
+      ]
+    },
+    {
+      "source": "img/cocinas/william-puertasur/puerta-sur-5.png",
+      "source_git_blob": "f2ef8d9927ab2594cd12d93d7170bc651eb3ae4a",
+      "source_bytes": 631368,
+      "page": "cocinas/proyecto-william.html",
+      "original_width": 652,
+      "original_height": 869,
+      "alpha": false,
+      "variants": [
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-william-18-600.webp",
+          "width": 600,
+          "height": 800,
+          "bytes": 27644,
+          "quality": 85,
+          "psnr": 41.7,
+          "display_psnr": 44.26,
+          "sha": "10e966584fbe29921d3514aed70cef2ccfd9d6f658c62553e3bdbbab0ae78888"
+        },
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-william-18-652.webp",
+          "width": 652,
+          "height": 869,
+          "bytes": 32516,
+          "quality": 85,
+          "psnr": 41.97,
+          "display_psnr": 45.04,
+          "sha": "db8e084d4f3f096ef785cfcdc81217c4d298cd4d6bb33ecb043fd73943638bac"
+        }
+      ]
+    },
+    {
+      "source": "img/cocinas/william-puertasur/puerta-sur-3.png",
+      "source_git_blob": "b1a5a0869987acc8680e965c0a1ec6c8f89cb974",
+      "source_bytes": 613744,
+      "page": "cocinas/proyecto-william.html",
+      "original_width": 652,
+      "original_height": 869,
+      "alpha": false,
+      "variants": [
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-william-19-600.webp",
+          "width": 600,
+          "height": 800,
+          "bytes": 29214,
+          "quality": 85,
+          "psnr": 41.92,
+          "display_psnr": 44.23,
+          "sha": "a6418be93af827a196cc1dab9b59980e1779ac48259463d59e225c1812de6a73"
+        },
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-william-19-652.webp",
+          "width": 652,
+          "height": 869,
+          "bytes": 34058,
+          "quality": 85,
+          "psnr": 42.27,
+          "display_psnr": 45.13,
+          "sha": "351f95e5c65179f93bf6bcada4d193ab487aa4c8bee044a7574f85ab6512333a"
+        }
+      ]
+    },
+    {
+      "source": "img/quinchos/soldeoriente1/proceso-4-quincho-soldeoriente.webp",
+      "source_git_blob": "00c528a59852fef15b6de2692448371acd3f185b",
+      "source_bytes": 594726,
+      "page": "quinchos/soldeoriente.html",
+      "original_width": 3024,
+      "original_height": 4032,
+      "alpha": false,
+      "variants": [
+        {
+          "path": "img/optimizadas/galerias/e3-final/soldeoriente-20-600.webp",
+          "width": 600,
+          "height": 800,
+          "bytes": 74392,
+          "quality": 85,
+          "psnr": 38.16,
+          "display_psnr": 42.32,
+          "sha": "9e2a96b7d5276b25355c6407a03f40bac5a59862e94a83ec2fedc68d63492c9d"
+        },
+        {
+          "path": "img/optimizadas/galerias/e3-final/soldeoriente-20-1200.webp",
+          "width": 1200,
+          "height": 1600,
+          "bytes": 257374,
+          "quality": 85,
+          "psnr": 39.09,
+          "display_psnr": 46.26,
+          "sha": "32d4f007bde03441283547712939bdcb65c854be52c52c514b25ad3a89dfe11a"
+        }
+      ]
+    },
+    {
+      "source": "img/cocinas/william-puertasur/puerta-sur-2.png",
+      "source_git_blob": "2d1afb9464c63c194b0bde3978d8496f92efa5b9",
+      "source_bytes": 586643,
+      "page": "cocinas/proyecto-william.html",
+      "original_width": 652,
+      "original_height": 869,
+      "alpha": false,
+      "variants": [
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-william-21-600.webp",
+          "width": 600,
+          "height": 800,
+          "bytes": 22262,
+          "quality": 85,
+          "psnr": 41.85,
+          "display_psnr": 44.11,
+          "sha": "b2b9170d2930f8ec7eb1d8933822dd1e5d6b7e881e7cd773b3b50fdc3d27baf1"
+        },
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-william-21-652.webp",
+          "width": 652,
+          "height": 869,
+          "bytes": 25558,
+          "quality": 85,
+          "psnr": 42.13,
+          "display_psnr": 44.68,
+          "sha": "7a25eed9fa0de6adf5cc052763676ed1108b08b1eb8b30a60e3587ba97f8e728"
+        }
+      ]
+    },
+    {
+      "source": "img/quinchos/soldeoriente1/proceso-3-quincho-soldeoriente.webp",
+      "source_git_blob": "5a352e6976dbda270900bf2c3502a2c470afbbce",
+      "source_bytes": 575374,
+      "page": "quinchos/soldeoriente.html",
+      "original_width": 3024,
+      "original_height": 4032,
+      "alpha": false,
+      "variants": [
+        {
+          "path": "img/optimizadas/galerias/e3-final/soldeoriente-22-600.webp",
+          "width": 600,
+          "height": 800,
+          "bytes": 81400,
+          "quality": 85,
+          "psnr": 38.22,
+          "display_psnr": 42.04,
+          "sha": "33a18dc8427392ed59341efd57a3c9d1e6f3018e10c12a27f4fac520c88630c0"
+        },
+        {
+          "path": "img/optimizadas/galerias/e3-final/soldeoriente-22-1200.webp",
+          "width": 1200,
+          "height": 1600,
+          "bytes": 255192,
+          "quality": 85,
+          "psnr": 39.25,
+          "display_psnr": 45.7,
+          "sha": "63175f09e8a4b7261c9b907ef7a1468389a4f609cace8452f89b9c753f3a3156"
+        }
+      ]
+    },
+    {
+      "source": "img/quinchos/FT-Alerce/proceso-1-quincho-ft.webp",
+      "source_git_blob": "3d8253c0d7d750d22703e43ccac246cd1076a8d8",
+      "source_bytes": 566488,
+      "page": "quinchos/ft-alerce.html",
+      "original_width": 3024,
+      "original_height": 4032,
+      "alpha": false,
+      "variants": [
+        {
+          "path": "img/optimizadas/galerias/e3-final/ft-alerce-23-600.webp",
+          "width": 600,
+          "height": 800,
+          "bytes": 83174,
+          "quality": 85,
+          "psnr": 37.26,
+          "display_psnr": 40.68,
+          "sha": "4ab8c95428ba092d8cfbbb9477b256aa7bb45237d2701573384cf4287abe1be2"
+        },
+        {
+          "path": "img/optimizadas/galerias/e3-final/ft-alerce-23-1200.webp",
+          "width": 1200,
+          "height": 1600,
+          "bytes": 261442,
+          "quality": 85,
+          "psnr": 38.81,
+          "display_psnr": 45.35,
+          "sha": "503fccba4e658abdd9f1a1bacb3079cba0d2adbea461db0f350c79472371e35b"
+        }
+      ]
+    },
+    {
+      "source": "img/quinchos/soldeoriente1/Dibujo-quincho-soldeoriente.webp",
+      "source_git_blob": "4eadd6ff87432bb8ec379bac67cec1713ebd0fa8",
+      "source_bytes": 489272,
+      "page": "quinchos/soldeoriente.html",
+      "original_width": 3024,
+      "original_height": 4032,
+      "alpha": false,
+      "variants": [
+        {
+          "path": "img/optimizadas/galerias/e3-final/soldeoriente-24-600.webp",
+          "width": 600,
+          "height": 800,
+          "bytes": 44966,
+          "quality": 85,
+          "psnr": 36.15,
+          "display_psnr": 41.78,
+          "sha": "f367f1afb5dc1779dd34799822cbbbd245b80b5aa01c8892b1605f3de8668863"
+        },
+        {
+          "path": "img/optimizadas/galerias/e3-final/soldeoriente-24-1200.webp",
+          "width": 1200,
+          "height": 1600,
+          "bytes": 145546,
+          "quality": 85,
+          "psnr": 38.5,
+          "display_psnr": 45.78,
+          "sha": "a892975fd9fe084ea38665c9c33afb99ed2554c6e0a538a155d61a439c522866"
+        }
+      ]
+    },
+    {
+      "source": "img/cocinas/las-quemas/07-lavaplatos-griferia.webp",
+      "source_git_blob": "d8212013eeb8dc151fcaf114ea2b0fde1f2ae004",
+      "source_bytes": 464176,
+      "page": "cocinas/proyecto-las-quemas.html",
+      "original_width": 1350,
+      "original_height": 1800,
+      "alpha": false,
+      "variants": [
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-las-quemas-25-600.webp",
+          "width": 600,
+          "height": 800,
+          "bytes": 105010,
+          "quality": 85,
+          "psnr": 38.04,
+          "display_psnr": 42.79,
+          "sha": "947ca36137b5828ee97f8aa8e5e2e0fb8cf67ba27b759daeb32bba3aa27b927f"
+        },
+        {
+          "path": "img/optimizadas/galerias/e3-final/proyecto-las-quemas-25-1200.webp",
+          "width": 1200,
+          "height": 1600,
+          "bytes": 392126,
+          "quality": 85,
+          "psnr": 38.63,
+          "display_psnr": 47.44,
+          "sha": "7e65d07012d79d0e0211bf3f712a951e5cd56d650538401e0b5c0f3d83beb4db"
+        }
+      ]
+    }
+  ]
+}

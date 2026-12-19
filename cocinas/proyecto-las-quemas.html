@@ -109,7 +109,7 @@
 <div class="gallery-item"><img src="../img/cocinas/las-quemas/04-vitrina-iluminada.webp" alt="Vitrina iluminada integrada al mobiliario" loading="lazy" decoding="async" data-lightbox></div>
 <div class="gallery-item"><img src="../img/cocinas/las-quemas/05-lavaplatos-ventana.webp" alt="Sector de lavaplatos y ventana" loading="lazy" decoding="async" data-lightbox></div>
 <div class="gallery-item"><img src="../img/cocinas/las-quemas/06-campana-encimera.webp" alt="Campana y encimera del proyecto" loading="lazy" decoding="async" data-lightbox></div>
-<div class="gallery-item"><img src="../img/cocinas/las-quemas/07-lavaplatos-griferia.webp" alt="Detalle de lavaplatos y grifería" loading="lazy" decoding="async" data-lightbox></div>
+<div class="gallery-item"><img src="../img/optimizadas/galerias/e3-final/proyecto-las-quemas-25-1200.webp" srcset="../img/optimizadas/galerias/e3-final/proyecto-las-quemas-25-600.webp 600w, ../img/optimizadas/galerias/e3-final/proyecto-las-quemas-25-1200.webp 1200w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1024px) calc((100vw - 54px) / 2), (max-width: 1200px) calc((100vw - 68px) / 3), 378px" data-full-src="../img/cocinas/las-quemas/07-lavaplatos-griferia.webp" width="1200" height="1600" alt="Detalle de lavaplatos y grifería" loading="lazy" decoding="async" data-lightbox></div>
 <div class="gallery-item"><img src="../img/cocinas/las-quemas/08-vitrina-detalle.webp" alt="Detalle de vitrina y terminaciones" loading="lazy" decoding="async" data-lightbox></div>
 <div class="gallery-item"><img src="../img/cocinas/las-quemas/09-isla-campana.webp" alt="Isla central y campana de cocina" loading="lazy" decoding="async" data-lightbox></div>
 <div class="gallery-item"><img src="../img/cocinas/las-quemas/10-electrodomesticos-integrados.webp" alt="Electrodomésticos integrados en mobiliario a medida" loading="lazy" decoding="async" data-lightbox></div></section>
@@ -135,7 +135,7 @@ function showImage(index){
   if(!images.length) return;
   currentIndex=(index+images.length)%images.length;
   const img=images[currentIndex];
-  modalImg.src=img.src;
+  modalImg.src=img.dataset.fullSrc||img.src;
   modalImg.alt=img.alt;
   counter.textContent=(currentIndex+1)+' / '+images.length;
 }
