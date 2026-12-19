@@ -110,17 +110,28 @@ def main():
                         js("document.querySelector(arguments[0]).scrollIntoView({block:'center',behavior:'instant'})", link)
                         click(link)
                         wait(lambda: js("return location.hash==='#closets' && !!document.querySelector('#closets')"), "Closets anchor navigation")
-                        assert js("return document.querySelectorAll('#closets').length===1")
-                        assert js("return document.documentElement.scrollWidth<=innerWidth+1"), "Horizontal overflow"
-                        assert js("""const s=document.querySelector('#closets'), r=s.getBoundingClientRect();
-                            return r.width>0 && r.bottom>0 && r.top<innerHeight &&
-                            [...s.querySelectorAll('.feature')].length===3 &&
-                            [...s.querySelectorAll('.feature')].every(e=>{const b=e.getBoundingClientRect();return b.width>0 && b.left>=-1 && b.right<=innerWidth+1})"""), "Closets layout"
-                        cta = '#closets a[href="cotizacion.html"]'
-                        # Eager navigation can leave the initial fragment scroll pending.
-                        # Wait for load, fonts and a stable hit target before sending input.
+                        # Confirm the destination is fully loaded before measuring it.
                         wait(lambda: js("return document.readyState==='complete' && document.fonts.status==='loaded'"),
                              "Closets document not settled")
+                        assert js("return document.querySelectorAll('#closets').length===1")
+                        if mode == "mobile":
+                            viewport = js("""return {layout:document.documentElement.clientWidth,
+                                inner:innerWidth, visual:visualViewport.width, scale:visualViewport.scale,
+                                scroll:document.documentElement.scrollWidth}""")
+                            assert 389 <= viewport["layout"] <= 391 and 389 <= viewport["inner"] <= 391, viewport
+                            assert 389 <= viewport["visual"] <= 391 and abs(viewport["scale"] - 1) < .01, viewport
+                            assert viewport["scroll"] <= viewport["layout"] + 1, viewport
+                            assert js("""return getComputedStyle(document.querySelector('.nav-links')).display==='none' &&
+                                getComputedStyle(document.querySelector('#menuToggle')).display!=='none'"""), "Mobile navigation"
+                        assert js("return document.documentElement.scrollWidth<=document.documentElement.clientWidth+1"), "Horizontal overflow"
+                        assert js("""const s=document.querySelector('#closets'), r=s.getBoundingClientRect(),
+                            h=s.querySelector('h2').getBoundingClientRect(), header=document.querySelector('header').getBoundingClientRect();
+                            return r.width>0 && r.bottom>0 && r.top<innerHeight &&
+                            h.top>=header.bottom && h.bottom<=innerHeight &&
+                            [...s.querySelectorAll('.feature')].length===3 &&
+                            [...s.querySelectorAll('.feature')].every(e=>{const b=e.getBoundingClientRect();return b.width>0 && b.left>=-1 && b.right<=document.documentElement.clientWidth+1})"""), "Closets layout and anchor title"
+                        cta = '#closets a[href="cotizacion.html"]'
+
                         def screenshot(state):
                             directory = os.getenv("SEO_SMOKE_SCREENSHOTS")
                             if directory:
