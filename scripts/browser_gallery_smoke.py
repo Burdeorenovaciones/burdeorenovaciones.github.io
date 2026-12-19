@@ -102,6 +102,25 @@ def main():
                     click("#imageModal .close")
                     assert js("return getComputedStyle(document.querySelector('#imageModal')).display==='none'")
                     print(f"PASS {mode} {project}: {count} WebP thumbnails, original deferred, modal ALT and navigation", flush=True)
+                    if project == "luigi":
+                        call(prefix + "/url", {"url": origin + "/remodelaciones-puerto-montt.html"})
+                        link = 'a[href="muebles-a-medida-puerto-montt.html#closets"]'
+                        wait(lambda: js("return !!document.querySelector(arguments[0])", link), "Closets link missing")
+                        js("document.querySelector(arguments[0]).scrollIntoView({block:'center',behavior:'instant'})", link)
+                        click(link)
+                        wait(lambda: js("return location.hash==='#closets' && !!document.querySelector('#closets')"), "Closets anchor navigation")
+                        assert js("return document.querySelectorAll('#closets').length===1")
+                        assert js("return document.documentElement.scrollWidth<=innerWidth+1"), "Horizontal overflow"
+                        assert js("""const s=document.querySelector('#closets'), r=s.getBoundingClientRect();
+                            return r.width>0 && r.bottom>0 && r.top<innerHeight &&
+                            [...s.querySelectorAll('.feature')].length===3 &&
+                            [...s.querySelectorAll('.feature')].every(e=>{const b=e.getBoundingClientRect();return b.width>0 && b.left>=-1 && b.right<=innerWidth+1})"""), "Closets layout"
+                        cta = '#closets a[href="cotizacion.html"]'
+                        js("document.querySelector(arguments[0]).scrollIntoView({block:'center',behavior:'instant'})", cta)
+                        click(cta)
+                        wait(lambda: js("return location.pathname.endsWith('/cotizacion.html')"), "Quote navigation")
+                        print(f"PASS {mode} closets: anchor, layout bounds, quote navigation", flush=True)
+
                 finally:
                     call(prefix, method="DELETE")
     finally:
