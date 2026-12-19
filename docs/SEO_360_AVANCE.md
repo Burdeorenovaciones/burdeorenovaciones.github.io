@@ -46,3 +46,6 @@
 
 
 19-12-2026 — E4/E5/E8: CI 50428540532 del HEAD 390d2187 success; faltaba cobertura de clósets en navegador. Commit 15ce778ee01851caacdb5c7aecca44d8b6da3a2a amplía el smoke Chrome existente en escritorio y móvil: clic desde hub, ancla única, límites de layout y navegación a cotización sin envío. Lectura remota idéntica al candidato; ejecución Chrome del nuevo HEAD pendiente, no equivale a inspección visual humana. Sin cambios HTML ni producción. Cierre integral 0/8 (0%); siguiente: resultado CI, revisión visual y E3.
+
+
+19-12-2026 — E4/E5/E8: CI 50468067341, job 155722624432, confirma fallo móvil Quote navigation tras clic real; escritorio y seis galerías aprobados, Python 20/20 y Node 14/14; preflight no ejecutado. Commit b26a9b8ee354cdb48398c514578fcb22b3038890 añade comprobación de hit-test del centro del CTA antes del clic real y diagnóstico de URL, rectángulo, elemento superpuesto y viewport ante timeout. Lectura remota idéntica; no se elimina ni relaja la aserción de navegación. Causa raíz aún no confirmada; CI nuevo pendiente. Sin cambios HTML, main ni producción. Cierre integral 0/8 (0%). Próximo: analizar diagnóstico CI y corregir causa real.
