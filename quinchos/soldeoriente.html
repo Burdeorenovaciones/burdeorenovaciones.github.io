@@ -316,7 +316,7 @@
         </div>
 
         <div class="gallery-item">
-            <img src="../img/quinchos/soldeoriente1/Dibujo-quincho-soldeoriente.webp" alt="Diseño 3D Quincho" loading="lazy">
+            <img src="../img/optimizadas/galerias/e3-final/soldeoriente-24-1200.webp" srcset="../img/optimizadas/galerias/e3-final/soldeoriente-24-600.webp 600w, ../img/optimizadas/galerias/e3-final/soldeoriente-24-1200.webp 1200w" sizes="(max-width: 768px) calc(100vw - 40px), (max-width: 979px) calc((100vw - 60px) / 2), 374px" data-full-src="../img/quinchos/soldeoriente1/Dibujo-quincho-soldeoriente.webp" width="1200" height="1600" alt="Diseño 3D Quincho" loading="lazy" decoding="async">
         </div>
 
         <div class="gallery-item">
@@ -324,15 +324,15 @@
         </div>
         
         <div class="gallery-item">
-            <img src="../img/quinchos/soldeoriente1/proceso-2-quincho-soldeoriente.webp" alt="Avance obra" loading="lazy">
+            <img src="../img/optimizadas/galerias/e3-final/soldeoriente-17-1200.webp" srcset="../img/optimizadas/galerias/e3-final/soldeoriente-17-600.webp 600w, ../img/optimizadas/galerias/e3-final/soldeoriente-17-1200.webp 1200w" sizes="(max-width: 768px) calc(100vw - 40px), (max-width: 979px) calc((100vw - 60px) / 2), 374px" data-full-src="../img/quinchos/soldeoriente1/proceso-2-quincho-soldeoriente.webp" width="1200" height="1600" alt="Avance obra" loading="lazy" decoding="async">
         </div>
 
         <div class="gallery-item">
-            <img src="../img/quinchos/soldeoriente1/proceso-3-quincho-soldeoriente.webp" alt="Detalle techo" loading="lazy">
+            <img src="../img/optimizadas/galerias/e3-final/soldeoriente-22-1200.webp" srcset="../img/optimizadas/galerias/e3-final/soldeoriente-22-600.webp 600w, ../img/optimizadas/galerias/e3-final/soldeoriente-22-1200.webp 1200w" sizes="(max-width: 768px) calc(100vw - 40px), (max-width: 979px) calc((100vw - 60px) / 2), 374px" data-full-src="../img/quinchos/soldeoriente1/proceso-3-quincho-soldeoriente.webp" width="1200" height="1600" alt="Detalle techo" loading="lazy" decoding="async">
         </div>
 
         <div class="gallery-item">
-            <img src="../img/quinchos/soldeoriente1/proceso-4-quincho-soldeoriente.webp" alt="Terminaciones madera" loading="lazy">
+            <img src="../img/optimizadas/galerias/e3-final/soldeoriente-20-1200.webp" srcset="../img/optimizadas/galerias/e3-final/soldeoriente-20-600.webp 600w, ../img/optimizadas/galerias/e3-final/soldeoriente-20-1200.webp 1200w" sizes="(max-width: 768px) calc(100vw - 40px), (max-width: 979px) calc((100vw - 60px) / 2), 374px" data-full-src="../img/quinchos/soldeoriente1/proceso-4-quincho-soldeoriente.webp" width="1200" height="1600" alt="Terminaciones madera" loading="lazy" decoding="async">
         </div>
     </section>
 
@@ -372,7 +372,9 @@
         if (index < 0) index = galleryImages.length - 1;
         if (index >= galleryImages.length) index = 0;
         currentIndex = index;
-        modalImg.src = galleryImages[currentIndex].src;
+        const selectedImage = galleryImages[currentIndex];
+        modalImg.src = selectedImage.dataset.fullSrc || selectedImage.src;
+        modalImg.alt = selectedImage.alt;
         modal.style.display = "flex";
     }
 

@@ -62,7 +62,18 @@ def main():
     try:
         wait(ready, "ChromeDriver startup")
         for mode in ("desktop", "mobile"):
-            for project, count in (("katya", 18), ("william", 1), ("luigi", 1)):
+            for page, count in (
+                ("cocinas/proyecto-katya.html", 18),
+                ("cocinas/proyecto-william.html", 6),
+                ("cocinas/proyecto-luigi.html", 3),
+                ("cocinas/proyecto-chacana.html", 2),
+                ("cocinas/proyecto-frutillar.html", 2),
+                ("cocinas/proyecto-ft.html", 8),
+                ("cocinas/proyecto-las-quemas.html", 1),
+                ("quinchos/ft-alerce.html", 2),
+                ("quinchos/soldeoriente.html", 4),
+            ):
+                project = Path(page).stem
                 options = {"args": ["--headless=new", "--disable-dev-shm-usage",
                                     "--window-size=1440,900", "--no-proxy-server",
                                     "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost"]}
@@ -75,35 +86,82 @@ def main():
                 def js(script, *args):
                     return call(prefix + "/execute/sync", {"script": script, "args": args})
 
-                def click(selector):
-                    elem = call(prefix + "/element", {"using": "css selector", "value": selector})
+                def click(selector, index=None):
+                    if index is None:
+                        elem = call(prefix + "/element", {"using": "css selector", "value": selector})
+                    else:
+                        elem = call(prefix + "/elements", {"using": "css selector", "value": selector})[index]
                     call(prefix + "/element/" + elem["element-6066-11e4-a52e-4f735466cecf"] + "/click", {})
 
+                def gallery_screenshot(state):
+                    directory = os.getenv("SEO_SMOKE_SCREENSHOTS")
+                    if directory:
+                        path = Path(directory)
+                        path.mkdir(parents=True, exist_ok=True)
+                        (path / f"{mode}-{project}-{state}.png").write_bytes(
+                            base64.b64decode(call(prefix + "/screenshot")))
+
                 try:
-                    call(prefix + "/url", {"url": origin + "/cocinas/proyecto-" + project + ".html"})
+                    call(prefix + "/url", {"url": origin + "/" + page})
+                    wait(lambda: js("return document.readyState==='complete' && document.fonts.status==='loaded'"), f"{project} load")
                     assert js("return innerWidth") >= (300 if mode == "mobile" else 1000)
                     assert js("return innerWidth") <= (450 if mode == "mobile" else 1600)
                     originals = js("return [...document.querySelectorAll(arguments[0])].map(i=>new URL(i.dataset.fullSrc,location.href).href)", SEL)
                     assert len(originals) == count, (project, len(originals))
+                    all_gallery = ".gallery-grid img"
+                    total = js("return document.querySelectorAll(arguments[0]).length", all_gallery)
+                    # Scroll every gallery item into view, including existing images.
+                    for i in range(total):
+                        js("document.querySelectorAll(arguments[0])[arguments[1]].scrollIntoView({block:'center',behavior:'instant'})", all_gallery, i)
+                        wait(lambda: js("const i=document.querySelectorAll(arguments[0])[arguments[1]];return i.complete && i.naturalWidth>0", all_gallery, i), f"{project} gallery image {i}")
+                    assert js("return [...document.querySelectorAll(arguments[0])].every(i=>i.currentSrc.includes('/optimizadas/'))", SEL)
+                    # complete/naturalWidth alone do not guarantee painted pixels.
+                    # Decode all images and let Chrome paint before capturing.
+                    def settle_gallery():
+                        ready = call(prefix + "/execute/async", {"script": """
+                            const selector=arguments[0], done=arguments[arguments.length-1];
+                            Promise.all([...document.querySelectorAll(selector)].map(i=>i.decode()))
+                              .then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(true))))
+                              .catch(()=>done(false));
+                            """, "args": [all_gallery]})
+                        assert ready, f"{project} gallery decode and paint"
+                    settle_gallery()
+                    assert not js("return performance.getEntriesByType('resource').some(e=>arguments[0].includes(e.name))", originals), "Original loaded before modal"
+                    modal_selector = "#img01" if project == "proyecto-frutillar" else (
+                        "#modalImage" if project == "proyecto-las-quemas" else "#modalImg")
+                    def check_modal(expected, alt):
+                        wait(lambda: js("""const m=document.querySelector(arguments[0]);
+                            return m.complete && m.naturalWidth>0 && m.src===arguments[1] &&
+                            getComputedStyle(document.querySelector('#imageModal')).display!=='none'""", modal_selector, expected),
+                             f"{project} modal {expected}")
+                        assert js("return document.querySelector(arguments[0]).alt===arguments[1]", modal_selector, alt), project
+
                     for i in range(count):
                         js("document.querySelectorAll(arguments[0])[arguments[1]].scrollIntoView({block:'center',behavior:'instant'})", SEL, i)
-                        wait(lambda: js("const i=document.querySelectorAll(arguments[0])[arguments[1]];return i.complete && i.naturalWidth>0 && i.currentSrc.includes('/optimizadas/')", SEL, i), f"{project} thumbnail {i}")
-                    assert not js("return performance.getEntriesByType('resource').some(e=>arguments[0].includes(e.name))", originals), "Original loaded before modal"
-                    js("document.querySelector(arguments[0]).scrollIntoView({block:'center',behavior:'instant'})", SEL)
-                    click(SEL)
-                    def check_modal(i):
-                        wait(lambda: js("const m=document.querySelector('#modalImg');return m.complete && m.naturalWidth>0 && m.src===arguments[0] && getComputedStyle(document.querySelector('#imageModal')).display!=='none'", originals[i]), f"{project} modal {i}")
-                        assert js("return document.querySelector('#modalImg').alt===document.querySelectorAll(arguments[0])[arguments[1]].alt", SEL, i)
-                    check_modal(0)
-                    if project == "katya":
-                        click(".modal-next")
-                        check_modal(1)
-                        click(".modal-prev")
-                        check_modal(0)
-                    click("#imageModal .close")
-                    assert js("return getComputedStyle(document.querySelector('#imageModal')).display==='none'")
-                    print(f"PASS {mode} {project}: {count} WebP thumbnails, original deferred, modal ALT and navigation", flush=True)
-                    if project == "luigi":
+                        alt = js("return document.querySelectorAll(arguments[0])[arguments[1]].alt", SEL, i)
+                        if i == 0:
+                            settle_gallery()
+                            gallery_screenshot("thumbnail")
+                        click(SEL, i)
+                        check_modal(originals[i], alt)
+                        if i == 0:
+                            gallery_screenshot("original")
+                            if project != "proyecto-frutillar":
+                                # Neighbours can be optimized or untouched; check actual original in both cases.
+                                neighbors = js("""const all=[...document.querySelectorAll(arguments[0])];
+                                    const idx=all.indexOf(document.querySelector(arguments[1]));
+                                    const item=all[(idx+1)%all.length];
+                                    return [new URL(item.dataset.fullSrc||item.src,location.href).href,item.alt]""", all_gallery, SEL)
+                                next_button = ".lightbox-next" if project == "proyecto-las-quemas" else ".modal-next"
+                                prev_button = ".lightbox-prev" if project == "proyecto-las-quemas" else ".modal-prev"
+                                click(next_button)
+                                check_modal(*neighbors)
+                                click(prev_button)
+                                check_modal(originals[i], alt)
+                        click("#imageModal .close")
+                        assert js("return getComputedStyle(document.querySelector('#imageModal')).display==='none'"), project
+                    print(f"PASS {mode} {project}: {total} gallery images decoded ({count} optimized WebP), all originals deferred and restored, modal ALT and navigation", flush=True)
+                    if project == "proyecto-luigi":
                         call(prefix + "/url", {"url": origin + "/remodelaciones-puerto-montt.html"})
                         link = 'a[href="muebles-a-medida-puerto-montt.html#closets"]'
                         wait(lambda: js("return !!document.querySelector(arguments[0])", link), "Closets link missing")
@@ -203,3 +261,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
