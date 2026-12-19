@@ -117,8 +117,23 @@ def main():
                             [...s.querySelectorAll('.feature')].every(e=>{const b=e.getBoundingClientRect();return b.width>0 && b.left>=-1 && b.right<=innerWidth+1})"""), "Closets layout"
                         cta = '#closets a[href="cotizacion.html"]'
                         js("document.querySelector(arguments[0]).scrollIntoView({block:'center',behavior:'instant'})", cta)
+                        # Wait for lazy images and anchor scrolling to settle before a real click.
+                        def cta_hit_test():
+                            return js("""const e=document.querySelector(arguments[0]), r=e.getBoundingClientRect();
+                                const x=r.left+r.width/2, y=r.top+r.height/2;
+                                return x>=0 && x<innerWidth && y>=0 && y<innerHeight &&
+                                    e.contains(document.elementFromPoint(x,y))""", cta)
+                        wait(cta_hit_test, "Quote CTA center not reachable")
                         click(cta)
-                        wait(lambda: js("return location.pathname.endsWith('/cotizacion.html')"), "Quote navigation")
+                        try:
+                            wait(lambda: js("return location.pathname.endsWith('/cotizacion.html')"), "Quote navigation")
+                        except AssertionError as exc:
+                            print("Quote navigation diagnostic:", js("""const e=document.querySelector(arguments[0]);
+                                if(!e)return {url:location.href};
+                                const r=e.getBoundingClientRect(), hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+                                return {url:location.href,rect:r.toJSON(),hit:hit?.outerHTML.slice(0,300),
+                                    viewport:[innerWidth,innerHeight],scrollY:scrollY}""", cta), flush=True)
+                            raise exc
                         print(f"PASS {mode} closets: anchor, layout bounds, quote navigation", flush=True)
 
                 finally:
