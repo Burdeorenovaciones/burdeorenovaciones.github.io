@@ -982,6 +982,11 @@
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-9KVSLHEYNJ"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9KVSLHEYNJ');</script>
   <script src="/social-nav.js" defer></script>
+<style id="burdeo-nav-consistency">
+/* Keep the expanded navigation reachable on short screens. */
+#mobileMenu,#brMobileMenu{max-height:calc(100vh - 160px);max-height:calc(100dvh - 160px);overflow-y:auto;overscroll-behavior:contain}
+@media(min-width:769px) and (max-width:960px){.nav-links,.br-nav-links{display:none}.menu-toggle,.br-menu-toggle{display:inline-flex}.mobile-menu.open,.br-mobile-menu.open{display:block}}
+</style>
 </head>
 <body>
 <header>
@@ -1109,7 +1114,9 @@
                     <li><a href="banos/index.html">Baños</a></li>
                     <li><a href="quinchos/index.html">Quinchos</a></li>
                     <li><a href="/#reviews">Testimonios</a></li>
-                </ul>
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/cotizacion.html">Solicitar cotización</a></li>
+      </ul>
             </div>
         </div>
         <div class="text-center" style="margin-top: 50px; opacity: 0.5;">
