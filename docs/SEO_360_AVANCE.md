@@ -40,3 +40,6 @@
 
 
 18-12-2026 — E5/E7: contenido orientativo de clósets y walk-in clósets en URL existente de muebles. Base 8077d61885897792c955cdc826c2b095df4d56b4; commit 099a461f7a17c6b72366a13842c7b9ab9aa191c4. Se añade sección con criterios de planificación y enlace a cotización existente; no se atribuyen obras ni se añaden fotos sin validar. Comprobación estática: al retirar sección añadida, HTML idéntico a base; lectura remota coincide exactamente con candidato. CI y revisión visual pendientes. Cierre integral 0/8 (0%); no se declara cierre E5. Pendiente material fotográfico autorizado, enlaces internos y CI. Sin publicación.
+
+
+18-12-2026 — E4/E5: PR53 HEAD anterior 303cadb2f1b79931f84830e7b4da80af7c80787b, CI 50414412372 success. Se detecta que el hub de servicios enlaza muebles genéricamente pero no la nueva sección de clósets. Commit ad26336dc5f54895f041e27c5990ea81f4f045a7 agrega enlace descriptivo a muebles-a-medida-puerto-montt.html#closets, conservando enlace anterior. Comprobación estática real: destino existe, ID único, lectura remota idéntica al candidato y HTML restante idéntico al anterior. CI del nuevo HEAD y revisión visual pendientes; sin fotos nuevas ni cambios a main. Cierre integral 0/8 (0%); criterio parcial de enlace contextual implementado, pendiente regresión. Próximo: CI y revisión visual, fotos autorizadas y E3.
