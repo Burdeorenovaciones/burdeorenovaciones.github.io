@@ -43,3 +43,6 @@
 
 
 18-12-2026 — E4/E5: PR53 HEAD anterior 303cadb2f1b79931f84830e7b4da80af7c80787b, CI 50414412372 success. Se detecta que el hub de servicios enlaza muebles genéricamente pero no la nueva sección de clósets. Commit ad26336dc5f54895f041e27c5990ea81f4f045a7 agrega enlace descriptivo a muebles-a-medida-puerto-montt.html#closets, conservando enlace anterior. Comprobación estática real: destino existe, ID único, lectura remota idéntica al candidato y HTML restante idéntico al anterior. CI del nuevo HEAD y revisión visual pendientes; sin fotos nuevas ni cambios a main. Cierre integral 0/8 (0%); criterio parcial de enlace contextual implementado, pendiente regresión. Próximo: CI y revisión visual, fotos autorizadas y E3.
+
+
+19-12-2026 — E4/E5/E8: CI 50428540532 del HEAD 390d2187 success; faltaba cobertura de clósets en navegador. Commit 15ce778ee01851caacdb5c7aecca44d8b6da3a2a amplía el smoke Chrome existente en escritorio y móvil: clic desde hub, ancla única, límites de layout y navegación a cotización sin envío. Lectura remota idéntica al candidato; ejecución Chrome del nuevo HEAD pendiente, no equivale a inspección visual humana. Sin cambios HTML ni producción. Cierre integral 0/8 (0%); siguiente: resultado CI, revisión visual y E3.
