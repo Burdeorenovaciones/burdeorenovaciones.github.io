@@ -1,6 +1,7 @@
 """Real Chrome gallery checks using the runner's preinstalled ChromeDriver (no packages).
 Serves the checkout on loopback, blocks external DNS and never submits any form.
 """
+import base64
 import functools
 import http.server
 import json
@@ -102,6 +103,96 @@ def main():
                     click("#imageModal .close")
                     assert js("return getComputedStyle(document.querySelector('#imageModal')).display==='none'")
                     print(f"PASS {mode} {project}: {count} WebP thumbnails, original deferred, modal ALT and navigation", flush=True)
+                    if project == "luigi":
+                        call(prefix + "/url", {"url": origin + "/remodelaciones-puerto-montt.html"})
+                        link = 'a[href="muebles-a-medida-puerto-montt.html#closets"]'
+                        wait(lambda: js("return !!document.querySelector(arguments[0])", link), "Closets link missing")
+                        js("document.querySelector(arguments[0]).scrollIntoView({block:'center',behavior:'instant'})", link)
+                        click(link)
+                        wait(lambda: js("return location.hash==='#closets' && !!document.querySelector('#closets')"), "Closets anchor navigation")
+                        # Confirm the destination is fully loaded before measuring it.
+                        wait(lambda: js("return document.readyState==='complete' && document.fonts.status==='loaded'"),
+                             "Closets document not settled")
+                        assert js("return document.querySelectorAll('#closets').length===1")
+                        if mode == "mobile":
+                            viewport = js("""return {layout:document.documentElement.clientWidth,
+                                inner:innerWidth, visual:visualViewport.width, scale:visualViewport.scale,
+                                scroll:document.documentElement.scrollWidth}""")
+                            assert 389 <= viewport["layout"] <= 391 and 389 <= viewport["inner"] <= 391, viewport
+                            assert 389 <= viewport["visual"] <= 391 and abs(viewport["scale"] - 1) < .01, viewport
+                            assert viewport["scroll"] <= viewport["layout"] + 1, viewport
+                            assert js("""return getComputedStyle(document.querySelector('.nav-links')).display==='none' &&
+                                getComputedStyle(document.querySelector('#menuToggle')).display!=='none'"""), "Mobile navigation"
+                        assert js("return document.documentElement.scrollWidth<=document.documentElement.clientWidth+1"), "Horizontal overflow"
+                        assert js("""const s=document.querySelector('#closets'), r=s.getBoundingClientRect(),
+                            h=s.querySelector('h2').getBoundingClientRect(), header=document.querySelector('header').getBoundingClientRect();
+                            return r.width>0 && r.bottom>0 && r.top<innerHeight &&
+                            h.top>=header.bottom && h.bottom<=innerHeight &&
+                            [...s.querySelectorAll('.feature')].length===3 &&
+                            [...s.querySelectorAll('.feature')].every(e=>{const b=e.getBoundingClientRect();return b.width>0 && b.left>=-1 && b.right<=document.documentElement.clientWidth+1})"""), "Closets layout and anchor title"
+                        cta = '#closets a[href="cotizacion.html"]'
+
+                        def screenshot(state):
+                            directory = os.getenv("SEO_SMOKE_SCREENSHOTS")
+                            if directory:
+                                path = Path(directory)
+                                path.mkdir(parents=True, exist_ok=True)
+                                (path / f"{mode}-closets-{state}.png").write_bytes(
+                                    base64.b64decode(call(prefix + "/screenshot")))
+
+                        screenshot("anchor")
+                        js("document.querySelector(arguments[0]).scrollIntoView({block:'center',behavior:'instant'})", cta)
+                        last = None
+                        stable = 0
+
+                        def cta_hit_test():
+                            nonlocal last, stable
+                            point = js("""const e=document.querySelector(arguments[0]), r=e.getBoundingClientRect();
+                                const x=Math.floor(r.left+r.width/2), y=Math.floor(r.top+r.height/2);
+                                const v=visualViewport;
+                                if(x<0 || x>=innerWidth || y<0 || y>=innerHeight ||
+                                    !e.contains(document.elementFromPoint(x,y))) return null;
+                                return [x,y,scrollX,scrollY,v.offsetLeft,v.offsetTop,v.scale]""", cta)
+                            stable = stable + 1 if point is not None and point == last else 0
+                            last = point
+                            return point if stable >= 3 else None
+
+                        x, y, *_ = wait(cta_hit_test, "Quote CTA center never settled")
+                        screenshot("cta")
+                        x, y, *_ = wait(cta_hit_test, "Quote CTA center never settled after capture")
+                        # Record the actual trusted input target (not a JS-triggered click).
+                        js("""sessionStorage.removeItem('seo360-quote-click');
+                            document.addEventListener('click',event=>{
+                                const target=event.target.closest('a');
+                                sessionStorage.setItem('seo360-quote-click',JSON.stringify({
+                                    href:target?.getAttribute('href'),trusted:event.isTrusted,
+                                    inside:!!target?.closest('#closets')}));
+                            },{capture:true,once:true})""")
+                        if mode == "mobile":
+                            # Send a native touch pointer at the checked viewport point.
+                            # Element.click may scroll again during mobile emulation.
+                            call(prefix + "/actions", {"actions": [{
+                                "type": "pointer", "id": "closets-touch",
+                                "parameters": {"pointerType": "touch"}, "actions": [
+                                    {"type": "pointerMove", "duration": 0, "origin": "viewport", "x": x, "y": y},
+                                    {"type": "pointerDown", "button": 0},
+                                    {"type": "pointerUp", "button": 0}
+                                ]}]})
+                        else:
+                            click(cta)
+                        try:
+                            wait(lambda: js("return location.pathname.endsWith('/cotizacion.html') && !!document.querySelector('#quoteForm')"),
+                                 "Quote navigation and form")
+                            assert js("""const record=JSON.parse(sessionStorage.getItem('seo360-quote-click'));
+                                return record?.href==='cotizacion.html' && record.trusted && record.inside"""), "Unexpected click target"
+                        except AssertionError:
+                            print("Quote navigation diagnostic:", js("""return {url:location.href,
+                                actualClick:sessionStorage.getItem('seo360-quote-click'),
+                                viewport:[innerWidth,innerHeight],scrollY:scrollY}"""), flush=True)
+                            raise
+                        screenshot("quote")
+                        print(f"PASS {mode} closets: anchor, layout bounds, quote navigation", flush=True)
+
                 finally:
                     call(prefix, method="DELETE")
     finally:
