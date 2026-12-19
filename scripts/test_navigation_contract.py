@@ -78,16 +78,21 @@ class NavigationContract(unittest.TestCase):
                 self.assertIn("overflow-y:auto", style.group(1))
                 self.assertIn("100dvh", style.group(1))
 
-    def test_existing_footers(self):
+    def test_all_footers(self):
         count = 0
         for path, url, html in self.pages:
-            footer = re.search(r'<footer\b[^>]*>.*?</footer>', html, re.S)
-            if footer is None:
-                continue
-            count += 1
+            footers = re.findall(r'<footer\b[^>]*>.*?</footer>', html, re.S)
             with self.subTest(path=path):
+                self.assertEqual(len(footers), 1)
+                count += 1
+                footer = footers[0]
                 base = ORIGIN if re.search(r'<base\s+href="/"', html) else url
-                group = re.search(r'<h4>Enlaces</h4>\s*<ul>(.*?)</ul>', footer.group(), re.S)
+                group = re.search(r'<h[24]>Enlaces</h[24]>\s*<ul\b[^>]*>(.*?)</ul>', footer, re.S)
                 self.assertIsNotNone(group)
                 self.assertCountEqual(internal_links(group.group(1), base), FOOTER)
-        self.assertGreaterEqual(count, 4)
+                self.assertIn('https://www.instagram.com/burdeorenovaciones/', footer)
+                self.assertIn('mailto:hola@burdeorenovaciones.cl', footer)
+                self.assertIn('https://wa.me/56967797864', footer)
+                if 'class="br-common-footer"' in footer:
+                    self.assertIn('href="/css/burdeo-common-footer.css"', html)
+        self.assertEqual(count, len(self.pages))
