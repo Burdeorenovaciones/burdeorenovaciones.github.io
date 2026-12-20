@@ -124,7 +124,8 @@ def main():
                           viewport:document.documentElement.clientWidth, height:r.height,
                           common:f.classList.contains('br-common-footer'), background:getComputedStyle(f).backgroundColor,
                           instagram:links.some(a=>a.href==='https://www.instagram.com/burdeorenovaciones/'),
-                          clipped:links.map(a=>a.getBoundingClientRect()).some(b=>b.width<=0 || b.left<-1 || b.right>document.documentElement.clientWidth+1)}""")
+                          clipped:links.map(a=>a.getBoundingClientRect()).some(b=>b.width<=0 || b.left<-1 || b.right>document.documentElement.clientWidth+1),
+                          clippedLinks:links.flatMap(a=>{const b=a.getBoundingClientRect();return (b.width<=0 || b.left<-1 || b.right>document.documentElement.clientWidth+1) ? [{href:a.getAttribute('href'),text:a.textContent.trim(),width:b.width,height:b.height,left:b.left,right:b.right,display:getComputedStyle(a).display,icon:a.querySelector('i')?.className||null}] : []})}""")
                     assert footer["count"] == 1 and footer["height"] > 0 and footer["instagram"] and not footer["clipped"], (mode,page,footer)
                     assert footer["left"] >= -1 and footer["right"] <= footer["viewport"] + 1, (mode,page,footer)
                     if footer["common"]:
