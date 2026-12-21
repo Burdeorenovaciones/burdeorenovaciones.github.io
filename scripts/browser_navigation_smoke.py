@@ -109,8 +109,17 @@ def main():
                             return {top:r.top,bottom:r.bottom,left:r.left,right:r.right,
                               height:innerHeight,width:document.documentElement.clientWidth,
                               lastTop:a.top,lastBottom:a.bottom,scrollTop:m.scrollTop,
-                              client:m.clientHeight,scroll:m.scrollHeight,links:m.querySelectorAll('a').length}""")
+                              client:m.clientHeight,scroll:m.scrollHeight,
+                              links:[...m.querySelectorAll('a')].filter(a=>!a.closest('.burdeo-social-mobile')).length,
+                              socials:[...m.querySelectorAll('.burdeo-social-mobile a')].map(a=>({href:a.href,label:a.getAttribute('aria-label'),visible:a.getBoundingClientRect().width>0 && a.getBoundingClientRect().height>0}))}""")
                         assert geometry["links"] == 12, (mode,page,geometry)
+                        assert {a["href"] for a in geometry["socials"]} == {
+                            "https://www.instagram.com/burdeorenovaciones/",
+                            "https://www.facebook.com/burdeorenueva/",
+                            "https://www.youtube.com/@BurdeoRenovaciones",
+                            "https://www.tiktok.com/@burdeorenovaciones"
+                        }, (mode,page,geometry)
+                        assert len(geometry["socials"]) == 4 and all(a["label"] and a["visible"] for a in geometry["socials"]), (mode,page,geometry)
                         assert geometry["top"] >= -1 and geometry["bottom"] <= geometry["height"] + 1, (mode,page,geometry)
                         assert geometry["left"] >= -1 and geometry["right"] <= geometry["width"] + 1, (mode,page,geometry)
                         assert geometry["lastTop"] >= geometry["top"] - 1 and geometry["lastBottom"] <= geometry["bottom"] + 1, (mode,page,geometry)
