@@ -1152,6 +1152,11 @@
   <link rel="icon" type="image/png" sizes="256x256" href="/img/favicon.png">
   <link rel="apple-touch-icon" href="/img/favicon.png">
   <script src="/social-nav.js" defer></script>
+<style id="burdeo-nav-consistency">
+/* Keep the expanded navigation reachable on short screens. */
+#mobileMenu,#brMobileMenu{max-height:calc(100vh - 160px);max-height:calc(100dvh - 160px);overflow-y:auto;overscroll-behavior:contain}
+@media(min-width:769px) and (max-width:960px){.nav-links,.br-nav-links{display:none}.menu-toggle,.br-menu-toggle{display:inline-flex}.mobile-menu.open,.br-mobile-menu.open{display:block}}
+</style>
 </head>
 <body>
 
@@ -1516,10 +1521,10 @@
                 <p style="margin-top: 20px;">Transformando el sur de Chile, un espacio a la vez.</p>
                 
                 <div class="social-icons">
-                    <a href="https://www.instagram.com/burdeorenovaciones/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Burdeo Renovaciones"><i class="fab fa-instagram" aria-hidden="true"></i></a>
-                    <a href="https://www.facebook.com/burdeorenueva/" target="_blank" rel="noopener noreferrer" aria-label="Facebook de Burdeo Renovaciones"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
-                    <a href="https://www.tiktok.com/@burdeorenovaciones" target="_blank" rel="noopener noreferrer" aria-label="TikTok de Burdeo Renovaciones"><i class="fab fa-tiktok" aria-hidden="true"></i></a>
-                    <a href="https://www.youtube.com/@BurdeoRenovaciones" target="_blank" rel="noopener noreferrer" aria-label="YouTube de Burdeo Renovaciones"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+                    <a href="https://www.instagram.com/burdeorenovaciones/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Burdeo Renovaciones"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="vertical-align:middle"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></a>
+                    <a href="https://www.facebook.com/burdeorenueva/" target="_blank" rel="noopener noreferrer" aria-label="Facebook de Burdeo Renovaciones"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="vertical-align:middle"><path fill="currentColor" d="M14 22v-9h3l.5-4H14V7c0-1 .4-2 2-2h2V2h-3c-4 0-5 2-5 5v2H7v4h3v9z"/></svg></a>
+                    <a href="https://www.tiktok.com/@burdeorenovaciones" target="_blank" rel="noopener noreferrer" aria-label="TikTok de Burdeo Renovaciones"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="vertical-align:middle"><path fill="currentColor" d="M14 2h3c.4 3 2 4.5 5 5v3c-2 0-4-.8-5-2v9a6 6 0 1 1-6-6v3a3 3 0 1 0 3 3z"/></svg></a>
+                    <a href="https://www.youtube.com/@BurdeoRenovaciones" target="_blank" rel="noopener noreferrer" aria-label="YouTube de Burdeo Renovaciones"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="vertical-align:middle"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="m10 9 6 3-6 3z" fill="#1a1a1a"/></svg></a>
                 </div>
             </div>
             <div class="footer-col">
@@ -1542,7 +1547,9 @@
                     <li><a href="banos/index.html">Baños</a></li>
                     <li><a href="quinchos/index.html">Quinchos</a></li>
                     <li><a href="#reviews">Testimonios</a></li>
-                </ul>
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/cotizacion.html">Solicitar cotización</a></li>
+      </ul>
             </div>
         </div>
         <div class="text-center" style="margin-top: 50px; opacity: 0.5;">
