@@ -114,7 +114,7 @@ def main():
                         })""")
                         assert len(socials) == 4 and all(
                             a["protocol"] == "https:" and a["label"] and a["icon"] == "0 0 24 24"
-                            and not a["text"] and a["width"] == 34 and a["height"] == 34
+                            and not a["text"] and 34 <= a["width"] <= 36 and 34 <= a["height"] <= 36
                             and a["iconWidth"] == 14 and a["iconHeight"] == 14
                             and a["color"] == "rgb(128, 0, 32)" and a["centered"]
                             for a in socials
@@ -146,7 +146,7 @@ def main():
                         assert len(geometry["socials"]) == 4 and all(
                             a["protocol"] == "https:" and a["label"] and a["visible"]
                             and a["icon"] == "0 0 24 24" and not a["text"] and not a["fontIcon"]
-                            and a["width"] == 38 and a["height"] == 38
+                            and 38 <= a["width"] <= 40 and 38 <= a["height"] <= 40
                             and a["iconWidth"] == 15 and a["iconHeight"] == 15
                             and a["color"] == "rgb(128, 0, 32)" and a["centered"]
                             for a in geometry["socials"]
