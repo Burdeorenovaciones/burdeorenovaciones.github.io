@@ -30,7 +30,7 @@
     style.textContent = `
       .burdeo-social-nav{display:flex;align-items:center;gap:7px;flex:0 0 auto;margin-left:24px;padding-left:22px;border-left:1px solid rgba(128,0,32,.18)}
       .burdeo-social-nav + .nav-links,.burdeo-social-nav + .br-nav-links{margin-left:auto!important}
-      .burdeo-social-nav a,.burdeo-social-mobile a{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(128,0,32,.22);background:#fff;color:#800020!important;text-decoration:none!important;font-size:14px;line-height:1;transition:background .2s ease,color .2s ease,transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+      .burdeo-social-nav a,.burdeo-social-mobile a{width:34px;height:34px;padding:0!important;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(128,0,32,.22);background:#fff;color:#800020!important;text-decoration:none!important;font-size:14px;line-height:1;transition:background .2s ease,color .2s ease,transform .2s ease,border-color .2s ease,box-shadow .2s ease}
       .burdeo-social-nav svg,.burdeo-social-mobile svg{display:block;width:14px;height:14px;flex:0 0 auto}
       .burdeo-social-nav a:hover,.burdeo-social-nav a:focus-visible,.burdeo-social-mobile a:hover,.burdeo-social-mobile a:focus-visible{background:#800020;color:#fff!important;border-color:#800020;transform:translateY(-2px);box-shadow:0 5px 12px rgba(128,0,32,.16);outline:none}
       .burdeo-social-mobile{display:none}
