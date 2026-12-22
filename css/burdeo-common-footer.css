@@ -1,0 +1,19 @@
+/* Local, scoped footer; no library or third-party requests. */
+.br-common-footer { box-sizing:border-box; background:#1a1a1a; color:#f4f4f4; font:inherit; padding:36px 24px 64px; margin:0; text-align:left; }
+.br-common-footer *, .br-common-footer *::before, .br-common-footer *::after { box-sizing:border-box; }
+.br-common-footer .br-footer-inner { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:36px; }
+.br-common-footer h2 { font-family:inherit; font-size:1.1rem; line-height:1.4; font-weight:700; text-transform:none; letter-spacing:normal; margin:0 0 12px; color:#fff; }
+.br-common-footer p { margin:0 0 10px; font-size:.95rem; color:#ddd; }
+.br-common-footer ul { list-style:none; padding:0; margin:0; }
+.br-common-footer li { margin:0; }
+.br-common-footer a { display:inline-block; color:#f4f4f4; text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; font-size:.94rem; line-height:1.4; padding:6px 0; }
+.br-common-footer a:hover { color:#fff; }
+.br-common-footer a:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+.br-common-footer .br-footer-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:20px; }
+.br-common-footer .br-footer-social { display:flex; flex-wrap:wrap; gap:0 16px; margin-top:8px; }
+.br-common-footer .br-footer-copyright { max-width:1160px; margin:24px auto 0; padding-top:16px; border-top:1px solid #555; font-size:.85rem; }
+@media(max-width:700px) {
+  .br-common-footer { padding:28px 20px 88px; }
+  .br-common-footer .br-footer-inner { grid-template-columns:1fr; gap:24px; }
+}
+@media(max-width:350px) { .br-common-footer .br-footer-links { grid-template-columns:1fr; } }

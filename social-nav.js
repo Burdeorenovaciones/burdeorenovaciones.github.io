@@ -43,9 +43,9 @@
       .burdeo-social-nav a:hover,.burdeo-social-nav a:focus-visible,.burdeo-social-mobile a:hover,.burdeo-social-mobile a:focus-visible{background:#800020;color:#fff!important;border-color:#800020;transform:translateY(-2px);box-shadow:0 5px 12px rgba(128,0,32,.16);outline:none}
       .burdeo-social-mobile{display:none}
       .burdeo-social-label{width:100%;margin:2px 0 8px;color:#76706d;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-align:center}
-      @media (max-width:1100px) and (min-width:769px){.burdeo-social-nav{gap:5px;margin-left:14px;padding-left:14px}.burdeo-social-nav a{width:29px;height:29px;font-size:12px}.nav-links,.br-nav-links{gap:18px!important}}
+      @media (max-width:1100px) and (min-width:981px){.burdeo-social-nav{gap:5px;margin-left:14px;padding-left:14px}.burdeo-social-nav a{width:29px;height:29px;font-size:12px}.nav-links,.br-nav-links{gap:18px!important}}
       @media (min-width:769px) and (max-width:980px){header .nav-links,header .br-nav-links{display:none!important}header .menu-toggle,header .br-menu-toggle{display:inline-flex!important}header .mobile-menu.open,header .br-mobile-menu.open{display:block!important}}
-      @media (max-width:768px){.burdeo-social-nav{display:none!important}.burdeo-social-mobile{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:8px;padding:14px 8px 8px;border-top:1px solid #eee}.burdeo-social-mobile a{width:38px;height:38px;font-size:15px}}
+      @media (max-width:980px){.burdeo-social-nav{display:none!important}.burdeo-social-mobile{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:8px;padding:14px 8px 8px;border-top:1px solid #eee}.burdeo-social-mobile a{width:38px;height:38px;font-size:15px}}
     `;
     document.head.appendChild(style);
   }

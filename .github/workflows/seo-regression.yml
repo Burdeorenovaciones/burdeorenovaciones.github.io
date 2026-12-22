@@ -32,6 +32,10 @@ jobs:
         env:
           SEO_SMOKE_SCREENSHOTS: ${{ runner.temp }}/seo-smoke-screenshots
         run: python scripts/browser_gallery_smoke.py
+      - name: Browser navigation and footer smoke (desktop, tablet, mobile)
+        env:
+          SEO_SMOKE_SCREENSHOTS: ${{ runner.temp }}/seo-smoke-screenshots
+        run: python scripts/browser_navigation_smoke.py
       - name: Upload browser visual evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
