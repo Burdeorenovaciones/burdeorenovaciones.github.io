@@ -18,6 +18,12 @@ PAGES = ("index.html", "proyectos.html", "cocinas/index.html",
          "cocinas/proyecto-las-quemas.html", "banos/proyecto-valle-volcanes.html",
          "remodelaciones-puerto-montt.html", "muebles-a-medida-puerto-montt.html",
          "cotizacion.html", "blog/index.html")
+SOCIAL_URLS = {
+    "https://www.instagram.com/burdeorenovaciones/",
+    "https://www.facebook.com/burdeorenueva/",
+    "https://www.youtube.com/@BurdeoRenovaciones",
+    "https://www.tiktok.com/@burdeorenovaciones",
+}
 
 def main():
     driver = shutil.which("chromedriver")
@@ -98,6 +104,21 @@ def main():
                         assert state["nav"] != "none" and state["button"] == "none" and state["links"] == 7, (mode, page, state)
                         assert js("""return [...document.querySelectorAll('.nav-links a,.br-nav-links a')].every(a=>{
                             const r=a.getBoundingClientRect();return r.width>0 && r.left>=-1 && r.right<=document.documentElement.clientWidth+1})"""), (mode, page, "desktop links")
+                        socials = js("""return [...document.querySelectorAll('.burdeo-social-nav a')].map(a=>{
+                            const r=a.getBoundingClientRect(), i=a.querySelector('svg').getBoundingClientRect(), s=getComputedStyle(a);
+                            return {href:a.href,protocol:new URL(a.href).protocol,label:a.getAttribute('aria-label'),
+                                icon:a.querySelector('svg')?.getAttribute('viewBox'),text:a.innerText.trim(),
+                                width:r.width,height:r.height,iconWidth:i.width,iconHeight:i.height,color:s.color,
+                                centered:Math.abs(r.left+r.width/2-i.left-i.width/2)<1 &&
+                                    Math.abs(r.top+r.height/2-i.top-i.height/2)<1};
+                        })""")
+                        assert len(socials) == 4 and all(
+                            a["protocol"] == "https:" and a["label"] and a["icon"] == "0 0 24 24"
+                            and not a["text"] and a["width"] == 34 and a["height"] == 34
+                            and a["iconWidth"] == 14 and a["iconHeight"] == 14
+                            and a["color"] == "rgb(128, 0, 32)" and a["centered"]
+                            for a in socials
+                        ) and {a["href"] for a in socials} == SOCIAL_URLS, (mode, page, socials)
                     else:
                         assert state["nav"] == "none" and state["button"] != "none", (mode, page, state)
                         keyboard_toggle()
@@ -111,15 +132,25 @@ def main():
                               lastTop:a.top,lastBottom:a.bottom,scrollTop:m.scrollTop,
                               client:m.clientHeight,scroll:m.scrollHeight,
                               links:[...m.querySelectorAll('a')].filter(a=>!a.closest('.burdeo-social-mobile')).length,
-                              socials:[...m.querySelectorAll('.burdeo-social-mobile a')].map(a=>({href:a.href,label:a.getAttribute('aria-label'),visible:a.getBoundingClientRect().width>0 && a.getBoundingClientRect().height>0}))}""")
+                              socials:[...m.querySelectorAll('.burdeo-social-mobile a')].map(a=>{
+                                const r=a.getBoundingClientRect(), i=a.querySelector('svg').getBoundingClientRect(), s=getComputedStyle(a);
+                                return {href:a.href,protocol:new URL(a.href).protocol,label:a.getAttribute('aria-label'),
+                                  visible:r.width>0 && r.height>0,icon:a.querySelector('svg')?.getAttribute('viewBox'),
+                                  text:a.innerText.trim(),fontIcon:!!a.querySelector('i'),width:r.width,height:r.height,
+                                  iconWidth:i.width,iconHeight:i.height,color:s.color,
+                                  centered:Math.abs(r.left+r.width/2-i.left-i.width/2)<1 &&
+                                    Math.abs(r.top+r.height/2-i.top-i.height/2)<1};
+                              })}""")
                         assert geometry["links"] == 12, (mode,page,geometry)
-                        assert {a["href"] for a in geometry["socials"]} == {
-                            "https://www.instagram.com/burdeorenovaciones/",
-                            "https://www.facebook.com/burdeorenueva/",
-                            "https://www.youtube.com/@BurdeoRenovaciones",
-                            "https://www.tiktok.com/@burdeorenovaciones"
-                        }, (mode,page,geometry)
-                        assert len(geometry["socials"]) == 4 and all(a["label"] and a["visible"] for a in geometry["socials"]), (mode,page,geometry)
+                        assert {a["href"] for a in geometry["socials"]} == SOCIAL_URLS, (mode,page,geometry)
+                        assert len(geometry["socials"]) == 4 and all(
+                            a["protocol"] == "https:" and a["label"] and a["visible"]
+                            and a["icon"] == "0 0 24 24" and not a["text"] and not a["fontIcon"]
+                            and a["width"] == 38 and a["height"] == 38
+                            and a["iconWidth"] == 15 and a["iconHeight"] == 15
+                            and a["color"] == "rgb(128, 0, 32)" and a["centered"]
+                            for a in geometry["socials"]
+                        ), (mode,page,geometry)
                         assert geometry["top"] >= -1 and geometry["bottom"] <= geometry["height"] + 1, (mode,page,geometry)
                         assert geometry["left"] >= -1 and geometry["right"] <= geometry["width"] + 1, (mode,page,geometry)
                         assert geometry["lastTop"] >= geometry["top"] - 1 and geometry["lastBottom"] <= geometry["bottom"] + 1, (mode,page,geometry)

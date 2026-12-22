@@ -96,3 +96,17 @@ class NavigationContract(unittest.TestCase):
                 if 'class="br-common-footer"' in footer:
                     self.assertIn('href="/css/burdeo-common-footer.css"', html)
         self.assertEqual(count, len(self.pages))
+
+    def test_social_icons_are_inline_svg_and_other_icons_keep_fontawesome(self):
+        script = (ROOT / "social-nav.js").read_text(encoding="utf-8")
+        icons = re.findall(r"icon: '(<svg\b.*?</svg>)'", script, re.S)
+        self.assertEqual(len(icons), 4)
+        for icon in icons:
+            with self.subTest(icon=icon[:80]):
+                self.assertEqual(ET.fromstring(icon).tag, "{http://www.w3.org/2000/svg}svg")
+        self.assertNotIn("ensureFontAwesome", script)
+        self.assertNotIn("font-awesome", script.lower())
+        for path, _, html in self.pages:
+            if re.search(r'class=["\'][^"\']*\bfa-[\w-]+', html):
+                with self.subTest(path=path):
+                    self.assertRegex(html, r'<link\b[^>]*href=["\'][^"\']*(?:font-awesome|fontawesome)[^"\']*["\']')
