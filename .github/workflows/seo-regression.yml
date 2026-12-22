@@ -46,3 +46,5 @@ jobs:
           retention-days: 7
       - name: Full site preflight
         run: python scripts/seo_predeploy_validator.py .
+      - name: Browser canonical links smoke (desktop and mobile)
+        run: python scripts/browser_canonical_navigation_smoke.py
