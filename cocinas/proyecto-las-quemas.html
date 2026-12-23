@@ -97,9 +97,20 @@
   <link rel="icon" type="image/png" sizes="256x256" href="/img/favicon.png">
   <link rel="apple-touch-icon" href="/img/favicon.png">
   <script src="/social-nav.js" defer></script>
+<style id="burdeo-nav-consistency">
+/* Keep the expanded navigation reachable on short screens. */
+#mobileMenu,#brMobileMenu{max-height:calc(100vh - 160px);max-height:calc(100dvh - 160px);overflow-y:auto;overscroll-behavior:contain}
+@media(min-width:769px) and (max-width:960px){.nav-links,.br-nav-links{display:none}.menu-toggle,.br-menu-toggle{display:inline-flex}.mobile-menu.open,.br-mobile-menu.open{display:block}}
+</style>
+<link rel="stylesheet" href="/css/burdeo-common-footer.css">
 </head>
 <body>
-<header class="br-site-header"><div class="br-site-container"><nav class="br-site-nav" aria-label="Navegación principal"><a class="br-site-logo" href="/" aria-label="Burdeo Renovaciones - Inicio"><img src="../img/optimizadas/logo-burdeo-512.webp" alt="Burdeo Renovaciones"></a><div class="br-nav-links"><a href="/">Inicio</a><a href="/#about">Nosotros</a><a href="../remodelaciones-puerto-montt.html">Servicios</a><a href="../proyectos.html" class="active" aria-current="page">Proyectos</a><a href="/#reviews">Opiniones</a><a href="../cotizacion.html">Cotización</a></div><button class="br-menu-toggle" id="brMenuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="brMobileMenu">☰</button><div class="br-mobile-menu" id="brMobileMenu"><a href="/">Inicio</a><a href="/#about">Nosotros</a><a href="../remodelaciones-puerto-montt.html">Servicios</a><a href="../proyectos.html"><strong>Proyectos</strong></a><a href="/#reviews">Opiniones</a><a href="../cotizacion.html">Cotización</a><a href="https://wa.me/56967797864" target="_blank" rel="noopener noreferrer" class="br-mobile-cta">Cotizar por WhatsApp</a></div></nav></div></header>
+<header class="br-site-header"><div class="br-site-container"><nav class="br-site-nav" aria-label="Navegación principal"><a class="br-site-logo" href="/" aria-label="Burdeo Renovaciones - Inicio"><img src="../img/optimizadas/logo-burdeo-512.webp" alt="Burdeo Renovaciones"></a><div class="br-nav-links"><a href="/">Inicio</a><a href="/#about">Nosotros</a><a href="../remodelaciones-puerto-montt.html">Servicios</a><a href="../proyectos.html" class="active" aria-current="page">Proyectos</a><a href="/blog/">Inspiración</a><a href="/#reviews">Opiniones</a><a href="../cotizacion.html">Cotización</a></div><button class="br-menu-toggle" id="brMenuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="brMobileMenu">☰</button><div class="br-mobile-menu" id="brMobileMenu"><a href="/">Inicio</a><a href="/#about">Nosotros</a><a href="../remodelaciones-puerto-montt.html">Servicios</a><a href="../proyectos.html"><strong>Proyectos</strong></a><a href="/muebles-a-medida-puerto-montt.html">Muebles a medida</a>
+      <a href="/cocinas/index.html">Cocinas</a>
+      <a href="/banos/index.html">Baños</a>
+      <a href="/quinchos/index.html">Quinchos</a>
+      <a href="/blog/">Inspiración</a>
+      <a href="/#reviews">Opiniones</a><a href="../cotizacion.html">Cotización</a><a href="https://wa.me/56967797864" target="_blank" rel="noopener noreferrer" class="br-mobile-cta">Cotizar por WhatsApp</a></div></nav></div></header>
 <main class="container">
 <section class="project-header"><span class="eyebrow">Cocina · Las Quemas</span><h1>Cocina Las Quemas</h1><div class="project-details"><span><i class="fas fa-map-marker-alt"></i> Las Quemas, Región de Los Lagos</span><span><i class="fas fa-hammer"></i> Cocina a medida</span></div><p class="project-description">Diseño de carácter contemporáneo, con mobiliario oscuro, isla central, iluminación integrada y distintos puntos de almacenamiento para mantener una cocina ordenada y funcional.</p></section>
 
@@ -113,8 +124,44 @@
 <div class="gallery-item"><img src="../img/cocinas/las-quemas/08-vitrina-detalle.webp" alt="Detalle de vitrina y terminaciones" loading="lazy" decoding="async" data-lightbox></div>
 <div class="gallery-item"><img src="../img/cocinas/las-quemas/09-isla-campana.webp" alt="Isla central y campana de cocina" loading="lazy" decoding="async" data-lightbox></div>
 <div class="gallery-item"><img src="../img/cocinas/las-quemas/10-electrodomesticos-integrados.webp" alt="Electrodomésticos integrados en mobiliario a medida" loading="lazy" decoding="async" data-lightbox></div></section>
-<section class="cta"><h2>¿Tienes un proyecto similar?</h2><p>Conversemos sobre tu espacio y las soluciones que podemos desarrollar a medida.</p><a class="btn" href="../index.html#contact">Cotizar proyecto</a><br><a href="/cocinas/" style="display:inline-block;margin-top:20px;color:#666">← Volver a Cocinas</a></section>
+<section class="cta"><h2>¿Tienes un proyecto similar?</h2><p>Conversemos sobre tu espacio y las soluciones que podemos desarrollar a medida.</p><a class="btn" href="/cotizacion.html">Cotizar proyecto</a><br><a href="/cocinas/index.html" style="display:inline-block;margin-top:20px;color:#666">← Volver a Cocinas</a></section>
 </main>
+<footer class="br-common-footer">
+  <div class="br-footer-inner">
+    <div>
+      <h2>Burdeo Renovaciones</h2>
+      <p>Puerto Montt, Chile</p>
+      <ul>
+        <li><a href="https://wa.me/56967797864" target="_blank" rel="noopener noreferrer">WhatsApp +56 9 6779 7864</a></li>
+        <li><a href="mailto:hola@burdeorenovaciones.cl">hola@burdeorenovaciones.cl</a></li>
+      </ul>
+      <ul class="br-footer-social">
+        <li><a href="https://www.instagram.com/burdeorenovaciones/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a href="https://www.facebook.com/burdeorenueva/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        <li><a href="https://www.tiktok.com/@burdeorenovaciones" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+        <li><a href="https://www.youtube.com/@BurdeoRenovaciones" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Enlaces</h2>
+      <ul class="br-footer-links">
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/#about">Sobre nosotros</a></li>
+        <li><a href="/remodelaciones-puerto-montt.html">Remodelaciones</a></li>
+        <li><a href="/muebles-a-medida-puerto-montt.html">Muebles a medida</a></li>
+        <li><a href="/proyectos.html">Proyectos</a></li>
+        <li><a href="/blog/">Inspiración</a></li>
+        <li><a href="/cocinas/index.html">Cocinas</a></li>
+        <li><a href="/banos/index.html">Baños</a></li>
+        <li><a href="/quinchos/index.html">Quinchos</a></li>
+        <li><a href="/#reviews">Opiniones</a></li>
+        <li><a href="/cotizacion.html">Solicitar cotización</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="br-footer-copyright">&copy; 2026 Burdeo Renovaciones. Todos los derechos reservados.</p>
+</footer>
+
 <div id="imageModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
   <span class="close" aria-label="Cerrar">&times;</span>
   <button class="lightbox-nav lightbox-prev" type="button" aria-label="Imagen anterior">&#10094;</button>

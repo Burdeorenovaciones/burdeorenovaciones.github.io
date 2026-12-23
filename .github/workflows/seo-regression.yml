@@ -32,6 +32,10 @@ jobs:
         env:
           SEO_SMOKE_SCREENSHOTS: ${{ runner.temp }}/seo-smoke-screenshots
         run: python scripts/browser_gallery_smoke.py
+      - name: Browser navigation and footer smoke (desktop, tablet, mobile)
+        env:
+          SEO_SMOKE_SCREENSHOTS: ${{ runner.temp }}/seo-smoke-screenshots
+        run: python scripts/browser_navigation_smoke.py
       - name: Upload browser visual evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -42,3 +46,5 @@ jobs:
           retention-days: 7
       - name: Full site preflight
         run: python scripts/seo_predeploy_validator.py .
+      - name: Browser canonical links smoke (desktop and mobile)
+        run: python scripts/browser_canonical_navigation_smoke.py
