@@ -121,6 +121,15 @@ def main():
                         ) and {a["href"] for a in socials} == SOCIAL_URLS, (mode, page, socials)
                     else:
                         assert state["nav"] == "none" and state["button"] != "none", (mode, page, state)
+                        if page == "proyectos.html":
+                            icon = js("""const b=document.querySelector('#menuToggle');
+                                const i=b.querySelector('svg'), p=i?.querySelector('path');
+                                if(!i || !p) return null;
+                                const r=i.getBoundingClientRect(), s=getComputedStyle(i), ps=getComputedStyle(p);
+                                return {width:r.width,height:r.height,visibility:s.visibility,display:s.display,
+                                    stroke:ps.stroke,strokeWidth:parseFloat(ps.strokeWidth),opacity:Number(s.opacity),
+                                    path:p.getAttribute('d'),hidden:i.getAttribute('aria-hidden')};""")
+                            assert icon and icon["width"] >= 16 and icon["height"] >= 16 and icon["visibility"] == "visible" and icon["display"] != "none" and icon["stroke"] not in ("none", "transparent") and icon["strokeWidth"] > 0 and icon["opacity"] > 0 and icon["path"] and icon["hidden"] == "true", (mode,page,icon)
                         keyboard_toggle()
                         wait(lambda: js("""return document.querySelector('#menuToggle,#brMenuToggle').getAttribute('aria-expanded')==='true'
                             && getComputedStyle(document.querySelector('#mobileMenu,#brMobileMenu')).display!=='none'"""), f"{mode} {page}: menu did not open")
