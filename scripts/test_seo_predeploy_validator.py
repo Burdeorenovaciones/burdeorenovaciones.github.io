@@ -131,6 +131,42 @@ class LocalResourceTests(unittest.TestCase):
                 else:
                     self.assertIn("invalid gallery original", output.getvalue())
 
+    def test_local_fragments_and_nested_navigation(self):
+        cases = (
+            ('<a href="../#about">About</a>', None),
+            ('<a href="/#legacy">Legacy</a>', None),
+            ('<a href="/#caf%C3%A9">Encoded</a>', None),
+            ('<a href="/#top">Top</a><a href="#">Same page</a>', None),
+            ('<a href="/#:~:text=Example">Text directive</a>', None),
+            ('<a href="/#about:~:text=Example">Combined</a>', None),
+            ('<a href="/#missing">Missing anchor</a>', "missing local fragment"),
+            ('<a href="index.html#missing">Missing local anchor</a>', "missing local fragment"),
+            ('<a href="missing.html">Relative missing page</a>', "missing local link"),
+            ('<a href="https://example.org/#absent">External</a>', None),
+        )
+        for markup, expected in cases:
+            with self.subTest(markup=markup), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                (root / "blog").mkdir()
+                (root / "robots.txt").write_text(f"Sitemap: {ORIGIN}/sitemap.xml", encoding="utf-8")
+                (root / "sitemap.xml").write_text(
+                    f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{ORIGIN}/blog/</loc></url></urlset>',
+                    encoding="utf-8")
+                (root / "index.html").write_text(
+                    '<html><head><meta name="robots" content="noindex"></head>'
+                    '<body><section id="about"></section><a name="legacy"></a><p id="café">Example</p></body></html>',
+                    encoding="utf-8")
+                (root / "blog/index.html").write_text(
+                    f'<html><head><title>Blog</title><meta name="description" content="Blog">'
+                    f'<link rel="canonical" href="{ORIGIN}/blog/"></head><body><h1>Blog</h1>{markup}</body></html>',
+                    encoding="utf-8")
+                output = StringIO()
+                with redirect_stdout(output):
+                    result = main(tmp)
+                self.assertEqual(result, int(expected is not None))
+                if expected:
+                    self.assertIn(expected, output.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()

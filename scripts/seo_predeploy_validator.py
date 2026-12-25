@@ -25,9 +25,14 @@ class Page(HTMLParser):
         self.images, self.links = [], []
         self.image_candidates = []
         self.base_href = None
+        self.anchors = set()
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if a.get("id"):
+            self.anchors.add(a["id"])
+        if tag == "a" and a.get("name"):
+            self.anchors.add(a["name"])
         if tag == "head":
             self.head = True
         if tag == "h1":
@@ -144,6 +149,8 @@ def main(root_arg="."):
         errors.append("Empty sitemap or duplicate URLs")
     titles, descriptions = {}, {}
     listed = set()
+    anchor_cache = {}
+    checked_links = checked_fragments = 0
     for url in urls:
         try:
             u = urlsplit(url)
@@ -218,9 +225,25 @@ def main(root_arg="."):
                 errors.append(f"{url}: invalid image candidate {attribute}: {candidate}: {exc}")
         for href in page.links:
             full = urljoin(resource_base, href)
-            if urlsplit(full).netloc == "burdeorenovaciones.cl":
-                if not target(root, full).is_file():
+            resolved = urlsplit(full)
+            if resolved.scheme in ("http", "https") and resolved.netloc in ("burdeorenovaciones.cl", "www.burdeorenovaciones.cl"):
+                checked_links += 1
+                destination = target(root, full)
+                if not destination.is_file():
                     errors.append(f"{url}: missing local link {href}")
+                    continue
+                # HTML fragments locate an id or a legacy named anchor. Empty and
+                # browser-special top fragments are valid, as are text directives.
+                fragment = unquote(resolved.fragment.split(":~:", 1)[0])
+                if fragment and fragment.lower() != "top" and destination.suffix.lower() in (".html", ".htm"):
+                    checked_fragments += 1
+                    if destination not in anchor_cache:
+                        linked_page = Page()
+                        linked_page.feed(destination.read_text(encoding="utf-8"))
+                        linked_page.close()
+                        anchor_cache[destination] = linked_page.anchors
+                    if fragment not in anchor_cache[destination]:
+                        errors.append(f"{url}: missing local fragment {href}")
     for p in root.rglob("*.html"):
         if any(x in p.relative_to(root).parts for x in (".git", "node_modules", ".github", "prototype")) or p.resolve() in listed:
             continue
@@ -232,6 +255,7 @@ def main(root_arg="."):
         print("WARN:", msg)
     for msg in errors:
         print("FAIL:", msg)
+    print(f"Internal links: {checked_links} | HTML fragments: {checked_fragments}")
     print(f"URLs: {len(urls)} | errors: {len(errors)} | warnings: {len(warnings)}")
     return int(bool(errors))
 
