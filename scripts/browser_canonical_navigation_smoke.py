@@ -83,10 +83,14 @@ def main():
             def js(script, *args):
                 return call(prefix + "/execute/sync", {"script": script, "args": args})
 
-            def check(source, selector, destination, quote=False):
+            def check(source, selector, destination, quote=False, open_menu=False):
                 call(prefix + "/url", {"url": origin + "/" + source})
                 wait(lambda: js("return document.readyState==='complete' && document.fonts.status==='loaded'"),
                      f"{mode} {source} not settled", seconds=25)
+                if open_menu:
+                    item = call(prefix + "/element", {"using": "css selector", "value": "#menuToggle"})
+                    call(prefix + "/element/" + item["element-6066-11e4-a52e-4f735466cecf"] + "/value", {"text": "\ue007"})
+                    wait(lambda: js("return document.querySelector('#menuToggle').getAttribute('aria-expanded')==='true' && getComputedStyle(document.querySelector('#mobileMenu')).display!=='none'"), f"{mode} {source}: blog menu did not open")
                 assert js("return document.querySelectorAll(arguments[0]).length", selector) == 1, (source, selector)
                 js("document.querySelector(arguments[0]).scrollIntoView({block:'center',behavior:'instant'})", selector)
                 last = None
@@ -130,6 +134,20 @@ def main():
                         if source in QUOTE_PAGES:
                             check(source, '.cta a.btn[href="/cotizacion.html"]',
                                   "/cotizacion.html", quote=True)
+                # P0-1: real desktop clicks and mobile touch on both blog pages, all seven repaired paths.
+                blog_destinations = ("/remodelaciones-puerto-montt.html", "/proyectos.html", "/cotizacion.html",
+                                     "/muebles-a-medida-puerto-montt.html", "/cocinas/index.html",
+                                     "/banos/index.html", "/quinchos/index.html")
+                for source in ("blog/", "blog/casa-katya-cocina-con-isla-puerto-varas.html"):
+                    for destination in blog_destinations:
+                        if mode == "mobile":
+                            selector = f'#mobileMenu a[href="{destination}"]'
+                        elif destination in blog_destinations[:3]:
+                            selector = f'.nav-links a[href="{destination}"]'
+                        else:
+                            selector = f'footer a[href="{destination}"]'
+                        check(source, selector, destination, quote=destination == "/cotizacion.html",
+                              open_menu=mode == "mobile")
             finally:
                 call(prefix, method="DELETE")
     finally:
