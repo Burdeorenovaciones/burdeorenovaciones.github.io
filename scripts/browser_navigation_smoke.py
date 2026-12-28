@@ -104,10 +104,27 @@ def main():
                             i.currentSrc.includes('/san-francisco/'))"""), f"{mode} {page}: images not decoded", seconds=25)
                         assert js("""return [...document.querySelectorAll('main img')].every(i=>{
                             const r=i.getBoundingClientRect();return r.width>0&&r.left>=-1&&r.right<=document.documentElement.clientWidth+1})"""), (mode,page,"image geometry")
+                        # Decoding and compositing can lag behind naturalWidth/complete.
+                        # Wait on decode plus two paint frames for the images actually in view.
+                        def painted():
+                            js("""window.__sfPainted=false;
+                                const visible=[...document.querySelectorAll('main img')].filter(i=>{
+                                  const r=i.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight});
+                                Promise.all(visible.map(i=>i.decode())).then(()=>requestAnimationFrame(
+                                  ()=>requestAnimationFrame(()=>{window.__sfPainted=true})))""")
+                            wait(lambda: js("return window.__sfPainted===true"), f"{mode} {page}: gallery image decoding/paint", seconds=25)
+                        painted()
                         screenshot(page,"hero")
-                        js("document.querySelector('.sf-grid').scrollIntoView({block:'center',behavior:'instant'})")
+                        js("""const g=document.querySelector('.sf-grid');
+                            window.scrollTo({top:g.getBoundingClientRect().top+scrollY-document.querySelector('header').offsetHeight-16,behavior:'instant'})""")
+                        painted()
                         screenshot(page,"gallery")
-                        js("window.scrollTo(0,0)")
+                        js("window.scrollTo({top:0,behavior:'instant'})")
+                        if page.startswith("blog/"):
+                            assert js("""const a=document.querySelector('.whatsapp-float'), i=a?.querySelector('svg');
+                                return !!i&&i.getBoundingClientRect().width>=24&&i.getAttribute('aria-hidden')==='true'
+                                    && a.getAttribute('aria-label')&&Number(getComputedStyle(a).zIndex)<Number(getComputedStyle(document.querySelector('header')).zIndex)"""), (mode,page,"floating contact icon")
+
                     state = js("""const nav=document.querySelector('.nav-links,.br-nav-links');
                         const button=document.querySelector('#menuToggle,#brMenuToggle');
                         const menu=document.querySelector('#mobileMenu,#brMobileMenu');
