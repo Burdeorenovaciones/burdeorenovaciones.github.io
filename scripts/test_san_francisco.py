@@ -13,7 +13,7 @@ ARTICLE = "/blog/remodelacion-san-francisco-puerto-varas.html"
 PREFIX = "/img/optimizadas/galerias/san-francisco/"
 SLUGS = set("""fachada acceso estancia escalera habitacion bano ducha fachada-diagonal acceso-lateral
 acceso-inicial estancia-obra bano-inicial bano-panel escalera-obra fachada-pilar bano-obra estancia-avance
-fachada-inicial frente-obra revestimiento-obra ventanas-avance""".split())
+fachada-inicial frente-obra revestimiento-obra ventanas-avance estancia-acceso puerta-interior escalera-peldanos escalera-luminaria bano-artefactos""".split())
 
 class Markup(HTMLParser):
     def __init__(self, path):
@@ -42,7 +42,7 @@ class SanFranciscoTests(unittest.TestCase):
     def test_selection_and_responsive_metadata(self):
         imgs = Markup(PROJECT).images + Markup(ARTICLE).images
         seen, referenced = set(), set()
-        self.assertEqual(len(Markup(PROJECT).images), 10) # hero + 9 gallery records
+        self.assertEqual(len(Markup(PROJECT).images), 15) # hero + 14 gallery records
         for a in imgs:
             self.assertTrue(a.get("alt", "").strip())
             self.assertGreater(int(a["width"]), 0)
@@ -63,7 +63,7 @@ class SanFranciscoTests(unittest.TestCase):
         self.assertEqual(seen, SLUGS)
         files = {"/" + str(f.relative_to(ROOT)) for f in (ROOT / PREFIX.lstrip("/")).glob("*")}
         self.assertEqual(files, referenced)
-        self.assertEqual(len(files), 42)
+        self.assertEqual(len(files), 52)
 
     def test_webp_contains_no_exif_xmp_or_icc_chunks(self):
         for f in (ROOT / PREFIX.lstrip("/")).glob("*.webp"):
@@ -89,3 +89,4 @@ class SanFranciscoTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

@@ -119,6 +119,12 @@ def main():
                             window.scrollTo({top:g.getBoundingClientRect().top+scrollY-document.querySelector('header').offsetHeight-16,behavior:'instant'})""")
                         painted()
                         screenshot(page,"gallery")
+                        if page.startswith("remodelaciones/"):
+                            for grid_index in (1, 2):
+                                js(f"""const g=document.querySelectorAll('#galeria>.sf-grid')[{grid_index}];
+                                    window.scrollTo({{top:g.getBoundingClientRect().top+scrollY-document.querySelector('header').offsetHeight-16,behavior:'instant'}})""")
+                                painted()
+                                screenshot(page,f"gallery-{grid_index+1}")
                         js("window.scrollTo({top:0,behavior:'instant'})")
                         if page.startswith("blog/"):
                             assert js("""const a=document.querySelector('.whatsapp-float'), i=a?.querySelector('svg');
@@ -222,3 +228,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
