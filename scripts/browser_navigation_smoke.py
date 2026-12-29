@@ -17,7 +17,9 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGES = ("index.html", "proyectos.html", "cocinas/index.html",
          "cocinas/proyecto-las-quemas.html", "banos/proyecto-valle-volcanes.html",
          "remodelaciones-puerto-montt.html", "muebles-a-medida-puerto-montt.html",
-         "cotizacion.html", "blog/index.html")
+         "cotizacion.html", "blog/index.html",
+         "remodelaciones/proyecto-san-francisco-puerto-varas.html",
+         "blog/remodelacion-san-francisco-puerto-varas.html")
 SOCIAL_URLS = {
     "https://www.instagram.com/burdeorenovaciones/",
     "https://www.facebook.com/burdeorenueva/",
@@ -80,7 +82,7 @@ def main():
 
             def screenshot(page, state):
                 directory = os.getenv("SEO_SMOKE_SCREENSHOTS")
-                if directory and page in ("proyectos.html", "cocinas/proyecto-las-quemas.html"):
+                if directory and (page in ("proyectos.html", "cocinas/proyecto-las-quemas.html") or "san-francisco" in page):
                     path = Path(directory)
                     path.mkdir(parents=True, exist_ok=True)
                     (path / f"nav-{mode}-{Path(page).stem}-{state}.png").write_bytes(
@@ -94,6 +96,41 @@ def main():
                     viewport = js("return {width:document.documentElement.clientWidth,inner:innerWidth,scroll:document.documentElement.scrollWidth}")
                     assert abs(viewport["width"] - width) <= 22, (mode, page, viewport)
                     assert viewport["scroll"] <= viewport["width"] + 1, (mode, page, "overflow", viewport)
+                    if "san-francisco" in page:
+                        # Real responsive resource decoding in Chrome, not just file existence.
+                        js("""for(const i of document.querySelectorAll('main img')) i.loading='eager'""")
+                        wait(lambda: js("""return [...document.querySelectorAll('main img')].length>0 &&
+                            [...document.querySelectorAll('main img')].every(i=>i.complete&&i.naturalWidth>0&&i.alt&&
+                            i.currentSrc.includes('/san-francisco/'))"""), f"{mode} {page}: images not decoded", seconds=25)
+                        assert js("""return [...document.querySelectorAll('main img')].every(i=>{
+                            const r=i.getBoundingClientRect();return r.width>0&&r.left>=-1&&r.right<=document.documentElement.clientWidth+1})"""), (mode,page,"image geometry")
+                        # Decoding and compositing can lag behind naturalWidth/complete.
+                        # Wait on decode plus two paint frames for the images actually in view.
+                        def painted():
+                            js("""window.__sfPainted=false;
+                                const visible=[...document.querySelectorAll('main img')].filter(i=>{
+                                  const r=i.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight});
+                                Promise.all(visible.map(i=>i.decode())).then(()=>requestAnimationFrame(
+                                  ()=>requestAnimationFrame(()=>{window.__sfPainted=true})))""")
+                            wait(lambda: js("return window.__sfPainted===true"), f"{mode} {page}: gallery image decoding/paint", seconds=25)
+                        painted()
+                        screenshot(page,"hero")
+                        js("""const g=document.querySelector('.sf-grid');
+                            window.scrollTo({top:g.getBoundingClientRect().top+scrollY-document.querySelector('header').offsetHeight-16,behavior:'instant'})""")
+                        painted()
+                        screenshot(page,"gallery")
+                        if page.startswith("remodelaciones/"):
+                            for grid_index in (1, 2):
+                                js(f"""const g=document.querySelectorAll('#galeria>.sf-grid')[{grid_index}];
+                                    window.scrollTo({{top:g.getBoundingClientRect().top+scrollY-document.querySelector('header').offsetHeight-16,behavior:'instant'}})""")
+                                painted()
+                                screenshot(page,f"gallery-{grid_index+1}")
+                        js("window.scrollTo({top:0,behavior:'instant'})")
+                        if page.startswith("blog/"):
+                            assert js("""const a=document.querySelector('.whatsapp-float'), i=a?.querySelector('svg');
+                                return !!i&&i.getBoundingClientRect().width>=24&&i.getAttribute('aria-hidden')==='true'
+                                    && a.getAttribute('aria-label')&&Number(getComputedStyle(a).zIndex)<Number(getComputedStyle(document.querySelector('header')).zIndex)"""), (mode,page,"floating contact icon")
+
                     state = js("""const nav=document.querySelector('.nav-links,.br-nav-links');
                         const button=document.querySelector('#menuToggle,#brMenuToggle');
                         const menu=document.querySelector('#mobileMenu,#brMobileMenu');
@@ -121,7 +158,7 @@ def main():
                         ) and {a["href"] for a in socials} == SOCIAL_URLS, (mode, page, socials)
                     else:
                         assert state["nav"] == "none" and state["button"] != "none", (mode, page, state)
-                        if page == "proyectos.html":
+                        if page == "proyectos.html" or "san-francisco" in page:
                             icon = js("""const b=document.querySelector('#menuToggle');
                                 const i=b.querySelector('svg'), p=i?.querySelector('path');
                                 if(!i || !p) return null;
@@ -191,3 +228,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

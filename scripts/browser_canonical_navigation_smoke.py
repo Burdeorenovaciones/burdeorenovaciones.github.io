@@ -148,6 +148,16 @@ def main():
                             selector = f'footer a[href="{destination}"]'
                         check(source, selector, destination, quote=destination == "/cotizacion.html",
                               open_menu=mode == "mobile")
+                project = "/remodelaciones/proyecto-san-francisco-puerto-varas.html"
+                article = "/blog/remodelacion-san-francisco-puerto-varas.html"
+                for source, selector, destination in (
+                    ("proyectos.html", f'.sf-feature-copy a[href="{project}"]', project),
+                    ("blog/", f'.inspire-featured-actions a[href="{article}"]', article),
+                    ("remodelaciones-puerto-montt.html", f'.projects a[href="{project}"]', project),
+                    (project.lstrip("/"), f'.sf-hero-copy a[href="{article}"]', article),
+                    (article.lstrip("/"), f'.sf-hero-copy a[href="{project}"]', project),
+                ):
+                    check(source, selector, destination)
             finally:
                 call(prefix, method="DELETE")
     finally:
