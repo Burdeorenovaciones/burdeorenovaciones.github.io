@@ -65,6 +65,14 @@ def main():
                     external:performance.getEntriesByType('resource').filter(x=>/googletagmanager|google-analytics/.test(x.name)).map(x=>x.name),
                     overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth+1,
                     choice:JSON.parse(localStorage.getItem(arguments[0]))?.choice??null}""",KEY)
+            def compact_geometry():
+                return js("""const card=document.querySelector('body > .link-container, body > main.card');
+                    const panel=document.getElementById('burdeo-consent-panel');
+                    const settings=document.getElementById('burdeo-consent-settings');
+                    const c=card.getBoundingClientRect(), link=card.querySelector('a').getBoundingClientRect();
+                    return {inside:panel.parentElement===card && card.contains(settings),
+                         cardWidth:c.width, viewport:document.documentElement.clientWidth,
+                         linkWidth:link.width, centered:Math.abs(c.left+c.width/2-document.documentElement.clientWidth/2)<3}""")
             try:
                 # Independently verify all representative layouts and a clean first visit.
                 for page in PAGES:
@@ -75,13 +83,19 @@ def main():
                        const r=a.getBoundingClientRect(), s=b.getBoundingClientRect();
                        return {a:r.height,b:s.height,w1:r.width,w2:s.width,style1:getComputedStyle(a).backgroundColor,style2:getComputedStyle(b).backgroundColor}""")
                     assert geometry['a']>=44 and geometry['b']>=44 and geometry['style1']==geometry['style2'],(mode,page,geometry)
-                    if page=='index.html':
+                    if page in ('conectemos.html','gracias-cotizacion.html'):
+                        before=compact_geometry()
+                        assert before['inside'] and before['centered'] and before['cardWidth']>=min(300,before['viewport']-48),(mode,page,before)
+                    if page in ('index.html','conectemos.html','gracias-cotizacion.html'):
                         shot=os.getenv('SEO_SMOKE_SCREENSHOTS')
                         if shot:
                             Path(shot).mkdir(parents=True,exist_ok=True)
-                            (Path(shot)/f'consent-{mode}.png').write_bytes(base64.b64decode(call(prefix+'/screenshot')))
+                            (Path(shot)/f'consent-{mode}-{page}.png').write_bytes(base64.b64decode(call(prefix+'/screenshot')))
                     click('#burdeo-consent-reject'); a=state()
                     assert a['hidden'] and a['choice']=='reject' and a['tag']==0 and a['disabled'] and not a['external'],(mode,page,a)
+                    if page in ('conectemos.html','gracias-cotizacion.html'):
+                        after=compact_geometry()
+                        assert after['inside'] and after['centered'] and abs(after['cardWidth']-before['cardWidth'])<=1 and abs(after['linkWidth']-before['linkWidth'])<=1,(mode,page,before,after)
                 open_page('cotizacion.html'); a=state(); assert a['hidden'] and a['tag']==0
                 click('#burdeo-consent-settings'); assert not state()['hidden']
                 click('#burdeo-consent-accept'); a=state()

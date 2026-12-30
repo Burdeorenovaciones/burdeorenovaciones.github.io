@@ -101,7 +101,11 @@
     actions.append(accept,reject);
     panel.append(actions);
     const header = document.querySelector('body > header');
-    if (header) header.after(panel);
+    // Compact contact and confirmation pages have centered flex/grid cards.
+    // Keep consent and settings inside the card, never as body-level siblings.
+    const compact = document.querySelector('body > .link-container, body > main.card');
+    if (compact) compact.prepend(panel);
+    else if (header) header.after(panel);
     else document.body.prepend(panel);
     const settingsWrap = document.createElement('div');
     settingsWrap.className = 'burdeo-consent-settings';
@@ -115,7 +119,7 @@
       panel.querySelector('h2').focus({preventScroll:true});
     });
     settingsWrap.append(settings);
-    (document.querySelector('footer') || document.body).append(settingsWrap);
+    (document.querySelector('footer') || compact || document.body).append(settingsWrap);
     const choice = saved();
     panel.hidden = choice !== null;
     settings.setAttribute('aria-expanded', String(!panel.hidden));

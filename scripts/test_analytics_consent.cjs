@@ -6,7 +6,7 @@ const path = require('node:path');
 const {test} = require('node:test');
 const source = fs.readFileSync(path.join(__dirname,'../analytics-consent.js'),'utf8');
 const KEY = 'burdeo.analytics-consent.v1', ID = 'G-9KVSLHEYNJ';
-function setup({choice, raw, broken=false, cookies='_ga=old; _ga_123=old; unrelated=1'}={}) {
+function setup({choice, raw, broken=false, compactCard=false, cookies='_ga=old; _ga_123=old; unrelated=1'}={}) {
   const nodes = new Map(), scripts=[], writes=[], events={}, storage = new Map();
   if (choice) storage.set(KEY,JSON.stringify({choice,time:Date.now()}));
   if (raw !== undefined) storage.set(KEY,raw);
@@ -22,15 +22,16 @@ function setup({choice, raw, broken=false, cookies='_ga=old; _ga_123=old; unrela
     };
     return node;
   }
+  const compact=compactCard ? create('card') : null;
   const doc={head:create('head'),body:create('body'),readyState:'complete',createElement:create,
-    querySelector(){return null},get cookie(){return cookies},set cookie(v){writes.push(v)}};
+    querySelector(selector){return selector==='body > .link-container, body > main.card' ? compact : null},get cookie(){return cookies},set cookie(v){writes.push(v)}};
   const sandbox={document:doc,location:{hostname:'burdeorenovaciones.cl',pathname:'/cocinas/index.html'},
     localStorage:{getItem(k){if(broken)throw Error();return storage.get(k)??null},setItem(k,v){if(broken)throw Error();storage.set(k,v)}},
     addEventListener(k,v){events[k]=v},Date,JSON,Number};
   sandbox.window=sandbox;
   vm.runInNewContext(source,sandbox);
   const q=()=>sandbox.dataLayer.map(x=>Array.from(x));
-  return {sandbox,nodes,scripts,writes,events,storage,q,click(id){nodes.get(id).click()}};
+  return {sandbox,nodes,scripts,writes,events,storage,q,doc,compact,click(id){nodes.get(id).click()}};
 }
 test('first visit: no tag or analytics events; default all denied',()=>{
   const s=setup();
@@ -74,4 +75,14 @@ test('cross-tab denial and invalid stored choice fail closed',()=>{
   for (const raw of ['junk','{"choice":"accept","time":0}',JSON.stringify({choice:'accept',time:Date.now()+86400000})])
     assert.equal(setup({raw}).scripts.length,0);
   assert.equal(setup({broken:true}).scripts.length,0);
+});
+
+test('compact standalone links or confirmation card keeps consent and settings inside',()=>{
+  const s=setup({compactCard:true});
+  assert.equal(s.doc.body.children.length,0);
+  assert.equal(s.compact.children[0],s.nodes.get('burdeo-consent-panel'));
+  assert.equal(s.compact.children[1].children[0],s.nodes.get('burdeo-consent-settings'));
+  s.click('burdeo-consent-reject');
+  assert.equal(s.compact.children[0].hidden,true);
+  assert.equal(s.scripts.length,0);
 });
