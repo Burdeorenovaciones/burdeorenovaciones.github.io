@@ -24,6 +24,8 @@ jobs:
           node-version: '22'
       - name: Python regression fixtures (SEO and E3)
         run: python -m unittest discover -s scripts -p 'test_*.py'
+      - name: Analytics consent synthetic regression
+        run: node --test scripts/test_analytics_consent.cjs
       - name: Quote flow synthetic regression
         run: node --test scripts/test_quote_flow.cjs
       - name: Gallery flow synthetic regression
@@ -36,6 +38,10 @@ jobs:
         env:
           SEO_SMOKE_SCREENSHOTS: ${{ runner.temp }}/seo-smoke-screenshots
         run: python scripts/browser_navigation_smoke.py
+      - name: Browser analytics consent smoke (desktop and mobile)
+        env:
+          SEO_SMOKE_SCREENSHOTS: ${{ runner.temp }}/seo-smoke-screenshots
+        run: python scripts/browser_consent_smoke.py
       - name: Upload browser visual evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
