@@ -10,6 +10,7 @@ import socket
 import subprocess
 import threading
 import urllib.request
+import urllib.error
 from browser_gallery_smoke import wait
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,7 +38,10 @@ def main():
     def call(path,data=None,method=None):
         req=urllib.request.Request(endpoint+path,data=None if data is None else json.dumps(data).encode(),
             headers={'Content-Type':'application/json'},method=method)
-        with opener.open(req,timeout=45) as resp: return json.load(resp)['value']
+        try:
+            with opener.open(req,timeout=45) as resp: return json.load(resp)['value']
+        except urllib.error.HTTPError as exc:
+            raise RuntimeError(f'WebDriver {method or req.get_method()} {path}: {exc.code} {exc.read().decode(errors="replace")}') from exc
     def ready():
         try: return call('/status')['ready']
         except OSError: return False
@@ -52,8 +56,34 @@ def main():
             prefix='/session/'+session['sessionId']
             def js(script,*args): return call(prefix+'/execute/sync',{'script':script,'args':args})
             def click(sel):
-                e=call(prefix+'/element',{'using':'css selector','value':sel})
-                call(prefix+'/element/'+e['element-6066-11e4-a52e-4f735466cecf']+'/click',{})
+                # The quote page uses smooth scrolling. Position the actual control
+                # and wait until its centre is genuinely hittable before native click.
+                # Do not use JavaScript click: overlays and layout defects must fail.
+                def hit_test():
+                    return js("""const el=document.querySelector(arguments[0]);
+                        if (!el || !el.getClientRects().length) return false;
+                        const r=el.getBoundingClientRect();
+                        const l=Math.max(0,r.left), t=Math.max(0,r.top);
+                        const right=Math.min(innerWidth,r.right), bottom=Math.min(innerHeight,r.bottom);
+                        if(right<=l || bottom<=t) return false;
+                        const hit=document.elementFromPoint((l+right)/2,(t+bottom)/2);
+                        return !!hit && (hit===el || el.contains(hit));""",sel)
+                js("document.querySelector(arguments[0]).scrollIntoView({behavior:'instant',block:'center',inline:'nearest'})",sel)
+                try:
+                    wait(hit_test,f'{mode}: visible, unobstructed {sel}')
+                    e=call(prefix+'/element',{'using':'css selector','value':sel})
+                    call(prefix+'/element/'+e['element-6066-11e4-a52e-4f735466cecf']+'/click',{})
+                except Exception:
+                    print(f'{mode}: click failed {sel}:',js("""const el=document.querySelector(arguments[0]);
+                        const r=el.getBoundingClientRect();
+                        const hit=document.elementFromPoint(Math.max(0,r.left)+Math.max(0,Math.min(innerWidth,r.right)-Math.max(0,r.left))/2,
+                            Math.max(0,r.top)+Math.max(0,Math.min(innerHeight,r.bottom)-Math.max(0,r.top))/2);
+                        return {url:location.pathname,rect:r.toJSON(),hit:hit?.outerHTML?.slice(0,250),scrollY,viewport:[innerWidth,innerHeight]};""",sel),flush=True)
+                    shot=os.getenv('SEO_SMOKE_SCREENSHOTS')
+                    if shot:
+                        Path(shot).mkdir(parents=True,exist_ok=True)
+                        (Path(shot)/f'consent-{mode}-{sel[1:]}-failed.png').write_bytes(base64.b64decode(call(prefix+'/screenshot')))
+                    raise
             def open_page(page):
                 call(prefix+'/url',{'url':origin+'/'+page})
                 wait(lambda:js("return document.readyState==='complete' && !!document.getElementById('burdeo-consent-panel')"),f'{mode}: consent panel')
