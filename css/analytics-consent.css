@@ -1,0 +1,43 @@
+/* Non-modal, in-flow privacy controls: the cotizador and links remain accessible. */
+#burdeo-consent-panel[hidden] { display:none !important; }
+#burdeo-consent-panel {
+  box-sizing:border-box; position:relative; scroll-margin-top:96px;
+  width:100%; max-width:100%; padding:16px max(16px, calc((100% - 1120px)/2));
+  background:#f8f3ef; border-bottom:1px solid #d8c9c2; color:#302724;
+  display:flex; gap:16px; align-items:center; justify-content:space-between;
+  font-family:Montserrat,system-ui,sans-serif; text-align:left; line-height:1.5;
+}
+#burdeo-consent-panel .burdeo-consent-copy { flex:1 1 400px; min-width:0; }
+#burdeo-consent-title { font-family:inherit; color:#702039; font-size:1rem; margin:0 0 5px; line-height:1.35; }
+#burdeo-consent-panel p { font-size:.84rem; color:#302724; margin:0; max-width:65ch; line-height:1.5; }
+#burdeo-consent-panel .burdeo-consent-actions { display:flex; flex-wrap:wrap; gap:8px; flex:0 0 auto; }
+#burdeo-consent-panel button {
+  appearance:none; min-height:44px; padding:9px 14px; border:1px solid #702039;
+  border-radius:6px; background:#fff; color:#702039; font:600 .82rem/1.3 Montserrat,system-ui,sans-serif;
+  cursor:pointer; box-shadow:none; text-transform:none; letter-spacing:normal;
+}
+#burdeo-consent-panel button:hover { background:#f0e3e5; }
+#burdeo-consent-panel button:focus-visible, #burdeo-consent-settings:focus-visible {
+  outline:3px solid #a56278; outline-offset:3px;
+}
+.burdeo-consent-settings { text-align:center; width:100%; padding:10px 12px; box-sizing:border-box; }
+#burdeo-consent-settings {
+  min-height:44px; border:1px solid currentColor; color:#702039; border-radius:6px; padding:8px 12px;
+  background:#fff; font:600 .78rem/1.4 Montserrat,system-ui,sans-serif; cursor:pointer;
+}
+@media(max-width:760px) {
+  #burdeo-consent-panel { flex-direction:column; align-items:stretch; gap:12px; padding:13px 16px; }
+  #burdeo-consent-panel .burdeo-consent-copy { flex:0 1 auto; }
+  #burdeo-consent-panel .burdeo-consent-actions { width:100%; }
+  #burdeo-consent-panel button { flex:1 1 115px; }
+}
+
+/* Compact standalone contact/confirmation cards are narrow at any viewport. */
+.link-container > #burdeo-consent-panel, main.card > #burdeo-consent-panel {
+  flex-direction:column; align-items:stretch; gap:12px; padding:13px 12px; margin:0 0 20px;
+}
+.link-container > #burdeo-consent-panel .burdeo-consent-copy,
+main.card > #burdeo-consent-panel .burdeo-consent-copy { flex:0 1 auto; }
+.link-container > #burdeo-consent-panel .burdeo-consent-actions,
+main.card > #burdeo-consent-panel .burdeo-consent-actions { width:100%; }
+.link-container > #burdeo-consent-panel button, main.card > #burdeo-consent-panel button { flex:1 1 115px; }
