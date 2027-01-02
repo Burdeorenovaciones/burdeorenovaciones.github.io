@@ -20,7 +20,6 @@
   <meta name="twitter:description" content="Conoce proyectos reales de remodelaciones de viviendas, cocinas a medida, baños y quinchos de Burdeo Renovaciones en Puerto Montt, Puerto Varas y otras localidades de Los Lagos.">
   <meta name="twitter:image" content="https://burdeorenovaciones.cl/img/cocinas/edificio-puerto-montt/01-portada-cocina-edificio-puerto-montt.webp">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <script type="application/ld+json">
 {
@@ -135,223 +134,12 @@
       text-align:center;
     }
 
-    .intro {
-      text-align:center;
-      padding:60px 20px;
-      max-width:800px;
-      margin:auto;
-    }
-
-    h1 {
-      font-family:'Playfair Display',serif;
-      font-size:2.5rem;
-      margin-bottom:10px;
-      color:var(--negro);
-    }
-
-    p { color:#666; line-height:1.6; }
-
-    .categories-grid {
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-      gap:30px;
-      padding-bottom:80px;
-    }
-
-    /* Tarjeta genérica */
-    .category-card {
-      position:relative;
-      height:350px;
-      border-radius:4px;
-      overflow:hidden;
-      text-decoration:none;
-      background:#ccc;
-      transition:transform .3s;
-      display: block; 
-    }
-
-    .category-card:hover { transform:translateY(-5px); }
-
-    .cat-bg {
-      width:100%;
-      height:100%;
-      object-fit:cover;
-      transition:transform .5s;
-    }
-
-    .category-card:hover .cat-bg { transform:scale(1.05); }
-
-    .cat-overlay {
-      position:absolute;
-      bottom:0;
-      left:0;
-      right:0;
-      padding:30px;
-      background:linear-gradient(to top,rgba(0,0,0,.8),transparent);
-      color:#fff;
-    }
-
-    .cat-overlay h2 {
-      font-family:'Playfair Display',serif;
-      margin:0 0 5px;
-      font-size:1.8rem;
-    }
-
-    .cat-overlay span {
-      font-size:.9rem;
-      text-transform:uppercase;
-      letter-spacing:1px;
-      font-weight:500;
-    }
-
-    /* Estilo para tarjetas inactivas */
-    .disabled {
-      cursor:default;
-      opacity:.7;
-      pointer-events: none; 
-      background-color: #555; 
-    }
-  
     @media (max-width: 768px) {
       header { padding:8px 0; }
       .logo-img { height:62px; }
       .nav-flex { position:relative; }
       .nav-links { display:none; }
       .menu-toggle { display:inline-flex; }
-      .intro { padding:44px 16px; }
-      h1 { font-size:clamp(2rem,9vw,2.6rem); }
-      .categories-grid { grid-template-columns:1fr; gap:20px; }
-    }
-
-    /* PORTAFOLIO BURDEO — sección principal */
-    main.container {
-      max-width: 1320px;
-      padding-top: 30px;
-    }
-
-    .portfolio-heading {
-      margin: 0 0 24px;
-      color: var(--negro);
-      font-family: var(--font-heading, 'Manrope', sans-serif);
-      font-size: clamp(1.7rem, 2.7vw, 2.3rem);
-      line-height: 1.15;
-      font-weight: 800;
-      letter-spacing: -.035em;
-    }
-
-    .portfolio-categories {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-      padding: 0 0 80px;
-    }
-
-    .portfolio-card {
-      display: block;
-      overflow: hidden;
-      background: #fff;
-      border: 1px solid #ece8e4;
-      border-radius: 16px;
-      text-decoration: none;
-      color: inherit;
-      box-shadow: 0 8px 28px rgba(20,16,13,.06);
-      transition: transform .25s ease, box-shadow .25s ease;
-    }
-
-    .portfolio-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 18px 40px rgba(20,16,13,.11);
-    }
-
-    .portfolio-card-image {
-      height: 300px;
-      overflow: hidden;
-      background: #eee;
-    }
-
-    .portfolio-card-image img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-      transition: transform .5s ease;
-    }
-
-    .portfolio-card:hover .portfolio-card-image img {
-      transform: scale(1.035);
-    }
-
-    .portfolio-card-body {
-      min-height: 112px;
-      display: grid;
-      grid-template-columns: 50px 1fr 42px;
-      align-items: center;
-      gap: 14px;
-      padding: 20px 22px;
-    }
-
-    .portfolio-card-icon {
-      width: 46px;
-      height: 46px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: #f8ebee;
-      color: var(--burdeo);
-      font-size: 1.15rem;
-    }
-
-    .portfolio-card-copy h2 {
-      margin: 0 0 5px;
-      font-family: var(--font-heading, 'Manrope', sans-serif) !important;
-      color: var(--negro);
-      font-size: 1.2rem;
-      font-weight: 800 !important;
-      letter-spacing: -.025em;
-    }
-
-    .portfolio-card-copy p {
-      margin: 0;
-      color: #77706c;
-      font-size: .79rem;
-      line-height: 1.45;
-    }
-
-    .portfolio-card-arrow {
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: var(--burdeo);
-      color: #fff;
-      font-size: .9rem;
-      transition: transform .25s ease;
-    }
-
-    .portfolio-card:hover .portfolio-card-arrow {
-      transform: translateX(3px);
-    }
-
-    @media (max-width: 960px) {
-      .portfolio-categories { grid-template-columns: 1fr 1fr; }
-    }
-
-    @media (max-width: 640px) {
-      main.container { padding: 20px 14px 0; }
-      .portfolio-heading { margin-bottom: 18px; }
-      .portfolio-categories {
-        grid-template-columns: 1fr;
-        gap: 18px;
-        padding-bottom: 56px;
-      }
-      .portfolio-card-image { height: 250px; }
-      .portfolio-card-body {
-        grid-template-columns: 44px 1fr 38px;
-        gap: 11px;
-        padding: 17px 16px;
-      }
-      .portfolio-card-icon { width: 42px; height: 42px; }
     }
 </style>
 <link rel="stylesheet" href="css/typography.css">
@@ -367,7 +155,8 @@
 @media(min-width:769px) and (max-width:960px){.nav-links,.br-nav-links{display:none}.menu-toggle,.br-menu-toggle{display:inline-flex}.mobile-menu.open,.br-mobile-menu.open{display:block}}
 </style>
 <link rel="stylesheet" href="/css/burdeo-common-footer.css">
-<link rel="stylesheet" href="/css/san-francisco.css">
+<link rel="stylesheet" href="/css/portfolio.css">
+<script src="/portfolio.js" defer></script>
 </head>
 
 <body>
@@ -408,82 +197,206 @@
   </nav>
 </header>
 
-<main class="container">
-  <h1 class="portfolio-heading">Proyectos de remodelación en Puerto Montt y Puerto Varas</h1>
-  <p>Conoce trabajos realizados por Burdeo Renovaciones en viviendas, cocinas, baños y quinchos. Nuestro portafolio reúne soluciones de diseño y mobiliario a medida en Puerto Montt, Puerto Varas y otras localidades de Los Lagos.</p>
-
-  <section class="portfolio-categories" aria-label="Categorías de proyectos">
-    <a href="cocinas/index.html" class="portfolio-card">
-      <div class="portfolio-card-image">
-        <img src="img/cocinas/frutillar/cocina-frutillar-portada.jpg"
-             alt="Cocinas a medida realizadas por Burdeo Renovaciones"
-             fetchpriority="high"
-             decoding="async">
-      </div>
-      <div class="portfolio-card-body">
-        <span class="portfolio-card-icon"><i class="fas fa-kitchen-set" aria-hidden="true"></i></span>
-        <div class="portfolio-card-copy">
-          <h2>Cocinas</h2>
-          <p>Diseño funcional y mobiliario a medida para el corazón del hogar.</p>
-        </div>
-        <span class="portfolio-card-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
-      </div>
-    </a>
-
-    <a href="quinchos/index.html" class="portfolio-card">
-      <div class="portfolio-card-image">
-        <img src="img/quinchos/FT-Alerce/portada-quincho-ft.webp"
-             alt="Quinchos desarrollados por Burdeo Renovaciones"
-             loading="lazy"
-             decoding="async">
-      </div>
-      <div class="portfolio-card-body">
-        <span class="portfolio-card-icon"><i class="fas fa-fire" aria-hidden="true"></i></span>
-        <div class="portfolio-card-copy">
-          <h2>Quinchos</h2>
-          <p>Espacios pensados para compartir, disfrutar y recibir.</p>
-        </div>
-        <span class="portfolio-card-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
-      </div>
-    </a>
-
-    <a href="banos/index.html" class="portfolio-card">
-      <div class="portfolio-card-image">
-        <img src="img/banos/valle-volcanes/01-portada-bano-valle-volcanes.webp"
-             alt="Remodelación de baños realizada por Burdeo Renovaciones"
-             loading="lazy"
-             decoding="async">
-      </div>
-      <div class="portfolio-card-body">
-        <span class="portfolio-card-icon"><i class="fas fa-bath" aria-hidden="true"></i></span>
-        <div class="portfolio-card-copy">
-          <h2>Baños</h2>
-          <p>Espacios que combinan comodidad, materiales y estilo.</p>
-        </div>
-        <span class="portfolio-card-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
-      </div>
-    </a>
-    <a href="/proyectos.html#remodelaciones" class="portfolio-card">
-      <div class="portfolio-card-image"><img src="/img/optimizadas/galerias/san-francisco/fachada-640.webp" srcset="/img/optimizadas/galerias/san-francisco/fachada-640.webp 640w, /img/optimizadas/galerias/san-francisco/fachada-1440.webp 1440w" sizes="(max-width: 640px) 94vw, 46vw" width="1440" height="1080" alt="Fachada gris de la vivienda San Francisco, con ventanas iluminadas, en Puerto Varas" decoding="async" loading="lazy"></div>
-      <div class="portfolio-card-body"><span class="portfolio-card-icon"><i class="fas fa-house" aria-hidden="true"></i></span><div class="portfolio-card-copy"><h2>Remodelaciones</h2><p>Renovación de viviendas, exteriores y ambientes interiores.</p></div><span class="portfolio-card-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span></div>
-    </a>
+<main class="container pf-portfolio">
+  <section class="pf-intro" aria-labelledby="portfolio-title">
+    <h1 id="portfolio-title">Proyectos de remodelación en Puerto Montt y Puerto Varas</h1>
+    <p>Espacios que transformamos: conoce nuestros trabajos de remodelación y mobiliario a medida en Puerto Montt, Puerto Varas y otras localidades de Los Lagos.</p>
   </section>
-  <section id="remodelaciones" class="sf-section sf-portfolio" aria-labelledby="sf-category"><h2 id="sf-category">Remodelaciones de viviendas</h2>
-  <article class="sf-project-feature"><a href="/remodelaciones/proyecto-san-francisco-puerto-varas.html" class="sf-feature-image"><img src="/img/optimizadas/galerias/san-francisco/fachada-640.webp" srcset="/img/optimizadas/galerias/san-francisco/fachada-640.webp 640w, /img/optimizadas/galerias/san-francisco/fachada-1440.webp 1440w" sizes="(max-width: 820px) 92vw, 50vw" width="1440" height="1080" alt="Fachada gris de la vivienda San Francisco, con ventanas iluminadas, en Puerto Varas" decoding="async" loading="lazy"></a><div class="sf-feature-copy"><p class="sf-kicker">PUERTO VARAS · LOS LAGOS</p><h3>Remodelación San Francisco</h3><p>Un recorrido por la fachada, los accesos, la estancia, la escalera y los baños de una vivienda renovada.</p><div class="sf-actions"><a class="sf-button" href="/remodelaciones/proyecto-san-francisco-puerto-varas.html">Ver proyecto →</a><a class="sf-link" href="/blog/remodelacion-san-francisco-puerto-varas.html">Leer la historia →</a></div></div></article>
+  <section aria-labelledby="pf-gallery-title">
+    <h2 id="pf-gallery-title" class="pf-gallery-title">Explora nuestros proyectos</h2>
+    <div class="pf-controls" id="pf-controls" hidden>
+      <label for="pf-search">Buscar por proyecto, comuna, servicio o material</label>
+      <div class="pf-search-row">
+        <input id="pf-search" type="search" placeholder="Ej. Puerto Varas, cocina, melamina" autocomplete="off">
+        <button id="pf-reset" type="button">Limpiar filtros</button>
+      </div>
+      <div class="pf-filter-row">
+        <div class="pf-filters" role="group" aria-label="Filtrar por tipo de proyecto">
+          <button type="button" data-filter="all" aria-pressed="true">Todos</button>
+          <button type="button" data-filter="cocinas" aria-pressed="false">Cocinas</button>
+          <button type="button" data-filter="remodelaciones" aria-pressed="false">Remodelaciones</button>
+          <button type="button" data-filter="banos" aria-pressed="false">Baños</button>
+          <button type="button" data-filter="quinchos" aria-pressed="false">Quinchos</button>
+        </div>
+        <p id="pf-count" role="status" aria-live="polite" aria-atomic="true">14 fichas de proyecto</p>
+      </div>
+    </div>
+    <p id="pf-empty" hidden>No encontramos proyectos que coincidan. Prueba otra búsqueda o limpia los filtros.</p>
+    <div class="pf-grid" id="pf-grid">
+      <article class="pf-project is-featured" data-category="cocinas" data-search-alias="">
+        <a class="pf-project-link" href="/cocinas/proyecto-katya.html">
+          <div class="pf-image"><img src="/img/optimizadas/cocina-casa-katya-480.webp" srcset="/img/optimizadas/cocina-casa-katya-480.webp 480w, /img/optimizadas/cocina-casa-katya-960.webp 960w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 960px) calc((100vw - 56px) / 2),  (max-width: 1360px) calc((100vw - 80px) / 2), 640px" width="960" height="720" alt="Cocina de Casa Katya con isla central en Puerto Varas" fetchpriority="high" decoding="async"></div>
+          <div class="pf-card-copy">
+            <h3>Casa Katya</h3>
+            <p class="pf-meta">Cocina a medida · Puerto Varas</p>
+            <p class="pf-description">Isla central y concepto abierto.</p>
+            <span class="pf-view">Ver proyecto <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </article>
+      <article class="pf-project is-featured" data-category="cocinas" data-search-alias="Edificio Puerto Montt">
+        <a class="pf-project-link" href="/cocinas/proyecto-edificio-puerto-montt.html">
+          <div class="pf-image"><img src="/img/optimizadas/cocina-edificio-pm-440.webp" srcset="/img/optimizadas/cocina-edificio-pm-440.webp 440w, /img/optimizadas/cocina-edificio-pm-880.webp 880w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 960px) calc((100vw - 56px) / 2),  (max-width: 1360px) calc((100vw - 80px) / 2), 640px" width="880" height="1173" alt="Cocina a medida en departamento de Puerto Montt" loading="eager" decoding="async"></div>
+          <div class="pf-card-copy">
+            <h3>Cocina en departamento</h3>
+            <p class="pf-meta">Cocina a medida · Puerto Montt</p>
+            <p class="pf-description">Isla, iluminación integrada y almacenamiento.</p>
+            <span class="pf-view">Ver proyecto <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </article>
+      <article class="pf-project" data-category="remodelaciones" data-search-alias="" id="remodelaciones">
+        <a class="pf-project-link" href="/remodelaciones/proyecto-san-francisco-puerto-varas.html">
+          <div class="pf-image"><img src="/img/optimizadas/galerias/san-francisco/fachada-640.webp" srcset="/img/optimizadas/galerias/san-francisco/fachada-640.webp 640w, /img/optimizadas/galerias/san-francisco/fachada-1440.webp 1440w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 960px) calc((100vw - 56px) / 2),  (max-width: 1360px) calc((100vw - 104px) / 3), 414px" width="1440" height="1080" alt="Fachada gris de la vivienda San Francisco, con ventanas iluminadas" loading="lazy" decoding="async"></div>
+          <div class="pf-card-copy">
+            <h3>San Francisco</h3>
+            <p class="pf-meta">Remodelación de vivienda · Puerto Varas</p>
+            <p class="pf-description">Fachada, accesos y ambientes interiores.</p>
+            <span class="pf-view">Ver proyecto <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <a class="pf-story" href="/blog/remodelacion-san-francisco-puerto-varas.html">Leer la historia de San Francisco <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="pf-project" data-category="banos" data-search-alias="">
+        <a class="pf-project-link" href="/banos/proyecto-valle-volcanes.html">
+          <div class="pf-image"><img src="/img/optimizadas/bano-valle-volcanes-440.webp" srcset="/img/optimizadas/bano-valle-volcanes-440.webp 440w, /img/optimizadas/bano-valle-volcanes-880.webp 880w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 960px) calc((100vw - 56px) / 2),  (max-width: 1360px) calc((100vw - 104px) / 3), 414px" width="880" height="1173" alt="Baño remodelado en Valle Volcanes" loading="lazy" decoding="async"></div>
+          <div class="pf-card-copy">
+            <h3>Valle Volcanes</h3>
+            <p class="pf-meta">Remodelación de baño · Puerto Montt</p>
+            <p class="pf-description">Ducha, vanitorio y almacenamiento.</p>
+            <span class="pf-view">Ver proyecto <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </article>
+      <article class="pf-project" data-category="quinchos" data-search-alias="">
+        <a class="pf-project-link" href="/quinchos/ft-alerce.html">
+          <div class="pf-image"><img src="/img/optimizadas/quincho-ft-alerce-440.webp" srcset="/img/optimizadas/quincho-ft-alerce-440.webp 440w, /img/optimizadas/quincho-ft-alerce-880.webp 880w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 960px) calc((100vw - 56px) / 2),  (max-width: 1360px) calc((100vw - 104px) / 3), 414px" width="880" height="660" alt="Quincho FT en Alerce" loading="lazy" decoding="async"></div>
+          <div class="pf-card-copy">
+            <h3>Quincho FT</h3>
+            <p class="pf-meta">Quincho a medida · Alerce, Puerto Montt</p>
+            <p class="pf-description">Madera tratada y revestimientos rústicos.</p>
+            <span class="pf-view">Ver proyecto <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </article>
+      <article class="pf-project" data-category="cocinas" data-search-alias="">
+        <a class="pf-project-link" href="/cocinas/proyecto-las-quemas.html">
+          <div class="pf-image"><img src="/img/optimizadas/cocina-las-quemas-440.webp" srcset="/img/optimizadas/cocina-las-quemas-440.webp 440w, /img/optimizadas/cocina-las-quemas-880.webp 880w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 960px) calc((100vw - 56px) / 2),  (max-width: 1360px) calc((100vw - 104px) / 3), 414px" width="880" height="1173" alt="Resultado de la cocina Las Quemas" loading="lazy" decoding="async"></div>
+          <div class="pf-card-copy">
+            <h3>Cocina Las Quemas</h3>
+            <p class="pf-meta">Cocina a medida · Las Quemas, Los Lagos</p>
+            <p class="pf-description">Isla central, vitrina iluminada y mobiliario oscuro.</p>
+            <span class="pf-view">Ver proyecto <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </article>
+      <article class="pf-project" data-category="cocinas" data-search-alias="Deptos PV">
+        <a class="pf-project-link" href="/cocinas/proyecto-deptos-pv.html">
+          <div class="pf-image"><img src="/img/cocinas/DeptoS_PV/portada.webp" width="1200" height="1600" alt="Cocina del proyecto Departamento PV" loading="lazy" decoding="async"></div>
+          <div class="pf-card-copy">
+            <h3>Departamento PV</h3>
+            <p class="pf-meta">Cocina a medida · Puerto Varas</p>
+            <p class="pf-description">Almacenamiento y superficie de trabajo en departamento.</p>
+            <span class="pf-view">Ver proyecto <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </article>
+      <article class="pf-project" data-category="cocinas" data-search-alias="Proyecto FT">
+        <a class="pf-project-link" href="/cocinas/proyecto-ft.html">
+          <div class="pf-image"><img src="/img/optimizadas/cocina-ft-alerce-480.webp" srcset="/img/optimizadas/cocina-ft-alerce-480.webp 480w, /img/optimizadas/cocina-ft-alerce-796.webp 796w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 960px) calc((100vw - 56px) / 2),  (max-width: 1360px) calc((100vw - 104px) / 3), 414px" width="796" height="1024" alt="Cocina del proyecto FT en Alerce" loading="lazy" decoding="async"></div>
+          <div class="pf-card-copy">
+            <h3>Cocina FT</h3>
+            <p class="pf-meta">Cocina a medida · Alerce, Puerto Montt</p>
+            <p class="pf-description">Aprovechamiento del almacenamiento vertical.</p>
+            <span class="pf-view">Ver proyecto <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </article>
+      <article class="pf-project" data-category="cocinas" data-search-alias="">
+        <a class="pf-project-link" href="/cocinas/proyecto-frutillar.html">
+          <div class="pf-image"><img src="/img/optimizadas/cocina-frutillar-480.webp" srcset="/img/optimizadas/cocina-frutillar-480.webp 480w, /img/optimizadas/cocina-frutillar-768.webp 768w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 960px) calc((100vw - 56px) / 2),  (max-width: 1360px) calc((100vw - 104px) / 3), 414px" width="768" height="1024" alt="Cocina del proyecto Frutillar" loading="lazy" decoding="async"></div>
+          <div class="pf-card-copy">
+            <h3>Proyecto Frutillar</h3>
+            <p class="pf-meta">Cocina a medida · Frutillar</p>
+            <p class="pf-description">Renovación y registro del proceso constructivo.</p>
+            <span class="pf-view">Ver proyecto <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </article>
+      <article class="pf-project" data-category="cocinas" data-search-alias="">
+        <a class="pf-project-link" href="/cocinas/proyecto-chacana.html">
+          <div class="pf-image"><img src="/img/optimizadas/cocina-chacana-480.webp" srcset="/img/optimizadas/cocina-chacana-480.webp 480w, /img/optimizadas/cocina-chacana-960.webp 960w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 960px) calc((100vw - 56px) / 2),  (max-width: 1360px) calc((100vw - 104px) / 3), 414px" width="960" height="720" alt="Cocina Chacana en Los Muermos" loading="lazy" decoding="async"></div>
+          <div class="pf-card-copy">
+            <h3>Proyecto Chacana</h3>
+            <p class="pf-meta">Cocina a medida · Los Muermos</p>
+            <p class="pf-description">Tonos azules, madera y melamina gris.</p>
+            <span class="pf-view">Ver proyecto <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </article>
+      <article class="pf-project" data-category="cocinas" data-search-alias="Segunda etapa">
+        <a class="pf-project-link" href="/cocinas/proyecto-katya-2.html">
+          <div class="pf-image"><img src="/img/cocinas/katya2/Proceso%206.webp" width="2268" height="4032" alt="Avance de la segunda fase de Casa Katya" loading="lazy" decoding="async"></div>
+          <div class="pf-card-copy">
+            <h3>Casa Katya · Fase 2</h3>
+            <p class="pf-meta">Cocina a medida · Puerto Varas</p>
+            <p class="pf-description">Continuación del proyecto y nuevos detalles de almacenamiento.</p>
+            <span class="pf-view">Ver proyecto <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </article>
+      <article class="pf-project" data-category="cocinas" data-search-alias="">
+        <a class="pf-project-link" href="/cocinas/proyecto-luigi.html">
+          <div class="pf-image"><img src="/img/optimizadas/cocina-luigi-480.webp" srcset="/img/optimizadas/cocina-luigi-480.webp 480w, /img/optimizadas/cocina-luigi-652.webp 652w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 960px) calc((100vw - 56px) / 2),  (max-width: 1360px) calc((100vw - 104px) / 3), 414px" width="652" height="869" alt="Cocina Luigi en Puerta Sur" loading="lazy" decoding="async"></div>
+          <div class="pf-card-copy">
+            <h3>Proyecto Luigi</h3>
+            <p class="pf-meta">Remodelación de cocina · Puerta Sur, Puerto Montt</p>
+            <p class="pf-description">Soluciones modernas de almacenamiento.</p>
+            <span class="pf-view">Ver proyecto <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </article>
+      <article class="pf-project" data-category="cocinas" data-search-alias="">
+        <a class="pf-project-link" href="/cocinas/proyecto-william.html">
+          <div class="pf-image"><img src="/img/optimizadas/cocina-william-480.webp" srcset="/img/optimizadas/cocina-william-480.webp 480w, /img/optimizadas/cocina-william-652.webp 652w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 960px) calc((100vw - 56px) / 2),  (max-width: 1360px) calc((100vw - 104px) / 3), 414px" width="652" height="869" alt="Cocina William en Puerta Sur" loading="lazy" decoding="async"></div>
+          <div class="pf-card-copy">
+            <h3>Proyecto William</h3>
+            <p class="pf-meta">Cocina a medida · Puerta Sur, Puerto Montt</p>
+            <p class="pf-description">Optimización del espacio y línea Infinity de Teka.</p>
+            <span class="pf-view">Ver proyecto <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </article>
+      <article class="pf-project" data-category="quinchos" data-search-alias="">
+        <a class="pf-project-link" href="/quinchos/soldeoriente.html">
+          <div class="pf-image"><img src="/img/quinchos/soldeoriente1/portada-quincho-soldeoriente.webp" width="3024" height="4032" alt="Quincho Sol de Oriente en Puerto Montt" loading="lazy" decoding="async"></div>
+          <div class="pf-card-copy">
+            <h3>Sol de Oriente</h3>
+            <p class="pf-meta">Quincho a medida · Puerto Montt</p>
+            <p class="pf-description">Espacio techado con madera.</p>
+            <span class="pf-view">Ver proyecto <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </article>
+    </div>
   </section>
-  <section aria-labelledby="proyectos-destacados">
-    <h2 id="proyectos-destacados">Proyectos destacados</h2>
-    <p><a href="/cocinas/proyecto-katya.html">Casa Katya, Puerto Varas:</a> cocina de concepto abierto con isla central.</p>
-    <p><a href="/cocinas/proyecto-edificio-puerto-montt.html">Cocina Edificio Puerto Montt:</a> isla, iluminación integrada y soluciones de almacenamiento.</p>
-    <p><a href="/banos/proyecto-valle-volcanes.html">Baño Valle Volcanes, Puerto Montt:</a> remodelación integral con ducha, vanitorio y nichos.</p>
-    <p><a href="/quinchos/ft-alerce.html">Quincho FT, Alerce:</a> proyecto de un espacio para compartir.</p>
-    <p>Si buscas renovar otro ambiente, conoce nuestras soluciones de <a href="/muebles-a-medida-puerto-montt.html">muebles a medida</a> o <a href="/cotizacion.html">cuéntanos tu proyecto</a>.</p>
+  <section class="pf-services" aria-labelledby="pf-services-title">
+    <h2 id="pf-services-title">Conoce nuestros servicios</h2>
+    <ul>
+      <li><a href="/cocinas/index.html">Cocinas a medida</a></li>
+      <li><a href="/banos/index.html">Remodelación de baños</a></li>
+      <li><a href="/quinchos/index.html">Quinchos</a></li>
+      <li><a href="/remodelaciones-puerto-montt.html">Remodelaciones de viviendas</a></li>
+      <li><a href="/muebles-a-medida-puerto-montt.html">Muebles a medida</a></li>
+    </ul>
+    <a class="pf-button" href="/cotizacion.html">Cotiza tu proyecto</a>
   </section>
-
-  <section aria-labelledby="blog-inspo-proyectos" style="padding:50px 20px;text-align:center;background:#f7f2ec">
-    <h2 id="blog-inspo-proyectos" style="font-size:clamp(1.7rem,3vw,2.5rem);margin:0 0 15px;color:#1a1a1a">Detrás de cada proyecto hay una historia</h2>
-    <p style="max-width:730px;margin:0 auto 24px;color:#635c59;line-height:1.7">En Inspiración contamos cómo pensamos los espacios y compartimos consejos a partir de trabajos realizados por Burdeo.</p>
-    <a href="/blog/" style="display:inline-block;background:#800020;color:white;text-decoration:none;padding:13px 25px;border-radius:4px;font-weight:700">Explorar Inspiración →</a>
+  <section class="pf-inspiration" aria-labelledby="blog-inspo-proyectos">
+    <div>
+      <h2 id="blog-inspo-proyectos">Detrás de cada proyecto hay una historia</h2>
+      <p>En Inspiración contamos cómo pensamos los espacios y compartimos consejos a partir de trabajos realizados por Burdeo.</p>
+    </div>
+    <a class="pf-button" href="/blog/">Explorar Inspiración <span aria-hidden="true">→</span></a>
   </section>
 </main>
 <footer class="br-common-footer">

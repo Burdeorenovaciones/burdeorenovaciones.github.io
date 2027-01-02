@@ -151,7 +151,8 @@ def main():
                 project = "/remodelaciones/proyecto-san-francisco-puerto-varas.html"
                 article = "/blog/remodelacion-san-francisco-puerto-varas.html"
                 for source, selector, destination in (
-                    ("proyectos.html", f'.sf-feature-copy a[href="{project}"]', project),
+                    ("proyectos.html", f'#remodelaciones .pf-project-link[href="{project}"]', project),
+                    ("proyectos.html", f'#remodelaciones .pf-story[href="{article}"]', article),
                     ("blog/", f'.inspire-featured-actions a[href="{article}"]', article),
                     ("remodelaciones-puerto-montt.html", f'.projects a[href="{project}"]', project),
                     (project.lstrip("/"), f'.sf-hero-copy a[href="{article}"]', article),

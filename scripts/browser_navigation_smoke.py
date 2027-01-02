@@ -96,6 +96,42 @@ def main():
                     viewport = js("return {width:document.documentElement.clientWidth,inner:innerWidth,scroll:document.documentElement.scrollWidth}")
                     assert abs(viewport["width"] - width) <= 22, (mode, page, viewport)
                     assert viewport["scroll"] <= viewport["width"] + 1, (mode, page, "overflow", viewport)
+                    if page == "proyectos.html":
+                        # Exercise the actual progressive-enhancement UI at all three viewports.
+                        js("""for(const i of document.querySelectorAll('.pf-image img')) i.loading='eager'""")
+                        wait(lambda: js("""return [...document.querySelectorAll('.pf-image img')].length===14 &&
+                            [...document.querySelectorAll('.pf-image img')].every(i=>i.complete&&i.naturalWidth>0)"""),
+                            f"{mode} portfolio: all covers decoded", seconds=25)
+                        assert js("""return !document.querySelector('#pf-controls').hidden &&
+                            document.querySelectorAll('.pf-project:not([hidden])').length===14 &&
+                            [...document.querySelectorAll('.pf-image img')].every(i=>getComputedStyle(i).objectFit==='contain') &&
+                            [...document.querySelectorAll('.pf-project-link')].every(a=>a.getBoundingClientRect().width>0)"""), (mode, "initial portfolio")
+                        screenshot(page, "portfolio-all")
+                        search_element = call(prefix + "/element", {"using": "css selector", "value": "#pf-search"})["element-6066-11e4-a52e-4f735466cecf"]
+                        category_element = call(prefix + "/element", {"using": "css selector", "value": "[data-filter=banos]"})["element-6066-11e4-a52e-4f735466cecf"]
+                        reset_element = call(prefix + "/element", {"using": "css selector", "value": "#pf-reset"})["element-6066-11e4-a52e-4f735466cecf"]
+                        # Native keyboard activation, not a synthetic JS click.
+                        call(prefix + "/element/" + category_element + "/value", {"text": "\ue007"})
+                        assert js("""return document.querySelectorAll('.pf-project:not([hidden])').length===1 &&
+                            document.querySelector('.pf-project:not([hidden])').dataset.category==='banos' &&
+                            document.querySelector('#pf-count').textContent==='1 ficha de proyecto'"""), (mode, "bath filter")
+                        call(prefix + "/element/" + search_element + "/value", {"text": "no-existe"})
+                        assert js("""return !document.querySelector('#pf-empty').hidden &&
+                            document.querySelectorAll('.pf-project:not([hidden])').length===0"""), (mode, "empty search")
+                        screenshot(page, "portfolio-empty")
+                        call(prefix + "/element/" + reset_element + "/value", {"text": "\ue007"})
+                        assert js("""return document.activeElement.id==='pf-search' &&
+                            document.querySelectorAll('.pf-project:not([hidden])').length===14"""), (mode, "reset")
+                        call(prefix + "/element/" + search_element + "/value", {"text": "PUERTO VARAS cocina"})
+                        assert js("""return document.querySelectorAll('.pf-project:not([hidden])').length===3 &&
+                            [...document.querySelectorAll('.pf-project:not([hidden])')].every(a=>a.dataset.category==='cocinas')"""), (mode, "combined search")
+                        screenshot(page, "portfolio-search")
+                        js("location.hash='remodelaciones'")
+                        wait(lambda: js("return !document.querySelector('#remodelaciones').hidden"), f"{mode} portfolio: legacy anchor")
+                        assert js("""return document.querySelector('#remodelaciones a.pf-project-link').getAttribute('href')===
+                            '/remodelaciones/proyecto-san-francisco-puerto-varas.html'""")
+                        js("history.replaceState(null,'',location.pathname); window.scrollTo(0,0)")
+                        print(f"PASS {mode} portfolio: photos, category, keyboard, search, empty state, reset and anchor", flush=True)
                     if "san-francisco" in page:
                         # Real responsive resource decoding in Chrome, not just file existence.
                         js("""for(const i of document.querySelectorAll('main img')) i.loading='eager'""")

@@ -26,6 +26,8 @@ jobs:
         run: python -m unittest discover -s scripts -p 'test_*.py'
       - name: Analytics consent synthetic regression
         run: node --test scripts/test_analytics_consent.cjs
+      - name: Portfolio filter synthetic regression
+        run: node --test scripts/test_portfolio_flow.cjs
       - name: Quote flow synthetic regression
         run: node --test scripts/test_quote_flow.cjs
       - name: Gallery flow synthetic regression
