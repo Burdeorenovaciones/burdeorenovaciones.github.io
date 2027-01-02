@@ -39,7 +39,7 @@ test('all cards are visible initially and controls enhance the static page',()=>
 });
 test('category, accent-insensitive multiword search and reset work together',()=>{
   const f=fixture(); f.buttons[1].dispatch('click'); assert.equal(f.visible().length,2);
-  f.search.value='VARAS cocina'; f.search.dispatch('input'); assert.equal(f.visible()[0],f.cards[0]);
+  f.search.value='VARAS, cocina'; f.search.dispatch('input'); assert.equal(f.visible()[0],f.cards[0]);
   assert.equal(f.count.textContent,'1 ficha de proyecto'); assert.equal(f.buttons[1].attributes['aria-pressed'],'true');
   f.search.value='melamina'; f.search.dispatch('input'); assert.equal(f.visible()[0],f.cards[2]);
   f.search.value='baño'; f.search.dispatch('input'); assert.equal(f.visible().length,0); assert.equal(f.empty.hidden,false);

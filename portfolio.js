@@ -8,7 +8,7 @@
   const empty = document.getElementById('pf-empty');
   if (!controls || !search || !reset || !grid || !count || !empty) return;
   const buttons = [...controls.querySelectorAll('button[data-filter]')];
-  const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   const cards = [...grid.querySelectorAll('.pf-project')].map(node => ({
     node,
     category: node.dataset.category,

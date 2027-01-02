@@ -18,20 +18,21 @@ body:has(.pf-portfolio) { background: #fcfaf7; }
   letter-spacing: -.025em;
   color: var(--pf-ink);
 }
-.pf-intro { padding: clamp(42px, 6vw, 84px) 0 30px; max-width: 950px; }
-.pf-intro h1 { font-size: clamp(2.15rem, 5.1vw, 4.4rem); line-height: 1.08; margin: 0 0 20px; }
-.pf-intro p { max-width: 740px; color: var(--pf-muted); font-size: clamp(1rem, 1.35vw, 1.15rem); margin: 0; }
-.pf-gallery-title { font-size: clamp(1.55rem, 2.4vw, 2rem); margin: 0 0 18px; }
-.pf-controls { margin: 0 0 26px; }
+.pf-intro { padding: clamp(22px, 3.5vw, 44px) 0 18px; max-width: 1080px; }
+.pf-intro h1 { font-size: clamp(1.9rem, 3.9vw, 3.5rem); line-height: 1.08; margin: 0 0 14px; }
+.pf-intro p { max-width: 740px; color: var(--pf-muted); font-size: clamp(1rem, 1.25vw, 1.1rem); margin: 0; }
+.pf-gallery-title { font-size: clamp(1.3rem, 1.9vw, 1.65rem); margin: 0 0 12px; }
+.pf-controls { margin: 0 0 20px; }
 .pf-controls label { display: block; font-size: .9rem; font-weight: 700; margin-bottom: 8px; }
-.pf-search-row { display: flex; align-items: stretch; gap: 10px; margin-bottom: 16px; }
+.pf-search-row { display: flex; align-items: stretch; gap: 10px; margin-bottom: 12px; }
 .pf-search-row input {
   flex: 1 1 auto; min-width: 0; min-height: 52px; border: 1px solid #b9aea6; border-radius: 4px;
   padding: 12px 16px; background: #fff; color: var(--pf-ink); font: inherit;
 }
 .pf-search-row input::placeholder { color: #6a615b; opacity: 1; }
 .pf-controls button { font: inherit; font-weight: 650; color: var(--pf-ink); background: transparent; cursor: pointer; min-height: 44px; }
-#pf-reset { border: 1px solid #b9aea6; border-radius: 4px; padding: 9px 14px; }
+#pf-reset { color: var(--pf-accent); border: 0; border-radius: 4px; padding: 8px 12px; text-decoration: underline; text-underline-offset: 3px; }
+.pf-filter-summary { display:flex; align-items:center; flex-wrap:wrap; gap: 4px 12px; }
 .pf-filter-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; }
 .pf-filters { display: flex; flex-wrap: wrap; gap: 8px; }
 .pf-filters button { border: 1px solid #b9aea6; border-radius: 4px; padding: 8px 18px; }
@@ -70,11 +71,12 @@ body:has(.pf-portfolio) { background: #fcfaf7; }
 }
 @media (max-width: 600px) {
   .pf-portfolio { padding-bottom: 44px; }
-  .pf-intro { padding-top: 38px; }
+  .pf-intro { padding-top: 24px; }
   .pf-grid { grid-template-columns: minmax(0,1fr); gap: 28px; }
   .pf-search-row { flex-wrap: wrap; }
   .pf-search-row input { flex-basis: 100%; }
-  .pf-filter-row { align-items: flex-start; }
+  .pf-filter-row { align-items: flex-start; gap: 6px; }
+  .pf-filter-summary { width: 100%; justify-content: space-between; }
   .pf-filters button { padding: 8px 12px; }
   .pf-card-copy { padding-top: 13px; }
   .pf-services { margin-top: 42px; }

@@ -106,7 +106,25 @@ def main():
                             document.querySelectorAll('.pf-project:not([hidden])').length===14 &&
                             [...document.querySelectorAll('.pf-image img')].every(i=>getComputedStyle(i).objectFit==='contain') &&
                             [...document.querySelectorAll('.pf-project-link')].every(a=>a.getBoundingClientRect().width>0)"""), (mode, "initial portfolio")
+                        def painted_portfolio():
+                            js("""window.__portfolioPainted=false;
+                                const visible=[...document.querySelectorAll('.pf-project:not([hidden]) img')].filter(i=>{
+                                    const r=i.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight});
+                                Promise.all(visible.map(i=>i.decode())).then(()=>requestAnimationFrame(
+                                    ()=>requestAnimationFrame(()=>{window.__portfolioPainted=true})))""")
+                            wait(lambda: js("return window.__portfolioPainted===true"), f"{mode}: portfolio painting", seconds=25)
+                        painted_portfolio()
                         screenshot(page, "portfolio-all")
+                        # Capture the actual gallery, independently of the initial consent position.
+                        js("""const g=document.querySelector('#pf-grid');
+                            window.scrollTo({top:g.getBoundingClientRect().top+scrollY-document.querySelector('header').offsetHeight-14,behavior:'instant'})""")
+                        painted_portfolio()
+                        screenshot(page, "portfolio-grid")
+                        js("""const g=document.querySelector('#remodelaciones');
+                            window.scrollTo({top:g.getBoundingClientRect().top+scrollY-document.querySelector('header').offsetHeight-14,behavior:'instant'})""")
+                        painted_portfolio()
+                        screenshot(page, "portfolio-san-francisco")
+                        js("window.scrollTo(0,0)")
                         search_element = call(prefix + "/element", {"using": "css selector", "value": "#pf-search"})["element-6066-11e4-a52e-4f735466cecf"]
                         category_element = call(prefix + "/element", {"using": "css selector", "value": "[data-filter=banos]"})["element-6066-11e4-a52e-4f735466cecf"]
                         reset_element = call(prefix + "/element", {"using": "css selector", "value": "#pf-reset"})["element-6066-11e4-a52e-4f735466cecf"]
@@ -125,6 +143,7 @@ def main():
                         call(prefix + "/element/" + search_element + "/value", {"text": "PUERTO VARAS cocina"})
                         assert js("""return document.querySelectorAll('.pf-project:not([hidden])').length===3 &&
                             [...document.querySelectorAll('.pf-project:not([hidden])')].every(a=>a.dataset.category==='cocinas')"""), (mode, "combined search")
+                        painted_portfolio()
                         screenshot(page, "portfolio-search")
                         js("location.hash='remodelaciones'")
                         wait(lambda: js("return !document.querySelector('#remodelaciones').hidden"), f"{mode} portfolio: legacy anchor")

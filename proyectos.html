@@ -200,7 +200,7 @@
 <main class="container pf-portfolio">
   <section class="pf-intro" aria-labelledby="portfolio-title">
     <h1 id="portfolio-title">Proyectos de remodelación en Puerto Montt y Puerto Varas</h1>
-    <p>Espacios que transformamos: conoce nuestros trabajos de remodelación y mobiliario a medida en Puerto Montt, Puerto Varas y otras localidades de Los Lagos.</p>
+    <p>Espacios que transformamos: remodelación y mobiliario a medida en la Región de Los Lagos.</p>
   </section>
   <section aria-labelledby="pf-gallery-title">
     <h2 id="pf-gallery-title" class="pf-gallery-title">Explora nuestros proyectos</h2>
@@ -208,7 +208,6 @@
       <label for="pf-search">Buscar por proyecto, comuna, servicio o material</label>
       <div class="pf-search-row">
         <input id="pf-search" type="search" placeholder="Ej. Puerto Varas, cocina, melamina" autocomplete="off">
-        <button id="pf-reset" type="button">Limpiar filtros</button>
       </div>
       <div class="pf-filter-row">
         <div class="pf-filters" role="group" aria-label="Filtrar por tipo de proyecto">
@@ -218,7 +217,10 @@
           <button type="button" data-filter="banos" aria-pressed="false">Baños</button>
           <button type="button" data-filter="quinchos" aria-pressed="false">Quinchos</button>
         </div>
-        <p id="pf-count" role="status" aria-live="polite" aria-atomic="true">14 fichas de proyecto</p>
+        <div class="pf-filter-summary">
+          <p id="pf-count" role="status" aria-live="polite" aria-atomic="true">14 fichas de proyecto</p>
+          <button id="pf-reset" type="button">Limpiar filtros</button>
+        </div>
       </div>
     </div>
     <p id="pf-empty" hidden>No encontramos proyectos que coincidan. Prueba otra búsqueda o limpia los filtros.</p>
