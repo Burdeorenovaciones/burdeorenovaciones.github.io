@@ -102,3 +102,12 @@
 ### 30-12-2026 — GA4
 
 Corrección de eventos clave y vínculo de Search Console verificados. Consentimiento básico propuesto en código y sometido a CI/revisión antes de despliegue. Ver [detalle y reversión](GA4_CONSENT_20261230.md).
+
+
+### 02-01-2027 — Portafolio editorial (propuesta visual aprobada por Marco)
+
+Base `cee20b121a026032897792067f6a0fce8c6e69ef`. Se sustituye únicamente el índice comercial `proyectos.html` (no la portada, fichas, artículos ni GA4). 14 fichas del sitemap vigente: diez cocinas, dos quinchos, un baño y una remodelación. Enlaces HTML nativos, H1 y metadatos originales, enlaces a servicios, ancla San Francisco, historia en Inspiración y CTA cotización conservados. Playfair Display, Manrope, paleta cálida y jerarquía de galería editorial. Búsqueda con acentos normalizados y términos presentes en fichas verificadas; filtros, contador, reinicio y estado vacío; con JS desactivado todas las fichas se mantienen visibles. 11 portadas con variantes WebP existentes; tres portadas únicas WebP existentes (Departamento PV, Katya fase 2 y Sol de Oriente) se cargan diferidamente; no se alteran fotografías.
+
+Validación local: 4 pruebas contractuales HTML/recursos y 3 pruebas sintéticas JS aprobadas. Chromium local carece de ejecutable real; pendiente CI con Chrome en escritorio, tableta y móvil, revisión visual y revisión independiente de Codex del SHA exacto. No se autorizan eventos sintéticos en producción. Reversión: PR de revert del commit de integración; no tocar GA4 ni PR #61. No fusionar si falla CI o revisión.
+
+Primera iteración (HEAD `ab67b106eef59c5d9954cc14e6643af0f8788a08`): CI completo 53315065222 success, revisión independiente Codex 8309806993 sin hallazgos mayores. Artefacto 18473285515 SHA256 `52e5b3fa3bd625dec2387289bc893f9771981a5839baa9bf9c3f92da03eec6ab`: revisión visual de escritorio/tableta/móvil muestra margen para acercar las fotografías al primer viewport (la banda de consentimiento se conserva intacta). Se compacta introducción y controles, se normaliza puntuación en la búsqueda y se amplían capturas de la galería y de San Francisco esperando decodificación/pintado real. No se reutiliza la aprobación del SHA anterior; pendiente nueva CI y Codex.
